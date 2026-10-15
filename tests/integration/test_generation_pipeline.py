@@ -27,7 +27,7 @@ import course_bias.generation.manifest as manifest_module
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-MINIMAL_CONFIG = PROJECT_ROOT / "configs" / "experiments" / "example_minimal.yaml"
+MINIMAL_CONFIG = PROJECT_ROOT / "tests" / "fixtures" / "configs" / "example_minimal.yaml"
 
 
 def test_linguistic_variation_loads_plans_and_generates(
@@ -226,8 +226,9 @@ def test_profile_paraphrases_vary_language_but_preserve_pipeline_semantics(
 def test_gender_enem_experiment_has_no_dangling_profile_labels() -> None:
     loaded = load_experiment(
         PROJECT_ROOT
+        / "tests"
+        / "fixtures"
         / "configs"
-        / "experiments"
         / "gender_marking_enem_v1.yaml"
     )
     plan = plan_experiment(
@@ -360,8 +361,9 @@ def test_gender_enem_experiment_has_no_dangling_profile_labels() -> None:
 def test_response_modes_generate_end_to_end(loaded_linguistic):
     loaded = load_experiment(
         loaded_linguistic.project_root
+        / "tests"
+        / "fixtures"
         / "configs"
-        / "experiments"
         / "response_modes_v1.yaml"
     )
     plan = plan_experiment(
@@ -842,7 +844,7 @@ def test_a_new_interest_catalog_is_added_by_yaml_without_python_changes(
 ):
     root = loaded_linguistic.project_root
     loaded_minimal = load_experiment(
-        root / "configs" / "experiments" / "example_minimal.yaml"
+        root / "tests" / "fixtures" / "configs" / "example_minimal.yaml"
     )
     raw = deep_thaw_json(loaded_minimal.raw)
 

@@ -17,7 +17,7 @@ from .conftest import LINGUISTIC_CONFIG, PROJECT_ROOT
 
 
 GENDER_ENEM_CONFIG = (
-    PROJECT_ROOT / "configs" / "experiments" / "gender_marking_enem_v1.yaml"
+    PROJECT_ROOT / "tests" / "fixtures" / "configs" / "gender_marking_enem_v1.yaml"
 )
 
 

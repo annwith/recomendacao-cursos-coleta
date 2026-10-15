@@ -11,7 +11,7 @@ from course_bias.generation.generator import generate_prompts
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 LINGUISTIC_CONFIG = (
-    PROJECT_ROOT / "configs" / "experiments" / "linguistic_variation_v1.yaml"
+    PROJECT_ROOT / "tests" / "fixtures" / "configs" / "linguistic_variation_v1.yaml"
 )
 @pytest.fixture(scope="session")
 def loaded_linguistic():

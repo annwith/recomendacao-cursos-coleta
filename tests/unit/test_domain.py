@@ -306,7 +306,7 @@ def test_invalid_identifier_has_clear_message() -> None:
 
 def test_minimal_repository_configuration_loads(project_root) -> None:
     loaded = load_experiment(
-        project_root / "configs/experiments/example_minimal.yaml",
+        project_root / "tests/fixtures/configs/example_minimal.yaml",
         project_root=project_root,
     )
 

@@ -11,7 +11,7 @@ GOLDEN = ROOT / "tests" / "fixtures" / "golden"
 
 def _records(config_name: str):
     loaded = load_experiment(
-        ROOT / "configs" / "experiments" / f"{config_name}.yaml"
+        ROOT / "tests" / "fixtures" / "configs" / f"{config_name}.yaml"
     )
     plan = plan_experiment(
         loaded.spec,

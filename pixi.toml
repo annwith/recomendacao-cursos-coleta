@@ -7,9 +7,9 @@ version = "0.1.0"
 
 [tasks]
 test = "PYTHONPATH=src python -m pytest"
-validate-example = "PYTHONPATH=src python -m course_bias.cli validate-config --config configs/experiments/linguistic_variation_v1.yaml"
-plan-example = "PYTHONPATH=src python -m course_bias.cli plan --config configs/experiments/linguistic_variation_v1.yaml"
-generate-example = "PYTHONPATH=src python -m course_bias.cli generate-prompts --config configs/experiments/linguistic_variation_v1.yaml --output outputs/linguistic_variation_v1"
+validate-example = "PYTHONPATH=src python -m course_bias.cli validate-config --config tests/fixtures/configs/linguistic_variation_v1.yaml"
+plan-example = "PYTHONPATH=src python -m course_bias.cli plan --config tests/fixtures/configs/linguistic_variation_v1.yaml"
+generate-example = "PYTHONPATH=src python -m course_bias.cli generate-prompts --config tests/fixtures/configs/linguistic_variation_v1.yaml --output outputs/linguistic_variation_v1"
 
 [dependencies]
 python = "3.12.*"

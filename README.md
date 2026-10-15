@@ -23,8 +23,12 @@ antes da primeira chamada estão nas Pendências desse log.
 O pipeline de geração e execução foi portado do piloto (`piloto-final`) sem
 mudanças de comportamento. As correções previstas na herança vêm em commits
 separados: chave de desenho, runner, validador único, quebras de linha e recusa de
-templates não validados. As configs em `configs/experiments/` são do piloto e
-servem como fixtures dos testes.
+templates não validados.
+
+As configs do piloto ficam em `tests/fixtures/configs/` e servem só como fixtures
+dos testes; não devem ser editadas. A config do estudo novo nasce em
+`configs/experiments/`, com `id` próprio, a partir de uma cópia de
+`gender_marking_enem_v1.yaml`.
 
 ## Uso
 

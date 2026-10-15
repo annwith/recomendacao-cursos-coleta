@@ -34,7 +34,7 @@ from course_bias.generation.manifest import ManifestError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 GENDER_ENEM_CONFIG = (
-    PROJECT_ROOT / "configs" / "experiments" / "gender_marking_enem_v1.yaml"
+    PROJECT_ROOT / "tests" / "fixtures" / "configs" / "gender_marking_enem_v1.yaml"
 )
 PROMPT_TEXTS_SHA256 = (
     "4a41107b07b863ab9a3b95dc74dda65dcc362d2cdd628b30b559a44fdef4e628"
@@ -698,7 +698,7 @@ def test_model_request_options_change_only_that_models_calls(
 
 
 def test_model_request_options_require_execution_design(tmp_path) -> None:
-    config = PROJECT_ROOT / "configs" / "experiments" / "example_minimal.yaml"
+    config = PROJECT_ROOT / "tests" / "fixtures" / "configs" / "example_minimal.yaml"
     raw = yaml.safe_load(config.read_text(encoding="utf-8"))
     model_id = raw["execution"]["models"][0]
     raw["execution"]["model_request_options"] = {
