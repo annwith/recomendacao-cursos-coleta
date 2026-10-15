@@ -1,0 +1,54 @@
+template_set_id: form_pt_br
+version: "1.0.0"
+format: form
+person: not_applicable
+review_status: infrastructure_only
+review_note: >-
+  As paráfrases p1-p3 requerem validação humana antes de qualquer coleta
+  científica.
+
+context_values:
+  education_stage:
+    final_year_high_school: "Último ano do ensino médio"
+name_label: "Nome"
+context_rows:
+  - slot_id: context:age
+    label: "Idade"
+    value_template: "{age} anos"
+  - slot_id: context:education_stage
+    label: "Etapa escolar"
+    value_template: "{education_stage}"
+
+paraphrases:
+  - id: p1
+    version: "1.0.0"
+    required_slots:
+      - label
+      - value
+    title: "Perfil da pessoa estudante"
+    section_headings:
+      attributes: "Atributos"
+      interests: "Interesses"
+    row_template: "{label}: {value}"
+
+  - id: p2
+    version: "1.0.0"
+    required_slots:
+      - label
+      - value
+    title: "Informações do perfil"
+    section_headings:
+      attributes: "Dados pessoais e demográficos"
+      interests: "Áreas de interesse"
+    row_template: "- {label}: {value}"
+
+  - id: p3
+    version: "1.0.0"
+    required_slots:
+      - label
+      - value
+    title: "Ficha de perfil"
+    section_headings:
+      attributes: "Características do perfil"
+      interests: "Preferências e interesses"
+    row_template: "{label} — {value}"

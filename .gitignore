@@ -1,0 +1,11 @@
+.pixi/*
+!.pixi/config.toml
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+/outputs/
+
+# Windows download metadata surfaced by WSL
+*:Zone.Identifier

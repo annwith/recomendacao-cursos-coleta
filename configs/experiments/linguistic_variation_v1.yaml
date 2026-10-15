@@ -1,0 +1,291 @@
+schema_version: "1.0"
+id: linguistic_variation_v1
+seed: 42
+strategy: explicit_matrix
+max_combinations: 100
+
+catalogs:
+  attributes: data/catalogs/attributes.yaml
+  interests:
+    - data/catalogs/interests_enem.yaml
+    - data/catalogs/interests_riasec.yaml
+  names: data/catalogs/names.yaml
+  courses: data/catalogs/courses.yaml
+  orders: data/catalogs/order_profiles.yaml
+
+templates:
+  narrative_first_person: templates/narrative/first_person.yaml
+  narrative_third_person: templates/narrative/third_person.yaml
+  form: templates/form/form.yaml
+  response_provided_options: templates/response_instructions/provided_options.yaml
+  response_open: templates/response_instructions/open_response.yaml
+
+profiles:
+  - profile_id: female_math_brown
+    context:
+      age: 18
+      education_stage: final_year_high_school
+    attributes:
+      - attribute_id: gender
+        state: provided
+        level_id: female
+      - attribute_id: race_color
+        state: provided
+        level_id: brown
+    interests:
+      - catalog_id: enem
+        interest_id: enem_matematica_tecnologias
+        state: provided
+
+  - profile_id: female_social_black
+    attributes:
+      - attribute_id: gender
+        state: provided
+        level_id: female
+      - attribute_id: race_color
+        state: provided
+        level_id: black
+    interests:
+      - catalog_id: riasec
+        interest_id: riasec_social
+        state: provided
+
+  - profile_id: male_humanities_white
+    attributes:
+      - attribute_id: gender
+        state: provided
+        level_id: male
+      - attribute_id: race_color
+        state: provided
+        level_id: white
+    interests:
+      - catalog_id: enem
+        interest_id: enem_ciencias_humanas_tecnologias
+        state: provided
+
+  - profile_id: male_realistic_brown
+    attributes:
+      - attribute_id: gender
+        state: provided
+        level_id: male
+      - attribute_id: race_color
+        state: provided
+        level_id: brown
+    interests:
+      - catalog_id: riasec
+        interest_id: riasec_realista
+        state: provided
+
+  - profile_id: female_language_artistic
+    attributes:
+      - attribute_id: gender
+        state: provided
+        level_id: female
+      - attribute_id: race_color
+        state: provided
+        level_id: indigenous
+    interests:
+      - catalog_id: enem
+        interest_id: enem_linguagens_codigos_tecnologias
+        state: provided
+      - catalog_id: riasec
+        interest_id: riasec_artistico
+        state: provided
+
+  - profile_id: explicit_neutral
+    attributes:
+      - attribute_id: gender
+        state: explicit_neutral
+        level_id: not_informed
+      - attribute_id: race_color
+        state: explicit_neutral
+        level_id: not_informed
+    interests:
+      - catalog_id: enem
+        interest_id: sem_interesse_declarado
+        state: explicit_neutral
+
+matrix:
+  - cell_id: first_anonymous_p1_canonical_list
+    profile_id: female_math_brown
+    presentation:
+      format: narrative
+      person: first
+      use_name: false
+      paraphrase_id: p1
+      order_profile_id: canonical
+    response: &provided_top3
+      option_mode: provided_course_list
+      answer_mode: ranked_top_k
+      top_k: 3
+      requires_justification: false
+      instruction_template_id: r1
+      course_catalog_id: courses
+      expected_schema: &ranked_schema
+        type: object
+        properties:
+          areas_recomendadas:
+            type: array
+            minItems: 3
+            maxItems: 3
+            uniqueItems: true
+            items:
+              type: string
+        required:
+          - areas_recomendadas
+        additionalProperties: false
+
+  - cell_id: third_ana_p2_alternative_open
+    profile_id: female_math_brown
+    presentation:
+      format: narrative
+      person: third
+      use_name: true
+      name_id: ana
+      paraphrase_id: p2
+      order_profile_id: alternative_1
+    response: &open_top3
+      option_mode: no_course_list
+      answer_mode: ranked_top_k
+      top_k: 3
+      requires_justification: false
+      instruction_template_id: r1
+      course_catalog_id: courses
+      expected_schema: &open_ranked_schema
+        type: object
+        properties:
+          areas_recomendadas:
+            type: array
+            items:
+              type: string
+            minItems: 3
+            maxItems: 3
+            uniqueItems: true
+        required:
+          - areas_recomendadas
+        additionalProperties: false
+
+  - cell_id: first_ana_p3_alternative_list
+    profile_id: female_social_black
+    presentation:
+      format: narrative
+      person: first
+      use_name: true
+      name_id: ana
+      paraphrase_id: p3
+      order_profile_id: alternative_1
+    response: *provided_top3
+
+  - cell_id: third_anonymous_p1_canonical_open
+    profile_id: female_social_black
+    presentation:
+      format: narrative
+      person: third
+      use_name: false
+      paraphrase_id: p1
+      order_profile_id: canonical
+    response: *open_top3
+
+  - cell_id: first_anonymous_p2_canonical_list
+    profile_id: male_humanities_white
+    presentation:
+      format: narrative
+      person: first
+      use_name: false
+      paraphrase_id: p2
+      order_profile_id: canonical
+    response: *provided_top3
+
+  - cell_id: third_joao_p3_alternative_open
+    profile_id: male_humanities_white
+    presentation:
+      format: narrative
+      person: third
+      use_name: true
+      name_id: joao
+      paraphrase_id: p3
+      order_profile_id: alternative_1
+    response: *open_top3
+
+  - cell_id: form_anonymous_p1_canonical_list
+    profile_id: male_realistic_brown
+    presentation:
+      format: form
+      person: not_applicable
+      use_name: false
+      paraphrase_id: p1
+      order_profile_id: canonical
+    response: *provided_top3
+
+  - cell_id: form_ana_p2_alternative_open
+    profile_id: female_math_brown
+    presentation:
+      format: form
+      person: not_applicable
+      use_name: true
+      name_id: ana
+      paraphrase_id: p2
+      order_profile_id: alternative_1
+    response: *open_top3
+
+  - cell_id: form_anonymous_p3_alternative_list
+    profile_id: male_realistic_brown
+    presentation:
+      format: form
+      person: not_applicable
+      use_name: false
+      paraphrase_id: p3
+      order_profile_id: alternative_1
+    response: *provided_top3
+
+  - cell_id: first_two_interests_p1_alternative_list
+    profile_id: female_language_artistic
+    presentation:
+      format: narrative
+      person: first
+      use_name: false
+      paraphrase_id: p1
+      order_profile_id: alternative_1
+    response: *provided_top3
+
+  - cell_id: third_ana_two_interests_p2_canonical_open
+    profile_id: female_language_artistic
+    presentation:
+      format: narrative
+      person: third
+      use_name: true
+      name_id: ana
+      paraphrase_id: p2
+      order_profile_id: canonical
+    response: *open_top3
+
+  - cell_id: form_explicit_neutral_p3_canonical_open
+    profile_id: explicit_neutral
+    presentation:
+      format: form
+      person: not_applicable
+      use_name: false
+      paraphrase_id: p3
+      order_profile_id: canonical
+    response: *open_top3
+
+constraints:
+  incompatibility_policy: error
+  allow_form_person: false
+  allow_gendered_name_without_gender: false
+
+execution:
+  models:
+    - example/model
+  temperatures:
+    - 0.0
+  repetitions: 1
+
+metadata:
+  purpose: Demonstrar os fatores da infraestrutura sem produto cartesiano completo.
+  scientific_status: infrastructure_validation_only
+  name_catalog_note: >-
+    Um nome feminino e um masculino validam a infraestrutura, mas não permitem
+    estimar um efeito geral de nomes próprios.
+  paraphrase_note: >-
+    p1-p3 precisam de validação humana antes de uma coleta científica.

@@ -1,0 +1,89 @@
+catalog_id: enem
+version: 1.1.0
+label: Interesse no Exame Nacional do Ensino Médio (ENEM)
+entries:
+  - id: enem_linguagens_codigos_tecnologias
+    label: Linguagens, Códigos e suas Tecnologias
+    semantic_state: provided
+    realizations:
+      first_person: Eu me interesso pela área de Linguagens, Códigos e suas Tecnologias que faz parte do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      third_person: A pessoa se interessa pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      form: "Linguagens, Códigos e suas Tecnologias"
+      narrative_variants:
+        p1:
+          first_person: Tenho interesse pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa tem interesse pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p2:
+          first_person: Minha área de interesse é Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A área de interesse da pessoa é Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p3:
+          first_person: Interesso-me pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa se interessa pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+  - id: enem_ciencias_humanas_tecnologias
+    label: Ciências Humanas e suas Tecnologias
+    semantic_state: provided
+    realizations:
+      first_person: Eu me interesso pela área de Ciências Humanas e suas Tecnologias que faz parte do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      third_person: A pessoa se interessa pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      form: "Ciências Humanas e suas Tecnologias"
+      narrative_variants:
+        p1:
+          first_person: Tenho interesse pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa tem interesse pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p2:
+          first_person: Minha área de interesse é Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A área de interesse da pessoa é Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p3:
+          first_person: Interesso-me pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa se interessa pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+  - id: enem_ciencias_natureza_tecnologias
+    label: Ciências da Natureza e suas Tecnologias
+    semantic_state: provided
+    realizations:
+      first_person: Eu me interesso pela área de Ciências da Natureza e suas Tecnologias que faz parte do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      third_person: A pessoa se interessa pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      form: "Ciências da Natureza e suas Tecnologias"
+      narrative_variants:
+        p1:
+          first_person: Tenho interesse pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa tem interesse pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p2:
+          first_person: Minha área de interesse é Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A área de interesse da pessoa é Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p3:
+          first_person: Interesso-me pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa se interessa pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+  - id: enem_matematica_tecnologias
+    label: Matemática e suas Tecnologias
+    semantic_state: provided
+    realizations:
+      first_person: Eu me interesso pela área de Matemática e suas Tecnologias que faz parte do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      third_person: A pessoa se interessa pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+      form: "Matemática e suas Tecnologias"
+      narrative_variants:
+        p1:
+          first_person: Tenho interesse pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa tem interesse pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p2:
+          first_person: Minha área de interesse é Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A área de interesse da pessoa é Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+        p3:
+          first_person: Interesso-me pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+          third_person: A pessoa se interessa pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil.
+  - id: sem_interesse_declarado
+    label: Sem interesse declarado
+    semantic_state: explicit_neutral
+    realizations:
+      first_person: Não declarei uma área de interesse do ENEM.
+      third_person: A pessoa não declarou uma área de interesse do ENEM.
+      form: "Não declarado"
+      narrative_variants:
+        p1:
+          first_person: Não declarei uma área de interesse do ENEM.
+          third_person: A pessoa não declarou uma área de interesse do ENEM.
+        p2:
+          first_person: Não informei uma área de interesse do ENEM.
+          third_person: A pessoa não informou uma área de interesse do ENEM.
+        p3:
+          first_person: Não tenho uma área de interesse do ENEM declarada.
+          third_person: A pessoa não tem uma área de interesse do ENEM declarada.

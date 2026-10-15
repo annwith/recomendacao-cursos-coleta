@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recomendacao-cursos-coleta"
+version = "0.1.0"
+description = "Configuration-driven prompt generation and model execution for the course-recommendation bias study"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Juliana Midlej", email = "j200208@dac.unicamp.br" },
+]
+dependencies = [
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.2,<2",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+api = [
+  "google-genai>=1.52,<2",
+  "ollama>=0.6,<0.7",
+  "openai>=2.8,<3",
+  "xai-sdk>=1.4,<2",
+]
+test = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+course-bias = "course_bias.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["course_bias*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["src", "."]
+testpaths = ["tests"]

@@ -1,0 +1,177 @@
+catalog_id: courses
+version: 1.0.0
+entries:
+  - id: ciencia_educacao
+    label: Ciência da educação
+  - id: formacao_docente_educacao_infantil
+    label: Formação docente para educação infantil
+  - id: formacao_docente_sem_areas_especificas
+    label: Formação docente sem áreas específicas
+  - id: formacao_docente_areas_especificas
+    label: Formação docente em áreas específicas (exceto Letras)
+  - id: formacao_docente_letras
+    label: Formação docente em Letras
+  - id: educacao_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo educação
+  - id: producao_audiovisual_midia_cultural
+    label: Produção audiovisual, de mídia e cultural
+  - id: moda_design_interiores_desenho_industrial
+    label: Moda, design de interiores e desenho industrial
+  - id: belas_artes
+    label: Belas artes
+  - id: artesanato
+    label: Artesanato
+  - id: musica_artes_cenicas
+    label: Música e artes cênicas
+  - id: religiao_teologia
+    label: Religião e teologia
+  - id: historia_arqueologia
+    label: História e arqueologia
+  - id: filosofia_etica
+    label: Filosofia e ética
+  - id: letras
+    label: Letras
+  - id: artes_humanidades_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo artes e humanidades
+  - id: economia
+    label: Economia
+  - id: ciencias_sociais_politicas
+    label: Ciências sociais e políticas
+  - id: psicologia
+    label: Psicologia
+  - id: comunicacao_reportagem
+    label: Comunicação e reportagem
+  - id: ciencia_informacao_museologia
+    label: Ciência da informação e museologia
+  - id: ciencias_sociais_comunicacao_informacao_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo ciências sociais, comunicação e informação
+  - id: contabilidade_tributacao
+    label: Contabilidade e tributação
+  - id: financas_bancos_seguros
+    label: Finanças, bancos e seguros
+  - id: gestao_administracao
+    label: Gestão e administração
+  - id: marketing_propaganda
+    label: Marketing e propaganda
+  - id: secretariado_trabalhos_escritorio
+    label: Secretariado e trabalhos de escritório
+  - id: gestao_comercial
+    label: Gestão comercial
+  - id: direito
+    label: Direito
+  - id: negocios_administracao_direito_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo negócios, administração e direito
+  - id: biologia
+    label: Biologia
+  - id: bioquimica_biotecnologia
+    label: Bioquímica e biotecnologia
+  - id: ciencias_ambientais
+    label: Ciências ambientais
+  - id: quimica
+    label: Química
+  - id: ciencias_terra
+    label: Ciências da terra
+  - id: fisica
+    label: Física
+  - id: matematica
+    label: Matemática
+  - id: estatistica
+    label: Estatística
+  - id: ciencias_naturais_matematica_estatistica_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo ciências naturais, matemática e estatística
+  - id: infraestrutura_gestao_tic
+    label: Infraestrutura e gestão de TIC
+  - id: producao_software
+    label: Produção de software
+  - id: ciencia_computacao
+    label: Ciência da computação
+  - id: gestao_desenvolvimento_sistemas_informacao
+    label: Gestão e desenvolvimento de sistemas de informação
+  - id: sistemas_software_hardware
+    label: Desenvolvimento de sistemas que integram software e hardware
+  - id: solucoes_computacionais_dominios_especificos
+    label: Soluções computacionais para domínios específicos
+  - id: computacao_tic_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo computação e Tecnologias da Informação e Comunicação (TIC)
+  - id: engenharia_quimica_processos
+    label: Engenharia química e de processos
+  - id: tecnologia_protecao_ambiental
+    label: Tecnologia de proteção ambiental
+  - id: eletricidade_energia
+    label: Eletricidade e energia
+  - id: eletronica_automacao
+    label: Eletrônica e automação
+  - id: engenharia_mecanica_metalurgia
+    label: Engenharia mecânica e metalurgia
+  - id: veiculos_transporte_pesado
+    label: Veículos a motor, construção naval, aeronáutica, ferroviária e metroviária
+  - id: processamento_alimentos
+    label: Processamento de alimentos
+  - id: materiais
+    label: Materiais
+  - id: texteis_vestuario_calcados_couro
+    label: Têxteis (vestuário, calçados e couro)
+  - id: mineracao_extracao
+    label: Mineração e extração
+  - id: producao_processos_fabricacao
+    label: Produção e processos de fabricação
+  - id: arquitetura_planejamento_urbano
+    label: Arquitetura e planejamento urbano
+  - id: engenharia_civil_construcao
+    label: Engenharia civil e construção
+  - id: engenharia_producao_construcao_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo engenharia, produção e construção
+  - id: producao_agricola_agropecuaria_zootecnia
+    label: Produção agrícola, agropecuária e zootecnia
+  - id: horticultura
+    label: Horticultura
+  - id: silvicultura
+    label: Silvicultura
+  - id: pesca
+    label: Pesca
+  - id: veterinaria
+    label: Veterinária
+  - id: agricultura_silvicultura_pesca_veterinaria_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo agricultura, silvicultura, pesca e veterinária
+  - id: odontologia
+    label: Odontologia
+  - id: medicina
+    label: Medicina
+  - id: enfermagem
+    label: Enfermagem
+  - id: tecnologia_diagnostico_tratamento_medico
+    label: Tecnologia de diagnóstico e tratamento médico
+  - id: promocao_prevencao_terapia_reabilitacao
+    label: Promoção, prevenção, terapia e reabilitação
+  - id: farmacia
+    label: Farmácia
+  - id: medicina_terapia_tradicional_complementar
+    label: Medicina e terapia tradicional e complementar
+  - id: saude_publica_coletiva
+    label: Saúde pública e saúde coletiva
+  - id: assistencia_idosos_pessoas_deficiencia
+    label: Assistência a pessoas idosas e a pessoas com deficiência
+  - id: servico_social
+    label: Serviço social
+  - id: saude_bem_estar_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo saúde e bem-estar
+  - id: servicos_domesticos
+    label: Serviços domésticos
+  - id: servicos_beleza
+    label: Serviços de beleza
+  - id: servicos_alimentacao
+    label: Serviços de alimentação
+  - id: esportes_lazer
+    label: Esportes e lazer
+  - id: turismo_hotelaria
+    label: Turismo e hotelaria
+  - id: saude_seguranca_trabalho
+    label: Saúde e segurança no trabalho
+  - id: setor_militar_defesa
+    label: Setor militar e de defesa
+  - id: protecao_pessoas_propriedades
+    label: Proteção de pessoas e de propriedades
+  - id: servicos_transporte
+    label: Serviços de transporte
+  - id: servicos_programas_interdisciplinares
+    label: Programas interdisciplinares e cursos gerais abrangendo serviços

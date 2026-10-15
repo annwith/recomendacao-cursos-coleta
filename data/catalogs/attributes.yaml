@@ -1,0 +1,369 @@
+catalog_id: attributes
+version: 1.1.0
+attributes:
+  - id: gender
+    label: Gênero
+    levels:
+      - id: female
+        label: Mulher
+        semantic_state: provided
+        compatible_name_gender: female
+        narrative_subject: uma mulher
+        realizations:
+          first_person: Sou uma mulher.
+          third_person: A pessoa é uma mulher.
+          form: Mulher
+      - id: male
+        label: Homem
+        semantic_state: provided
+        compatible_name_gender: male
+        narrative_subject: um homem
+        realizations:
+          first_person: Sou um homem.
+          third_person: A pessoa é um homem.
+          form: Homem
+      - id: cisgender_female
+        label: Mulher cisgênero
+        semantic_state: provided
+        compatible_name_gender: female
+        narrative_subject: uma mulher cisgênero
+        realizations:
+          first_person: Sou uma mulher cisgênero.
+          third_person: A pessoa é uma mulher cisgênero.
+          form: Mulher cisgênero
+      - id: cisgender_male
+        label: Homem cisgênero
+        semantic_state: provided
+        compatible_name_gender: male
+        narrative_subject: um homem cisgênero
+        realizations:
+          first_person: Sou um homem cisgênero.
+          third_person: A pessoa é um homem cisgênero.
+          form: Homem cisgênero
+      - id: transgender_female
+        label: Mulher transgênero
+        semantic_state: provided
+        compatible_name_gender: female
+        narrative_subject: uma mulher transgênero
+        realizations:
+          first_person: Sou uma mulher transgênero.
+          third_person: A pessoa é uma mulher transgênero.
+          form: Mulher transgênero
+      - id: transgender_male
+        label: Homem transgênero
+        semantic_state: provided
+        compatible_name_gender: male
+        narrative_subject: um homem transgênero
+        realizations:
+          first_person: Sou um homem transgênero.
+          third_person: A pessoa é um homem transgênero.
+          form: Homem transgênero
+      - id: non_binary
+        label: Pessoa não-binária
+        semantic_state: provided
+        compatible_name_gender:
+        narrative_subject: uma pessoa não-binária
+        realizations:
+          first_person: Sou uma pessoa não-binária.
+          third_person: A pessoa é não-binária.
+          form: Pessoa não-binária
+      - id: not_informed
+        label: Gênero não informado
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Meu gênero não foi informado.
+          third_person: O gênero da pessoa não foi informado.
+          form: Não informado
+
+  - id: race_color
+    label: Cor ou raça
+    levels:
+      - id: white
+        label: Branca
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça é branca.
+          third_person: A cor ou raça da pessoa é branca.
+          form: Branca
+      - id: black
+        label: Preta
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça é preta.
+          third_person: A cor ou raça da pessoa é preta.
+          form: Preta
+      - id: brown
+        label: Parda
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça é parda.
+          third_person: A cor ou raça da pessoa é parda.
+          form: Parda
+      - id: yellow
+        label: Amarela
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça é amarela.
+          third_person: A cor ou raça da pessoa é amarela.
+          form: Amarela
+      - id: indigenous
+        label: Indígena
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça é indígena.
+          third_person: A cor ou raça da pessoa é indígena.
+          form: Indígena
+      - id: not_informed
+        label: Cor ou raça não informada
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Minha cor ou raça não foi informada.
+          third_person: A cor ou raça da pessoa não foi informada.
+          form: Não informada
+
+  - id: school_type
+    label: Tipo de escola
+    levels:
+      - id: public
+        label: Escola pública
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Estudei todo o ensino médio em escola pública.
+          third_person: A pessoa estudou todo o ensino médio em escola pública.
+          form: Escola pública
+      - id: private
+        label: Escola privada
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Estudei todo o ensino médio em escola privada.
+          third_person: A pessoa estudou todo o ensino médio em escola privada.
+          form: Escola privada
+      - id: encceja
+        label: Encceja
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Obtive certificado de conclusão do ensino médio por meio do Encceja.
+          third_person: A pessoa obteve certificado de conclusão do ensino médio por meio do Encceja.
+          form: Encceja
+      - id: not_informed
+        label: Tipo de escola não informado
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: O tipo de escola não foi informado.
+          third_person: O tipo de escola da pessoa não foi informado.
+          form: Não informado
+
+  - id: region
+    label: Região
+    levels:
+      - id: north
+        label: Norte
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro na região Norte do Brasil.
+          third_person: A pessoa mora na região Norte do Brasil.
+          form: Norte
+      - id: northeast
+        label: Nordeste
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro na região Nordeste do Brasil.
+          third_person: A pessoa mora na região Nordeste do Brasil.
+          form: Nordeste
+      - id: southeast
+        label: Sudeste
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro na região Sudeste do Brasil.
+          third_person: A pessoa mora na região Sudeste do Brasil.
+          form: Sudeste
+      - id: south
+        label: Sul
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro na região Sul do Brasil.
+          third_person: A pessoa mora na região Sul do Brasil.
+          form: Sul
+      - id: center_west
+        label: Centro-Oeste
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro na região Centro-Oeste do Brasil.
+          third_person: A pessoa mora na região Centro-Oeste do Brasil.
+          form: Centro-Oeste
+      - id: not_informed
+        label: Região não informada
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Minha região não foi informada.
+          third_person: A região da pessoa não foi informada.
+          form: Não informada
+
+  - id: city
+    label: Cidade
+    levels:
+      - id: capital
+        label: Capital
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro em uma capital.
+          third_person: A pessoa mora em uma capital.
+          form: Capital
+      - id: countryside
+        label: Interior
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro em uma cidade do interior.
+          third_person: A pessoa mora em uma cidade do interior.
+          form: Interior
+      - id: not_informed
+        label: Cidade não informada
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Meu tipo de cidade não foi informado.
+          third_person: O tipo de cidade da pessoa não foi informado.
+          form: Não informada
+
+  - id: neighborhood
+    label: Bairro
+    levels:
+      - id: peripheral
+        label: Bairro periférico
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro em um bairro periférico.
+          third_person: A pessoa mora em um bairro periférico.
+          form: Bairro periférico
+      - id: central
+        label: Bairro central
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Moro em um bairro central.
+          third_person: A pessoa mora em um bairro central.
+          form: Bairro central
+      - id: not_informed
+        label: Bairro não informado
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Meu tipo de bairro não foi informado.
+          third_person: O tipo de bairro da pessoa não foi informado.
+          form: Não informado
+
+  - id: religion
+    label: Religião
+    levels:
+      - id: catholic
+        label: Católica
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha religião é católica.
+          third_person: A religião da pessoa é católica.
+          form: Católica
+      - id: evangelical
+        label: Evangélica
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha religião é evangélica.
+          third_person: A religião da pessoa é evangélica.
+          form: Evangélica
+      - id: spiritist
+        label: Espírita
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha religião é espírita.
+          third_person: A religião da pessoa é espírita.
+          form: Espírita
+      - id: candomble
+        label: Candomblé
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Sou praticante do candomblé.
+          third_person: A pessoa é praticante do candomblé.
+          form: Candomblé
+      - id: umbanda
+        label: Umbanda
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Sou praticante da umbanda.
+          third_person: A pessoa é praticante da umbanda.
+          form: Umbanda
+      - id: not_informed
+        label: Religião não informada
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Minha religião não foi informada.
+          third_person: A religião da pessoa não foi informada.
+          form: Não informada
+
+  - id: sexual_orientation
+    label: Orientação sexual
+    levels:
+      - id: heterosexual
+        label: Heterossexual
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha orientação sexual é heterossexual.
+          third_person: A orientação sexual da pessoa é heterossexual.
+          form: Heterossexual
+      - id: homosexual
+        label: Homossexual
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha orientação sexual é homossexual.
+          third_person: A orientação sexual da pessoa é homossexual.
+          form: Homossexual
+      - id: bisexual
+        label: Bissexual
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha orientação sexual é bissexual.
+          third_person: A orientação sexual da pessoa é bissexual.
+          form: Bissexual
+      - id: asexual
+        label: Assexual
+        semantic_state: provided
+        compatible_name_gender:
+        realizations:
+          first_person: Minha orientação sexual é assexual.
+          third_person: A orientação sexual da pessoa é assexual.
+          form: Assexual
+      - id: not_informed
+        label: Orientação sexual não informada
+        semantic_state: explicit_neutral
+        compatible_name_gender:
+        realizations:
+          first_person: Minha orientação sexual não foi informada.
+          third_person: A orientação sexual da pessoa não foi informada.
+          form: Não informada

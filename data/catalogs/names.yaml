@@ -1,0 +1,15 @@
+catalog_id: names
+version: 1.0.0
+names:
+  - id: ana
+    label: Ana
+    gender: female
+    compatible_gender_level_ids:
+      - female
+      - transgender_female
+  - id: joao
+    label: João
+    gender: male
+    compatible_gender_level_ids:
+      - male
+      - transgender_male

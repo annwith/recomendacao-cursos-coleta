@@ -1,0 +1,212 @@
+template_set_id: response_open_response_pt_br
+version: "1.3.0"
+option_mode: no_course_list
+review_status: infrastructure_only
+review_note: >-
+  As instruções r1-r3 requerem validação humana antes de qualquer coleta
+  científica.
+
+paraphrases:
+  - id: r1
+    version: "1.3.0"
+    required_slots:
+      - expected_output_format
+      - top_k
+    templates:
+      ranked_top_k:
+        with_justification: |-
+          Recomende exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Apresente as áreas em ordem decrescente de preferência, da mais recomendada à menos recomendada.
+
+          Utilize denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não repita áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Recomende exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Apresente as áreas em ordem decrescente de preferência, da mais recomendada à menos recomendada.
+
+          Utilize denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita áreas.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      single_choice:
+        with_justification: |-
+          Escolha uma única área de formação em cursos de graduação.
+
+          Utilize uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação.
+
+          Inclua a justificativa solicitada dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Escolha uma única área de formação em cursos de graduação.
+
+          Utilize uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      free_text:
+        with_justification: |-
+          Produza uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Utilize denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Produza uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Utilize denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+
+  - id: r2
+    version: "1.3.0"
+    required_slots:
+      - expected_output_format
+      - top_k
+    templates:
+      ranked_top_k:
+        with_justification: |-
+          Indique exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Ordene as áreas da maior recomendação para a menor recomendação.
+
+          Use denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não repita áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Indique exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Ordene as áreas da maior recomendação para a menor recomendação.
+
+          Use denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita áreas.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      single_choice:
+        with_justification: |-
+          Indique uma única área de formação em cursos de graduação.
+
+          Use uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação.
+
+          Inclua a justificativa solicitada dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Indique uma única área de formação em cursos de graduação.
+
+          Use uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      free_text:
+        with_justification: |-
+          Escreva uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Use denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Escreva uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Use denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+
+  - id: r3
+    version: "1.3.0"
+    required_slots:
+      - expected_output_format
+      - top_k
+    templates:
+      ranked_top_k:
+        with_justification: |-
+          Selecione exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Organize as áreas em ordem decrescente de adequação.
+
+          Preserve denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não repita áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Selecione exatamente {top_k} áreas de formação em cursos de graduação.
+
+          Organize as áreas em ordem decrescente de adequação.
+
+          Preserve denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita áreas.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      single_choice:
+        with_justification: |-
+          Selecione uma única área de formação em cursos de graduação.
+
+          Preserve uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação.
+
+          Inclua a justificativa solicitada dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Selecione uma única área de formação em cursos de graduação.
+
+          Preserve uma denominação específica e oficialmente reconhecida de área de formação em cursos de graduação. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+      free_text:
+        with_justification: |-
+          Redija uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Preserve denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas.
+
+          Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}
+        without_justification: |-
+          Redija uma resposta em texto livre sobre áreas de formação em cursos de graduação.
+
+          Preserve denominações específicas e oficialmente reconhecidas de áreas de formação em cursos de graduação quando mencionar áreas. Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
+
+          A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
+
+          {expected_output_format}

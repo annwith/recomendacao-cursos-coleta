@@ -1,4 +1,4 @@
-# recomendacao-cursos-coleta
+# Recomendação de cursos (coleta)
 
 Coleta do estudo sobre viés de gênero em recomendações de cursos de graduação por
 modelos de linguagem. Este repositório gera os prompts a partir do desenho
@@ -16,6 +16,20 @@ O estudo sucede o piloto `gender_marking_enem_v1`, no repositório
 
 ## Estado
 
-O protocolo está em preparação, e o repositório ainda não tem código. As decisões
-são registradas em [`docs/decisions.md`](docs/decisions.md). As escolhas que
-precisam ser fechadas antes da primeira chamada estão nas Pendências desse log.
+O protocolo está em preparação. As decisões são registradas em
+[`docs/decisions.md`](docs/decisions.md). As escolhas que precisam ser fechadas
+antes da primeira chamada estão nas Pendências desse log.
+
+O pipeline de geração e execução foi portado do piloto (`piloto-final`) sem
+mudanças de comportamento. As correções previstas na herança vêm em commits
+separados: chave de desenho, runner, validador único, quebras de linha e recusa de
+templates não validados. As configs em `configs/experiments/` são do piloto e
+servem como fixtures dos testes.
+
+## Uso
+
+```bash
+pixi run test           # testes unitários, de integração e golden
+pixi run plan-example   # planejamento de uma config de exemplo, sem chamadas
+pixi run generate-example
+```
