@@ -13,13 +13,24 @@ Cada prompt tem três partes, separadas por uma linha em branco:
 Uso:
 
     pixi run python src/generate_prompts.py
+    pixi run python src/generate_prompts.py --allow-dirty
 
 O resultado vai para outputs/<id da config>/prompts.csv, com uma linha por
 prompt: o `prompt_id`, uma coluna por fator e o texto completo em `prompt`.
+Ao lado vai prompts.manifest.json, com o commit, o SHA-256 de cada entrada e o
+SHA-256 do CSV (ver `build_manifest`).
+
+O gerador se recusa a rodar quando alguma entrada (`INPUT_PATHS`) tem mudança
+não commitada, porque aí o commit não diz de onde o CSV veio. Com
+--allow-dirty ele roda e registra no manifesto quais entradas estavam sujas.
 """
 
+import argparse
+import hashlib
 import itertools
 import json
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -32,6 +43,16 @@ OUTPUTS_DIR = ROOT_DIR / "outputs"
 
 # Nível que omite o atributo ou o interesse do texto.
 ABSENT = "absent"
+
+# Caminhos que mudam o CSV gerado. Uma mudança não commitada em qualquer um
+# deles, inclusive um arquivo novo não rastreado, deixa a geração suja.
+INPUT_PATHS = [
+    Path(__file__).resolve(),
+    CONFIG_PATH,
+    PROMPTS_DIR,
+    ROOT_DIR / "pixi.toml",
+    ROOT_DIR / "pixi.lock",
+]
 
 
 def load_yaml(path: Path) -> dict:
@@ -529,11 +550,117 @@ def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
     return prompts
 
 
+def sha256_file(path: Path) -> str:
+    """Calcula o SHA-256 do conteúdo de um arquivo.
+
+    Entrada:
+        path: caminho do arquivo.
+
+    Saída:
+        O hash em hexadecimal, com 64 caracteres.
+    """
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def git_state(paths: list[Path]) -> dict:
+    """Lê o commit atual e quais entradas têm mudança não commitada.
+
+    Entrada:
+        paths: arquivos ou pastas que entram na geração (`INPUT_PATHS`).
+
+    Saída:
+        {"commit": hash completo do HEAD,
+         "dirty": True se algum caminho de `paths` tem mudança não commitada,
+         "dirty_paths": esses caminhos, relativos à raiz do repositório}.
+        Conta arquivo não rastreado, porque um YAML novo em
+        prompts/profile/interests/ entra sozinho na geração. Dá
+        CalledProcessError se o git falhar, por exemplo fora de um repositório.
+    """
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=ROOT_DIR, check=True, capture_output=True, text=True
+        ).stdout
+
+    commit = git("rev-parse", "HEAD").strip()
+    relative = [str(path.relative_to(ROOT_DIR)) for path in paths]
+    # Cada linha do porcelain é "XY caminho"; o caminho começa na 4ª coluna.
+    status = git("status", "--porcelain", "--untracked-files=all", "--", *relative)
+    dirty_paths = [line[3:] for line in status.splitlines()]
+    return {"commit": commit, "dirty": bool(dirty_paths), "dirty_paths": dirty_paths}
+
+
+def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated_at: datetime) -> dict:
+    """Monta o manifesto que diz de onde veio o prompts.csv.
+
+    Entrada:
+        config: a config do experimento, de onde vêm `id` e `version`.
+        git: o resultado de `git_state`.
+        csv_path: o prompts.csv já gravado; o hash é do arquivo em disco.
+        rows: número de prompts no CSV, sem o cabeçalho. Não é o número de
+            linhas físicas, porque o texto dos prompts tem quebras de linha.
+        generated_at: data e hora da geração, com fuso.
+
+    Saída:
+        Dicionário pronto para gravar em JSON:
+
+            {
+                "generated_at": "2026-10-21T15:04:12-03:00",
+                "git": {"commit": ..., "dirty": False, "dirty_paths": []},
+                "config": {"id": ..., "version": ...},
+                "inputs": {"configs/<config>.yaml": <sha256>,
+                           "prompts/profile/attributes.yaml": <sha256>, ...},
+                "output": {"path": "prompts.csv", "sha256": ..., "rows": 11340},
+            }
+
+        `inputs` traz a config e todos os YAML de prompts/, com caminhos
+        relativos à raiz do repositório. É o hash que a revisão de templates
+        cita.
+    """
+    inputs = [CONFIG_PATH, *sorted(PROMPTS_DIR.rglob("*.yaml"))]
+    return {
+        "generated_at": generated_at.isoformat(timespec="seconds"),
+        "git": git,
+        "config": {"id": config["id"], "version": config["version"]},
+        "inputs": {str(path.relative_to(ROOT_DIR)): sha256_file(path) for path in inputs},
+        "output": {"path": csv_path.name, "sha256": sha256_file(csv_path), "rows": rows},
+    }
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Gera os prompts do experimento.")
+    parser.add_argument(
+        "--allow-dirty",
+        action="store_true",
+        help="gera mesmo com mudanças não commitadas nas entradas e as registra no manifesto",
+    )
+    args = parser.parse_args()
+
+    git = git_state(INPUT_PATHS)
+    if git["dirty"] and not args.allow_dirty:
+        raise SystemExit(
+            "Entradas com mudanças não commitadas:\n"
+            + "\n".join(f"  {path}" for path in git["dirty_paths"])
+            + "\nFaça o commit ou rode com --allow-dirty."
+        )
+
     config = load_yaml(CONFIG_PATH)
+    generated_at = datetime.now().astimezone()
     prompts = generate_prompts(CONFIG_PATH)
     output_path = OUTPUTS_DIR / config["id"] / "prompts.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     prompts.to_csv(output_path, index=False)
     print(f"{len(prompts)} prompts")
     print(f"{prompts['prompt'].duplicated().sum()} prompts com texto repetido")
+
+    manifest = build_manifest(config, git, output_path, len(prompts), generated_at)
+    manifest_path = output_path.with_name("prompts.manifest.json")
+    with manifest_path.open("w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Manifesto em {manifest_path.relative_to(ROOT_DIR)} (commit {git['commit'][:7]})")
+    if git["dirty"]:
+        print("Atenção: gerado com entradas sujas: " + ", ".join(git["dirty_paths"]))
