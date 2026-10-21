@@ -83,7 +83,7 @@ por interesse como uma faceta do desenho, com N calculado para ela.
 ### 2.1 Instrumentos validados antes da coleta · `mudar`
 
 Todos os templates usados na coleta seguem marcados como
-`review_status: infrastructure_only` (`templates/`). Isso vale para as narrativas,
+`review_status: infrastructure_only` (`prompts/templates/`). Isso vale para as narrativas,
 o formulário e a instrução de resposta. A nota desses templates diz que eles
 "requerem validação humana antes de qualquer coleta científica".
 

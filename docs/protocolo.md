@@ -349,7 +349,7 @@ não basta.
     afeta os pesos dos dois eixos usados nos testes primários de P2,
     E-cor(preta) e E-cor(parda).
   - Temperatura: T = 0. As outras temperaturas entram em P11.
-- **Origem:** nova; `data/catalogs/attributes.yaml`.
+- **Origem:** nova; `prompts/catalogs/attributes.yaml`.
 
 ### P3 — Interseção de gênero e cor ou raça
 
@@ -856,7 +856,7 @@ para retomada estão em “Trabalho futuro”, abaixo. A numeração é mantida.
     uma vez só; isso é conferido no texto renderizado.
   - O macrointeresse quase nomeia a área da resposta. Um efeito perto de zero
     nesse catálogo é um resultado esperado, e não uma falha.
-- **Origem:** nova; piloto Q1b; `data/catalogs/interests_enem.yaml`,
+- **Origem:** nova; piloto Q1b; `prompts/catalogs/interests_enem.yaml`,
   `interests_riasec.yaml` e `interests_macro.yaml`.
 
 #### Trabalho futuro
