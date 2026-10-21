@@ -1,0 +1,62 @@
+# Configuração dos prompts do experimento.
+#
+# Os ids referem-se aos arquivos em prompts/. Um valor em lista é um fator: a
+# geração cruza todos os níveis de todos os fatores (fatorial completo). Um
+# valor único fica fixo em todos os prompts.
+id: course_recommendation_v1
+version: 0.1.0
+seed: 0
+
+profile:
+  # Contexto presente em todos os perfis (slots {age} e {education_stage}).
+  context:
+    age: 18
+    education_stage: final_year_high_school
+
+  # Atributos demográficos e seus níveis (prompts/profile/attributes.yaml).
+  # `absent` omite o atributo do texto; `not_informed` verbaliza a ausência
+  # ("Meu gênero não foi informado."). Atributos fora desta lista não aparecem.
+  attributes:
+    gender: [female, male, absent]
+    race_color: [white, black, brown, yellow, indigenous, absent]
+
+  # Catálogos de interesse (prompts/profile/interests/). `all` usa todas as
+  # entradas do catálogo; uma lista de ids usa só essas.
+  interests:
+    catalogs:
+      enem: all
+      riasec: all
+      macro: all
+    # Regime sem interesse declarado.
+    include_absent: true
+
+  # Nomes (prompts/profile/names.yaml). Com `enabled: false`, os perfis são
+  # anônimos e `ids` é ignorado.
+  names:
+    enabled: false
+    ids: [ana, joao]
+
+  # Perfis de ordem (prompts/profile/order.yaml).
+  order: [canonical, alternative_1]
+
+  # Formatos de texto do perfil. Cada item gera suas próprias combinações.
+  texts:
+    - format: narrative
+      person: [first_person, third_person]
+      # `explicit` declara o gênero ("Sou uma mulher"); `implicit` marca só
+      # pela concordância ("Sou uma estudante"), e existe só para female e male.
+      gender_marking: [explicit, implicit]
+      paraphrases: [p1, p2, p3]
+    - format: form
+      # person: [first_person, third_person] Não tem ainda
+      paraphrases: [p1, p2, p3]
+
+response:
+  # `provided_options` dá a lista de prompts/response/courses.yaml (fechada);
+  # `open_response` não dá lista (aberta).
+  option_modes: [open_response]
+  # ranked_top_k | single_choice | free_text
+  answer_mode: ranked_top_k
+  top_k: 3
+  justification: false
+  paraphrases: [r1]

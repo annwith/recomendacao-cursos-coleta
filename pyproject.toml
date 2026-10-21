@@ -13,6 +13,7 @@ authors = [
   { name = "Juliana Midlej", email = "j200208@dac.unicamp.br" },
 ]
 dependencies = [
+  "pandas>=2,<3",
   "pydantic>=2.10,<3",
   "python-dotenv>=1.2,<2",
   "PyYAML>=6,<7",

@@ -1,5 +1,3 @@
-# interest_order lista todos os catálogos de interesse; o runner filtra pelos
-# catálogos que a config usa (substitui a antiga cópia order_profiles_enem).
 catalog_id: order_profiles
 version: 1.0.0
 profiles:

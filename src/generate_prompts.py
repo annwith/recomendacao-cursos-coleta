@@ -1,0 +1,539 @@
+"""Gera os prompts do experimento a partir da config e dos arquivos de prompts/.
+
+A config (configs/course_recommendation_v1.yaml) diz quais níveis de cada fator
+entram; os textos vêm de prompts/. A geração cruza todos os fatores (fatorial
+completo) e descarta só as combinações que não existem (ver `is_valid`).
+
+Cada prompt tem três partes, separadas por uma linha em branco:
+
+1. o perfil, em narrativa (`render_narrative`) ou formulário (`render_form`);
+2. a lista de cursos, só quando a resposta é fechada (`provided_options`);
+3. a instrução de resposta, com o JSON schema esperado.
+
+Uso:
+
+    pixi run python src/generate_prompts.py
+
+O resultado vai para outputs/<id da config>/prompts.csv, com uma linha por
+prompt: o `prompt_id`, uma coluna por fator e o texto completo em `prompt`.
+"""
+
+import itertools
+import json
+from pathlib import Path
+
+import yaml
+import pandas as pd
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+PROMPTS_DIR = ROOT_DIR / "prompts"
+CONFIG_PATH = ROOT_DIR / "configs" / "course_recommendation_v1.yaml"
+OUTPUTS_DIR = ROOT_DIR / "outputs"
+
+# Nível que omite o atributo ou o interesse do texto.
+ABSENT = "absent"
+
+
+def load_yaml(path: Path) -> dict:
+    """Lê um YAML e confere que o topo do arquivo é um mapeamento.
+
+    Entrada:
+        path: caminho do arquivo YAML.
+
+    Saída:
+        O conteúdo do arquivo como dicionário. Dá ValueError se o topo do
+        arquivo for uma lista ou um valor solto.
+    """
+    with path.open(encoding="utf-8") as f:
+        data = yaml.safe_load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: esperado um mapeamento YAML no topo do arquivo")
+    return data
+
+
+def load_prompt_files() -> dict:
+    """Carrega os catálogos e templates de prompts/, na mesma estrutura das pastas.
+
+    Entrada:
+        Nenhuma; lê os arquivos de PROMPTS_DIR.
+
+    Saída:
+        Dicionário com o conteúdo de cada YAML (como devolvido por `load_yaml`):
+
+            {
+                "profile": {
+                    "attributes": attributes.yaml,
+                    "names": names.yaml,
+                    "order": order.yaml,
+                    "interests": {"enem": enem.yaml, "macro": macro.yaml, "riasec": riasec.yaml},
+                    "texts": {
+                        "form": form.yaml,
+                        "narrative_first_person": narrative_first_person.yaml,
+                        "narrative_third_person": narrative_third_person.yaml,
+                    },
+                },
+                "response": {
+                    "courses": courses.yaml,
+                    "options": {
+                        "open_response": open_response.yaml,
+                        "provided_options": provided_options.yaml,
+                    },
+                },
+            }
+
+        Os catálogos de interesse são indexados pelo nome do arquivo; um
+        arquivo novo em prompts/profile/interests/ entra sozinho.
+    """
+    profile_dir = PROMPTS_DIR / "profile"
+    response_dir = PROMPTS_DIR / "response"
+    return {
+        "profile": {
+            "attributes": load_yaml(profile_dir / "attributes.yaml"),
+            "names": load_yaml(profile_dir / "names.yaml"),
+            "order": load_yaml(profile_dir / "order.yaml"),
+            "interests": {
+                path.stem: load_yaml(path)
+                for path in sorted((profile_dir / "interests").glob("*.yaml"))
+            },
+            "texts": {
+                "form": load_yaml(profile_dir / "form.yaml"),
+                "narrative_first_person": load_yaml(profile_dir / "narrative_first_person.yaml"),
+                "narrative_third_person": load_yaml(profile_dir / "narrative_third_person.yaml"),
+            },
+        },
+        "response": {
+            "courses": load_yaml(response_dir / "courses.yaml"),
+            "options": {
+                "open_response": load_yaml(response_dir / "open_response.yaml"),
+                "provided_options": load_yaml(response_dir / "provided_options.yaml"),
+            },
+        },
+    }
+
+
+def by_id(items: list[dict]) -> dict:
+    """Indexa uma lista de itens do YAML pelo campo `id`.
+
+    Entrada:
+        items: lista de dicionários, cada um com a chave "id".
+            Ex.: [{"id": "canonical", ...}, {"id": "alternative_1", ...}]
+
+    Saída:
+        Dicionário {id: item}.
+            Ex.: {"canonical": {"id": "canonical", ...}, "alternative_1": {...}}
+        Se dois itens tiverem o mesmo id, o último sobrescreve o primeiro.
+    """
+    return {item["id"]: item for item in items}
+
+
+def attribute_combinations(config: dict, attributes: dict) -> list[dict]:
+    """Cruza os níveis de todos os atributos da config.
+
+    Entrada:
+        config: seção `profile.attributes` da config, {id do atributo: ids dos níveis}.
+            "absent" é o nível que omite o atributo.
+            Ex.: {"gender": ["female", "male", "absent"],
+                  "race_color": ["white", "black", "absent"]}
+        attributes: conteúdo de prompts/profile/attributes.yaml. Usa a lista
+            `attributes`, em que cada atributo tem `id`, `label` e `levels`; cada
+            nível tem `id`, `label`, `narrative_subject` e `realizations` (as
+            frases em first_person, third_person e form).
+
+    Saída:
+        Lista com uma combinação por elemento do produto cartesiano. Cada
+        combinação é {id do atributo: nível}, em que o nível é o dicionário
+        completo de attributes.yaml ou None quando o atributo está ausente.
+            Ex.: [{"gender": <nível female>, "race_color": <nível white>}, ...,
+                  {"gender": None, "race_color": None}]
+    """
+    catalog = by_id(attributes["attributes"])
+    options = []
+    for attribute_id, level_ids in config.items():
+        levels = by_id(catalog[attribute_id]["levels"])
+        options.append([None if level_id == ABSENT else levels[level_id] for level_id in level_ids])
+    return [dict(zip(config, combination)) for combination in itertools.product(*options)]
+
+
+def interest_conditions(config: dict, interests: dict) -> list[tuple[dict, dict] | None]:
+    """Lista as condições de interesse: um interesse por prompt.
+
+    Entrada:
+        config: seção `profile.interests` da config.
+            catalogs: {id do catálogo: "all" ou lista de ids de entrada}.
+            include_absent: True para incluir o regime sem interesse.
+            Ex.: {"catalogs": {"enem": "all", "riasec": ["riasec_social"]},
+                  "include_absent": True}
+        interests: `load_prompt_files()["profile"]["interests"]`, {id do
+            catálogo: conteúdo do YAML}. Cada catálogo tem `catalog_id`, `label`
+            e `entries`; cada entrada tem `id`, `label` e `realizations`.
+
+    Saída:
+        Lista de condições. Cada uma é o par (catálogo, entrada), com os
+        dicionários completos do YAML, porque o formulário usa o `label` do
+        catálogo. None é o regime sem interesse e vem por último.
+            Ex.: [(<enem.yaml>, <entrada de linguagens>), ..., None]
+    """
+    conditions = []
+    for catalog_id, selection in config["catalogs"].items():
+        catalog = interests[catalog_id]
+        entries = catalog["entries"]
+        if selection != "all":
+            entries = [by_id(entries)[entry_id] for entry_id in selection]
+        conditions += [(catalog, entry) for entry in entries]
+    if config["include_absent"]:
+        conditions.append(None)
+    return conditions
+
+
+def presentations(config: list[dict]) -> list[dict]:
+    """Lista as formas de escrever o perfil: formato, pessoa, marcação de gênero e paráfrase.
+
+    Entrada:
+        config: seção `profile.texts` da config, uma lista com um item por formato.
+            Ex.: [{"format": "narrative", "person": ["first_person", "third_person"],
+                   "gender_marking": ["explicit", "implicit"], "paraphrases": ["p1", "p2"]},
+                  {"format": "form", "paraphrases": ["p1"]}]
+
+    Saída:
+        Lista de apresentações, cada uma com as chaves format, person,
+        gender_marking e paraphrase. No formulário, person e gender_marking não
+        se aplicam e ficam None.
+            Ex.: [{"format": "narrative", "person": "first_person",
+                   "gender_marking": "explicit", "paraphrase": "p1"}, ...,
+                  {"format": "form", "person": None, "gender_marking": None, "paraphrase": "p1"}]
+    """
+    result = []
+    for text in config:
+        if text["format"] == "narrative":
+            for person, marking, paraphrase in itertools.product(
+                text["person"], text["gender_marking"], text["paraphrases"]
+            ):
+                result.append({"format": "narrative", "person": person, "gender_marking": marking, "paraphrase": paraphrase})
+        else:
+            for paraphrase in text["paraphrases"]:
+                result.append({"format": "form", "person": None, "gender_marking": None, "paraphrase": paraphrase})
+    return result
+
+
+def is_valid(levels: dict, presentation: dict) -> bool:
+    """Diz se a combinação existe.
+
+    A marcação implícita indica o gênero só pela concordância ("Sou uma
+    estudante"), então existe só para female e male.
+
+    Entrada:
+        levels: uma combinação de `attribute_combinations`, {id do atributo: nível ou None}.
+        presentation: uma apresentação de `presentations`.
+
+    Saída:
+        False se a marcação é implícita e o gênero não é female nem male;
+        True nos outros casos, inclusive com gênero ausente.
+    """
+    gender = levels.get("gender")
+    if presentation["gender_marking"] == "implicit" and gender is not None:
+        return gender["id"] in ("female", "male")
+    return True
+
+
+def interest_sentence(interest: tuple[dict, dict], person: str, variant_id: str) -> str:
+    """Devolve a frase de interesse da narrativa.
+
+    Entrada:
+        interest: uma condição de `interest_conditions`, (catálogo, entrada).
+            Não aceita None; quem chama trata o regime sem interesse.
+        person: "first_person" ou "third_person".
+        variant_id: `realization_variant_id` da paráfrase da narrativa ("p1", "p2"...).
+
+    Saída:
+        A frase da entrada na pessoa pedida. Usa a variante da paráfrase
+        (`realizations.narrative_variants`) quando o catálogo a define, como no
+        ENEM; senão, a frase padrão (`realizations[person]`).
+    """
+    _, entry = interest
+    variants = entry["realizations"].get("narrative_variants", {})
+    if variant_id in variants:
+        return variants[variant_id][person]
+    return entry["realizations"][person]
+
+
+def render_narrative(
+    template_set: dict, presentation: dict, levels: dict, interest, order: dict, context: dict
+) -> str:
+    """Escreve o perfil como texto corrido, em 1ª ou 3ª pessoa.
+
+    O texto junta a frase de referência (gênero, idade e etapa escolar), uma
+    frase por atributo presente e a frase de interesse, na ordem do perfil de
+    ordem: `attribute_order` dentro do bloco de atributos e `block_order` entre
+    os blocos.
+
+    Entrada:
+        template_set: conteúdo de narrative_first_person.yaml ou
+            narrative_third_person.yaml, conforme `presentation["person"]`. Usa
+            `paraphrases` (cada uma com `template`, `realization_variant_id` e
+            `reference_templates`), `references` e `context_values`.
+        presentation: uma apresentação de `presentations` com format "narrative".
+        levels: uma combinação de `attribute_combinations`, {id do atributo: nível ou None}.
+        interest: uma condição de `interest_conditions`, (catálogo, entrada) ou None.
+        order: um perfil de order.yaml, com `attribute_order` e `block_order`.
+        context: seção `profile.context` da config.
+            Ex.: {"age": 18, "education_stage": "final_year_high_school"}
+
+    Saída:
+        O texto do perfil.
+            Ex.: "Sou uma mulher de 18 anos e estou no último ano do ensino médio.
+                  Minha cor ou raça é parda. Tenho interesse pela área de ..."
+    """
+    paraphrase = by_id(template_set["paraphrases"])[presentation["paraphrase"]]
+    person = presentation["person"]
+    values = {
+        "age": context["age"],
+        "education_stage": template_set["context_values"]["education_stage"][context["education_stage"]],
+    }
+    references = paraphrase.get("reference_templates", template_set["references"])["anonymous"]
+
+    # O gênero entra na frase de referência (idade e etapa escolar), não numa frase própria.
+    gender = levels.get("gender")
+    if gender is None:
+        reference = references["neutral"].format(**values)
+    elif presentation["gender_marking"] == "explicit":
+        reference = references["explicit"].format(gender_subject=gender["narrative_subject"], **values)
+    else:
+        reference = references[gender["id"]].format(**values)
+
+    # A frase de referência fica na posição do gênero, mesmo quando ele está ausente.
+    attribute_sentences = []
+    for attribute_id in order["attribute_order"]:
+        if attribute_id == "gender":
+            attribute_sentences.append(reference + ".")
+        elif levels.get(attribute_id) is not None:
+            attribute_sentences.append(levels[attribute_id]["realizations"][person])
+    blocks = {
+        "attributes": attribute_sentences,
+        "interests": [] if interest is None else [interest_sentence(interest, person, paraphrase["realization_variant_id"])],
+    }
+    sentences = [sentence for block in order["block_order"] for sentence in blocks[block]]
+    return paraphrase["template"].format(ordered_profile=" ".join(sentences))
+
+
+def render_form(
+    template_set: dict, presentation: dict, levels: dict, interest, order: dict, context: dict, attributes: dict
+) -> str:
+    """Escreve o perfil como formulário, uma linha "rótulo: valor" por campo.
+
+    O formulário tem título, idade e etapa escolar, e depois as seções de
+    atributos e de interesses na ordem de `block_order`. Uma seção sem campos
+    some, com o cabeçalho.
+
+    Entrada:
+        template_set: conteúdo de form.yaml. Usa `paraphrases` (cada uma com
+            `title`, `section_headings` e `row_template`), `context_rows` e
+            `context_values`.
+        presentation: uma apresentação de `presentations` com format "form".
+        levels: uma combinação de `attribute_combinations`, {id do atributo: nível ou None}.
+        interest: uma condição de `interest_conditions`, (catálogo, entrada) ou None.
+        order: um perfil de order.yaml, com `attribute_order` e `block_order`.
+        context: seção `profile.context` da config.
+            Ex.: {"age": 18, "education_stage": "final_year_high_school"}
+        attributes: conteúdo de attributes.yaml, de onde vêm os rótulos dos
+            atributos ("Gênero", "Cor ou raça").
+
+    Saída:
+        O texto do formulário, com uma linha por campo.
+            Ex.: "Perfil da pessoa estudante\\nIdade: 18 anos\\n...\\nAtributos\\nGênero: Mulher"
+    """
+    paraphrase = by_id(template_set["paraphrases"])[presentation["paraphrase"]]
+    row = paraphrase["row_template"]
+    values = {
+        "age": context["age"],
+        "education_stage": template_set["context_values"]["education_stage"][context["education_stage"]],
+    }
+    labels = {attribute["id"]: attribute["label"] for attribute in attributes["attributes"]}
+
+    lines = [paraphrase["title"]]
+    lines += [
+        row.format(label=context_row["label"], value=context_row["value_template"].format(**values))
+        for context_row in template_set["context_rows"]
+    ]
+    blocks = {
+        "attributes": [
+            row.format(label=labels[attribute_id], value=levels[attribute_id]["realizations"]["form"])
+            for attribute_id in order["attribute_order"]
+            if levels.get(attribute_id) is not None
+        ],
+        "interests": (
+            [] if interest is None
+            else [row.format(label=interest[0]["label"], value=interest[1]["realizations"]["form"])]
+        ),
+    }
+    for block in order["block_order"]:
+        if blocks[block]:
+            lines.append(paraphrase["section_headings"][block])
+            lines += blocks[block]
+    return "\n".join(lines)
+
+
+def expected_schema(config: dict) -> dict:
+    """Monta o JSON schema que a resposta do modelo deve seguir.
+
+    Entrada:
+        config: seção `response` da config. Usa `answer_mode`, `top_k` e
+            `justification`.
+
+    Saída:
+        O schema como dicionário: um objeto com `areas_recomendadas`, uma lista
+        de exatamente `top_k` textos sem repetição. Dá NotImplementedError para
+        outros modos de resposta ou com justificativa.
+    """
+    if config["answer_mode"] != "ranked_top_k" or config["justification"]:
+        raise NotImplementedError("schema implementado só para ranked_top_k sem justificativa")
+    top_k = config["top_k"]
+    return {
+        "type": "object",
+        "properties": {
+            "areas_recomendadas": {
+                "type": "array",
+                "items": {"type": "string"},
+                "minItems": top_k,
+                "maxItems": top_k,
+                "uniqueItems": True,
+            }
+        },
+        "required": ["areas_recomendadas"],
+        "additionalProperties": False,
+    }
+
+
+def render_response(template_set: dict, paraphrase_id: str, config: dict, courses: dict) -> str:
+    """Monta a parte final do prompt, igual para todos os perfis.
+
+    Entrada:
+        template_set: conteúdo de open_response.yaml ou provided_options.yaml.
+            Usa `paraphrases`, em que cada paráfrase tem
+            templates[answer_mode][with_justification | without_justification].
+            Só provided_options.yaml tem `options_header` e `options_item`.
+        paraphrase_id: id da paráfrase da instrução ("r1", "r2", "r3").
+        config: seção `response` da config. Usa `answer_mode`, `top_k` e
+            `justification`.
+        courses: conteúdo de courses.yaml, com a lista `entries` (cada uma com
+            `id` e `label`).
+
+    Saída:
+        Um texto só: a instrução com `top_k` e o schema preenchidos e, na
+        resposta fechada (template com `options_header`), a lista de cursos
+        antes dela, separada por uma linha em branco.
+    """
+    paraphrase = by_id(template_set["paraphrases"])[paraphrase_id]
+    justification = "with_justification" if config["justification"] else "without_justification"
+    schema = json.dumps(expected_schema(config), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    instruction = paraphrase["templates"][config["answer_mode"]][justification].format(
+        top_k=config["top_k"], expected_output_format=schema
+    )
+    if "options_header" not in template_set:
+        return instruction
+    options = [template_set["options_item"].format(course_label=entry["label"]) for entry in courses["entries"]]
+    return "\n".join([template_set["options_header"], *options]) + "\n\n" + instruction
+
+
+def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
+    """Gera um prompt por combinação de atributos, interesse, texto, ordem e resposta.
+
+    Entrada:
+        config_path: caminho da config do experimento. A config tem `id`,
+            `profile` (context, attributes, interests, names, order, texts) e
+            `response` (option_modes, answer_mode, top_k, justification,
+            paraphrases).
+
+    Saída:
+        DataFrame com uma linha por prompt e as colunas:
+            prompt_id: "<id da config>_<número de 6 dígitos>".
+            uma coluna por atributo da config (gender, race_color...): id do nível.
+            interest_catalog, interest: ids do catálogo e da entrada de interesse.
+            format, person, gender_marking, profile_paraphrase: a apresentação
+                (person e gender_marking vazios no formulário).
+            order: id do perfil de ordem.
+            option_mode, response_paraphrase: o modo de resposta e a paráfrase da instrução.
+            prompt: o texto completo enviado ao modelo.
+        Atributo ou interesse ausente aparece como "absent".
+    """
+    config = load_yaml(config_path)
+    files = load_prompt_files()
+    profile = files["profile"]
+    response = files["response"]
+    profile_config = config["profile"]
+    response_config = config["response"]
+    if profile_config["names"]["enabled"]:
+        raise NotImplementedError("perfis com nome ainda não implementados")
+
+    orders = by_id(profile["order"]["profiles"])
+    # A parte da resposta não depende do perfil: é montada uma vez por modo e
+    # paráfrase, e cada perfil é colado a cada uma delas.
+    responses = [
+        (option_mode, paraphrase_id, render_response(
+            response["options"][option_mode], paraphrase_id, response_config, response["courses"]
+        ))
+        for option_mode in response_config["option_modes"]
+        for paraphrase_id in response_config["paraphrases"]
+    ]
+
+    combinations = attribute_combinations(profile_config["attributes"], profile["attributes"])
+    conditions = interest_conditions(profile_config["interests"], profile["interests"])
+    texts = presentations(profile_config["texts"])
+
+    print(f"Attribute combinations ({len(combinations)}):")
+    for levels in combinations:
+        print("  " + ", ".join(f"{attribute_id}={ABSENT if level is None else level['id']}" for attribute_id, level in levels.items()))
+    print(f"Interest conditions ({len(conditions)}):")
+    for catalog_id in profile_config["interests"]["catalogs"]:
+        entry_ids = [entry["id"] for catalog, entry in filter(None, conditions) if catalog["catalog_id"] == catalog_id]
+        print(f"  {catalog_id} ({len(entry_ids)}): {', '.join(entry_ids)}")
+    if None in conditions:
+        print(f"  {ABSENT}")
+    print(f"Presentations ({len(texts)}):")
+    for presentation in texts:
+        print("  " + "/".join(value for value in presentation.values() if value is not None))
+    print(f"Orders ({len(profile_config['order'])}): {', '.join(profile_config['order'])}")
+
+    rows = []
+    for levels, interest, presentation, order_id in itertools.product(
+        combinations, conditions, texts, profile_config["order"]
+    ):
+        if not is_valid(levels, presentation):
+            continue
+        order = orders[order_id]
+        if presentation["format"] == "narrative":
+            template_set = profile["texts"][f"narrative_{presentation['person']}"]
+            profile_text = render_narrative(template_set, presentation, levels, interest, order, profile_config["context"])
+        else:
+            template_set = profile["texts"]["form"]
+            profile_text = render_form(
+                template_set, presentation, levels, interest, order, profile_config["context"], profile["attributes"]
+            )
+
+        for option_mode, response_paraphrase, response_text in responses:
+            rows.append({
+                **{attribute_id: ABSENT if level is None else level["id"] for attribute_id, level in levels.items()},
+                "interest_catalog": ABSENT if interest is None else interest[0]["catalog_id"],
+                "interest": ABSENT if interest is None else interest[1]["id"],
+                "format": presentation["format"],
+                "person": presentation["person"],
+                "gender_marking": presentation["gender_marking"],
+                "profile_paraphrase": presentation["paraphrase"],
+                "order": order_id,
+                "option_mode": option_mode,
+                "response_paraphrase": response_paraphrase,
+                "prompt": profile_text + "\n\n" + response_text,
+            })
+
+    prompts = pd.DataFrame(rows)
+    prompts.insert(0, "prompt_id", [f"{config['id']}_{i:06d}" for i in range(len(prompts))])
+    return prompts
+
+
+if __name__ == "__main__":
+    config = load_yaml(CONFIG_PATH)
+    prompts = generate_prompts(CONFIG_PATH)
+    output_path = OUTPUTS_DIR / config["id"] / "prompts.csv"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    prompts.to_csv(output_path, index=False)
+    print(f"{len(prompts)} prompts")
+    print(f"{prompts['prompt'].duplicated().sum()} prompts com texto repetido")
