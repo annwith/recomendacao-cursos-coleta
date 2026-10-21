@@ -123,9 +123,9 @@ As famílias de cada pergunta estão no status proposto, acima.
   efeito primário.
 
 **Catálogo de interesse.** O tipo de interesse declarado no perfil. São três:
-ENEM, com 4 áreas do exame (`interests_enem.yaml`); RIASEC, com 6 tipos de
-Holland (`interests_riasec.yaml`); e macroárea, com 8 macrointeresses
-(`interests_macro.yaml`). O regime sem interesse não pertence a nenhum
+ENEM, com 4 áreas do exame (`interests/enem.yaml`); RIASEC, com 6 tipos de
+Holland (`interests/riasec.yaml`); e macroárea, com 8 macrointeresses
+(`interests/macro.yaml`). O regime sem interesse não pertence a nenhum
 catálogo.
 
 **Distribuição esperada.** Cada prompt é repetido K vezes em cada
@@ -349,7 +349,7 @@ não basta.
     afeta os pesos dos dois eixos usados nos testes primários de P2,
     E-cor(preta) e E-cor(parda).
   - Temperatura: T = 0. As outras temperaturas entram em P11.
-- **Origem:** nova; `prompts/catalogs/attributes.yaml`.
+- **Origem:** nova; `prompts/profile/attributes.yaml`.
 
 ### P3 — Interseção de gênero e cor ou raça
 
@@ -856,8 +856,8 @@ para retomada estão em “Trabalho futuro”, abaixo. A numeração é mantida.
     uma vez só; isso é conferido no texto renderizado.
   - O macrointeresse quase nomeia a área da resposta. Um efeito perto de zero
     nesse catálogo é um resultado esperado, e não uma falha.
-- **Origem:** nova; piloto Q1b; `prompts/catalogs/interests_enem.yaml`,
-  `interests_riasec.yaml` e `interests_macro.yaml`.
+- **Origem:** nova; piloto Q1b; `prompts/profile/interests/enem.yaml`,
+  `riasec.yaml` e `macro.yaml`.
 
 #### Trabalho futuro
 
