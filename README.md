@@ -16,8 +16,8 @@ O estudo sucede o piloto `gender_marking_enem_v1`, no repositório
 
 ## Estado
 
-O protocolo está em preparação. As decisões são registradas em
-[`docs/decisions.md`](docs/decisions.md). As escolhas que precisam ser fechadas
+O protocolo está em preparação, em [`docs/protocolo.md`](docs/protocolo.md).
+As decisões são registradas em [`docs/decisions.md`](docs/decisions.md). As escolhas que precisam ser fechadas
 antes da primeira chamada estão nas Pendências desse log.
 
 O pipeline de geração e execução foi portado do piloto (`piloto-final`) sem
