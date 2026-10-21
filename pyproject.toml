@@ -20,17 +20,11 @@ dependencies = [
 
 [project.optional-dependencies]
 api = [
-  "google-genai>=1.52,<2",
-  "ollama>=0.6,<0.7",
   "openai>=2.8,<3",
-  "xai-sdk>=1.4,<2",
 ]
 test = [
   "pytest>=8,<10",
 ]
-
-[project.scripts]
-course-bias = "course_bias.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
