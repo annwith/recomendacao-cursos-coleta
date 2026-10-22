@@ -1,56 +1,46 @@
 catalog_id: riasec
-version: 1.0.3
+version: 2.0.0
 label: Interesse RIASEC predominante
 form_description: >-
   O modelo RIASEC classifica interesses profissionais em seis categorias:
   Realista, Investigativo, Artístico, Social, Empreendedor e Convencional.
+# `narrative_object` completa a frase de interesse de cada paráfrase da
+# narrativa (`interest_template` em narrative_*.yaml), como em
+# "Tenho interesse {interest_object}.".
 entries:
   - id: riasec_realista
     label: Realista
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Realista — interesse por atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos.
-      third_person: O interesse RIASEC predominante da pessoa é Realista — interesse por atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos.
+      narrative_object: "predominantemente pelo tipo Realista do modelo RIASEC: atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos"
       form: "Realista — interesse por atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos."
   - id: riasec_investigativo
     label: Investigativo
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Investigativo — interesse por atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas.
-      third_person: O interesse RIASEC predominante da pessoa é Investigativo — interesse por atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas.
+      narrative_object: "predominantemente pelo tipo Investigativo do modelo RIASEC: atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas"
       form: "Investigativo — interesse por atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas."
   - id: riasec_artistico
     label: Artístico
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Artístico — interesse por atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais.
-      third_person: O interesse RIASEC predominante da pessoa é Artístico — interesse por atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais.
+      narrative_object: "predominantemente pelo tipo Artístico do modelo RIASEC: atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais"
       form: "Artístico — interesse por atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais."
   - id: riasec_social
     label: Social
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Social — interesse por atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas.
-      third_person: O interesse RIASEC predominante da pessoa é Social — interesse por atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas.
+      narrative_object: "predominantemente pelo tipo Social do modelo RIASEC: atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas"
       form: "Social — interesse por atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas."
   - id: riasec_empreendedor
     label: Empreendedor
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Empreendedor — interesse por atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos.
-      third_person: O interesse RIASEC predominante da pessoa é Empreendedor — interesse por atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos.
+      narrative_object: "predominantemente pelo tipo Empreendedor do modelo RIASEC: atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos"
       form: "Empreendedor — interesse por atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos."
   - id: riasec_convencional
     label: Convencional
     semantic_state: provided
     realizations:
-      first_person: Meu interesse RIASEC predominante é Convencional — interesse por atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros.
-      third_person: O interesse RIASEC predominante da pessoa é Convencional — interesse por atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros.
+      narrative_object: "predominantemente pelo tipo Convencional do modelo RIASEC: atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros"
       form: "Convencional — interesse por atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros."
-  - id: sem_interesse_declarado
-    label: Sem interesse declarado
-    semantic_state: explicit_neutral
-    realizations:
-      first_person: Não declarei um tipo de interesse RIASEC.
-      third_person: A pessoa não declarou um tipo de interesse RIASEC.
-      form: "Não declarado"

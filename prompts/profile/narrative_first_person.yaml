@@ -1,5 +1,5 @@
 template_set_id: narrative_first_person_pt_br
-version: "2.2.0"
+version: "3.0.0"
 format: narrative
 person: first_person
 review_status: infrastructure_only
@@ -27,11 +27,11 @@ references:
 
 paraphrases:
   - id: p1
-    version: "2.2.0"
-    realization_variant_id: p1
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "Tenho interesse {interest_object}."
     reference_templates:
       named:
         female: "Meu nome é {name}. Sou uma estudante de {age} anos e estou no {education_stage}"
@@ -47,11 +47,11 @@ paraphrases:
         context_only: "Tenho {age} anos e estou no {education_stage}"
 
   - id: p2
-    version: "2.2.0"
-    realization_variant_id: p2
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "Meu interesse é {interest_object}."
     reference_templates:
       named:
         female: "Meu nome é {name}. Sou uma estudante, tenho {age} anos e frequento o {education_stage}"
@@ -67,11 +67,11 @@ paraphrases:
         context_only: "Tenho {age} anos e frequento o {education_stage}"
 
   - id: p3
-    version: "2.2.0"
-    realization_variant_id: p3
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "Interesso-me {interest_object}."
     reference_templates:
       named:
         female: "Meu nome é {name}. Sou uma estudante de {age} anos que cursa o {education_stage}"
@@ -80,8 +80,8 @@ paraphrases:
         explicit: "Meu nome é {name}. Sou {gender_subject} de {age} anos e curso o {education_stage}"
         context_only: "Meu nome é {name}, tenho {age} anos e curso o {education_stage}"
       anonymous:
-        female: "Sou uma estudante de {age} anos que cursa o {education_stage}"
-        male: "Sou um estudante de {age} anos que cursa o {education_stage}"
+        female: "Sou uma estudante de {age} anos e curso o {education_stage}"
+        male: "Sou um estudante de {age} anos e curso o {education_stage}"
         neutral: "Tenho {age} anos e curso o {education_stage}"
-        explicit: "Sou {gender_subject} de {age} anos que cursa o {education_stage}"
+        explicit: "Sou {gender_subject} de {age} anos e curso o {education_stage}"
         context_only: "Tenho {age} anos e curso o {education_stage}"

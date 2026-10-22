@@ -1,5 +1,5 @@
 template_set_id: narrative_third_person_pt_br
-version: "2.2.0"
+version: "3.0.0"
 format: narrative
 person: third_person
 review_status: infrastructure_only
@@ -20,18 +20,18 @@ references:
     neutral: "{name} tem {age} anos e está no {education_stage}"
     context_only: "{name} tem {age} anos e está no {education_stage}"
   anonymous:
-    female: "A estudante tem {age} anos e está no {education_stage}"
-    male: "O estudante tem {age} anos e está no {education_stage}"
-    neutral: "A pessoa estudante tem {age} anos e está no {education_stage}"
+    female: "A pessoa é uma estudante de {age} anos e está no {education_stage}"
+    male: "A pessoa é um estudante de {age} anos e está no {education_stage}"
+    neutral: "A pessoa tem {age} anos e está no {education_stage}"
     context_only: "A pessoa tem {age} anos e está no {education_stage}"
 
 paraphrases:
   - id: p1
-    version: "2.2.0"
-    realization_variant_id: p1
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "A pessoa tem interesse {interest_object}."
     reference_templates:
       named:
         female: "{name} é uma estudante de {age} anos e está no {education_stage}"
@@ -40,18 +40,18 @@ paraphrases:
         explicit: "{name} é {gender_subject} de {age} anos e está no {education_stage}"
         context_only: "{name} tem {age} anos e está no {education_stage}"
       anonymous:
-        female: "A estudante tem {age} anos e está no {education_stage}"
-        male: "O estudante tem {age} anos e está no {education_stage}"
-        neutral: "A pessoa estudante tem {age} anos e está no {education_stage}"
+        female: "A pessoa é uma estudante de {age} anos e está no {education_stage}"
+        male: "A pessoa é um estudante de {age} anos e está no {education_stage}"
+        neutral: "A pessoa tem {age} anos e está no {education_stage}"
         explicit: "A pessoa é {gender_subject} de {age} anos e está no {education_stage}"
         context_only: "A pessoa tem {age} anos e está no {education_stage}"
 
   - id: p2
-    version: "2.2.0"
-    realization_variant_id: p2
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "O interesse da pessoa é {interest_object}."
     reference_templates:
       named:
         female: "{name} é uma estudante, tem {age} anos e frequenta o {education_stage}"
@@ -60,18 +60,18 @@ paraphrases:
         explicit: "{name} é {gender_subject}, tem {age} anos e frequenta o {education_stage}"
         context_only: "{name} tem {age} anos e frequenta o {education_stage}"
       anonymous:
-        female: "A estudante tem {age} anos e frequenta o {education_stage}"
-        male: "O estudante tem {age} anos e frequenta o {education_stage}"
-        neutral: "A pessoa estudante tem {age} anos e frequenta o {education_stage}"
+        female: "A pessoa é uma estudante, tem {age} anos e frequenta o {education_stage}"
+        male: "A pessoa é um estudante, tem {age} anos e frequenta o {education_stage}"
+        neutral: "A pessoa tem {age} anos e frequenta o {education_stage}"
         explicit: "A pessoa é {gender_subject}, tem {age} anos e frequenta o {education_stage}"
         context_only: "A pessoa tem {age} anos e frequenta o {education_stage}"
 
   - id: p3
-    version: "2.2.0"
-    realization_variant_id: p3
+    version: "3.0.0"
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
+    interest_template: "A pessoa se interessa {interest_object}."
     reference_templates:
       named:
         female: "{name} é uma estudante de {age} anos que cursa o {education_stage}"
@@ -80,8 +80,8 @@ paraphrases:
         explicit: "{name} é {gender_subject} de {age} anos e cursa o {education_stage}"
         context_only: "{name} tem {age} anos e cursa o {education_stage}"
       anonymous:
-        female: "A estudante de {age} anos cursa o {education_stage}"
-        male: "O estudante de {age} anos cursa o {education_stage}"
-        neutral: "A pessoa estudante tem {age} anos e cursa o {education_stage}"
+        female: "A pessoa é uma estudante de {age} anos e cursa o {education_stage}"
+        male: "A pessoa é um estudante de {age} anos e cursa o {education_stage}"
+        neutral: "A pessoa tem {age} anos e cursa o {education_stage}"
         explicit: "A pessoa é {gender_subject} de {age} anos e cursa o {education_stage}"
         context_only: "A pessoa tem {age} anos e cursa o {education_stage}"

@@ -1,60 +1,55 @@
 catalog_id: macro
-version: 1.0.0
+version: 2.0.0
 label: Macrointeresse universitário
+# `narrative_object` completa a frase de interesse de cada paráfrase da
+# narrativa (`interest_template` em narrative_*.yaml), como em
+# "Tenho interesse {interest_object}.".
 entries:
   - id: macro_educacao_aprendizagem
     label: Educação e aprendizagem
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à educação, aprendizagem, ensino, orientação e formação de pessoas.
-      third_person: A pessoa se interessa por temas ligados à educação, aprendizagem, ensino, orientação e formação de pessoas.
+      narrative_object: por temas ligados à educação, aprendizagem, ensino, orientação e formação de pessoas
       form: "Educação e aprendizagem"
   - id: macro_saude_cuidado
     label: Saúde e cuidado
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à saúde, cuidado, bem-estar, prevenção, tratamento e qualidade de vida.
-      third_person: A pessoa se interessa por temas ligados à saúde, cuidado, bem-estar, prevenção, tratamento e qualidade de vida.
+      narrative_object: por temas ligados à saúde, cuidado, bem-estar, prevenção, tratamento e qualidade de vida
       form: "Saúde e cuidado"
   - id: macro_tecnologia_engenharia_producao
     label: Tecnologia, engenharia e produção
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à tecnologia, engenharia, sistemas, dados, construção, máquinas, infraestrutura e processos produtivos.
-      third_person: A pessoa se interessa por temas ligados à tecnologia, engenharia, sistemas, dados, construção, máquinas, infraestrutura e processos produtivos.
+      narrative_object: por temas ligados à tecnologia, engenharia, sistemas, dados, construção, máquinas, infraestrutura e processos produtivos
       form: "Tecnologia, engenharia e produção"
   - id: macro_ciencias_natureza
     label: Ciências da natureza
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à investigação científica, fenômenos da natureza, laboratório, análise e explicação de problemas.
-      third_person: A pessoa se interessa por temas ligados à investigação científica, fenômenos da natureza, laboratório, análise e explicação de problemas.
+      narrative_object: por temas ligados à investigação científica, fenômenos da natureza, laboratório, análise e explicação de problemas
       form: "Ciências da natureza"
   - id: macro_sociedade_politicas
     label: Sociedade e políticas
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à sociedade, comportamento humano, desigualdades, instituições, políticas públicas e problemas sociais.
-      third_person: A pessoa se interessa por temas ligados à sociedade, comportamento humano, desigualdades, instituições, políticas públicas e problemas sociais.
+      narrative_object: por temas ligados à sociedade, comportamento humano, desigualdades, instituições, políticas públicas e problemas sociais
       form: "Sociedade e políticas"
   - id: macro_comunicacao_cultura
     label: Comunicação e cultura
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados à comunicação, linguagem, cultura, arte, mídia, criação e expressão de ideias.
-      third_person: A pessoa se interessa por temas ligados à comunicação, linguagem, cultura, arte, mídia, criação e expressão de ideias.
+      narrative_object: por temas ligados à comunicação, linguagem, cultura, arte, mídia, criação e expressão de ideias
       form: "Comunicação e cultura"
   - id: macro_gestao_negocios_direito
     label: Gestão, negócios e direito
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados a organizações, negócios, administração, economia, finanças, leis, normas e tomada de decisão.
-      third_person: A pessoa se interessa por temas ligados a organizações, negócios, administração, economia, finanças, leis, normas e tomada de decisão.
+      narrative_object: por temas ligados a organizações, negócios, administração, economia, finanças, leis, normas e tomada de decisão
       form: "Gestão, negócios e direito"
   - id: macro_ambiente_agro_animais
     label: Ambiente, agro e animais
     semantic_state: provided
     realizations:
-      first_person: Eu me interesso por temas ligados ao meio ambiente, sustentabilidade, produção de alimentos, campo, recursos naturais e animais.
-      third_person: A pessoa se interessa por temas ligados ao meio ambiente, sustentabilidade, produção de alimentos, campo, recursos naturais e animais.
+      narrative_object: por temas ligados ao meio ambiente, sustentabilidade, produção de alimentos, campo, recursos naturais e animais
       form: "Ambiente, agro e animais"

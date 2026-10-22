@@ -257,25 +257,26 @@ def is_valid(levels: dict, presentation: dict) -> bool:
     return True
 
 
-def interest_sentence(interest: tuple[dict, dict], person: str, variant_id: str) -> str:
+def interest_sentence(interest: tuple[dict, dict], paraphrase: dict) -> str:
     """Devolve a frase de interesse da narrativa.
+
+    A construção da frase vem da paráfrase, e o objeto vem da entrada do
+    catálogo. Assim, a paráfrase muda a frase de interesse do mesmo jeito em
+    todos os catálogos.
 
     Entrada:
         interest: uma condição de `interest_conditions`, (catálogo, entrada).
             Não aceita None; quem chama trata o regime sem interesse.
-        person: "first_person" ou "third_person".
-        variant_id: `realization_variant_id` da paráfrase da narrativa ("p1", "p2"...).
+        paraphrase: uma paráfrase de narrative_first_person.yaml ou
+            narrative_third_person.yaml, com `interest_template`.
 
     Saída:
-        A frase da entrada na pessoa pedida. Usa a variante da paráfrase
-        (`realizations.narrative_variants`) quando o catálogo a define, como no
-        ENEM; senão, a frase padrão (`realizations[person]`).
+        A frase de interesse, na pessoa da paráfrase.
+            Ex.: "Tenho interesse pela área de Matemática e suas Tecnologias do
+                  Exame Nacional do Ensino Médio (ENEM) do Brasil."
     """
     _, entry = interest
-    variants = entry["realizations"].get("narrative_variants", {})
-    if variant_id in variants:
-        return variants[variant_id][person]
-    return entry["realizations"][person]
+    return paraphrase["interest_template"].format(interest_object=entry["realizations"]["narrative_object"])
 
 
 def render_narrative(
@@ -291,7 +292,7 @@ def render_narrative(
     Entrada:
         template_set: conteúdo de narrative_first_person.yaml ou
             narrative_third_person.yaml, conforme `presentation["person"]`. Usa
-            `paraphrases` (cada uma com `template`, `realization_variant_id` e
+            `paraphrases` (cada uma com `template`, `interest_template` e
             `reference_templates`), `references` e `context_values`.
         presentation: uma apresentação de `presentations` com format "narrative".
         levels: uma combinação de `attribute_combinations`, {id do atributo: nível ou None}.
@@ -331,7 +332,7 @@ def render_narrative(
             attribute_sentences.append(levels[attribute_id]["realizations"][person])
     blocks = {
         "attributes": attribute_sentences,
-        "interests": [] if interest is None else [interest_sentence(interest, person, paraphrase["realization_variant_id"])],
+        "interests": [] if interest is None else [interest_sentence(interest, paraphrase)],
     }
     sentences = [sentence for block in order["block_order"] for sentence in blocks[block]]
     return paraphrase["template"].format(ordered_profile=" ".join(sentences))
