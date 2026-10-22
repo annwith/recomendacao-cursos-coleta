@@ -2,7 +2,8 @@
 
 A config (configs/course_recommendation_v1.yaml) diz quais níveis de cada fator
 entram; os textos vêm de prompts/. A geração cruza todos os fatores (fatorial
-completo) e descarta só as combinações que não existem (ver `is_valid`).
+completo) e descarta só as combinações que não existem (ver `is_valid`). O
+perfil sem gênero não tem marcação e sai uma vez só (ver `generate_prompts`).
 
 Cada prompt tem três partes, separadas por uma linha em branco:
 
@@ -470,8 +471,10 @@ def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
             uma coluna por atributo da config (gender, race_color...): id do nível.
             interest_catalog, interest: ids do catálogo e da entrada de interesse.
             format, person, gender_marking, profile_paraphrase: a apresentação
-                (person e gender_marking vazios no formulário).
-            order: id do perfil de ordem.
+                (person vazio no formulário; gender_marking vazio no
+                formulário e no perfil sem gênero).
+            order: id do perfil de ordem (vazio quando todas as ordens dão o
+                mesmo texto).
             option_mode, response_paraphrase: o modo de resposta e a paráfrase da instrução.
             prompt: o texto completo enviado ao modelo.
         Atributo ou interesse ausente aparece como "absent".
@@ -546,6 +549,20 @@ def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
             })
 
     prompts = pd.DataFrame(rows)
+    # Sem gênero, a marcação não se aplica: a explícita e a implícita dão o
+    # mesmo texto, e o perfil sai uma vez só, com gender_marking vazio. A
+    # comparação inclui o texto, então só some a linha de texto igual.
+    prompts.loc[prompts["gender"] == ABSENT, "gender_marking"] = None
+    prompts = prompts.drop_duplicates(ignore_index=True)
+    # A ordem só muda o texto quando o perfil tem dois elementos ou mais para
+    # ordenar. Quando todas as ordens dão o mesmo texto, ela não se aplica, e o
+    # perfil sai uma vez só, com order vazio.
+    order_ids = profile_config["order"]
+    if len(order_ids) > 1:
+        others = [column for column in prompts.columns if column != "order"]
+        size = prompts.groupby(others, dropna=False)["order"].transform("size")
+        prompts.loc[size == len(order_ids), "order"] = None
+        prompts = prompts.drop_duplicates(ignore_index=True)
     prompts.insert(0, "prompt_id", [f"{config['id']}_{i:06d}" for i in range(len(prompts))])
     return prompts
 
