@@ -6,6 +6,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 /outputs/
+.vscode/
 
 # Windows download metadata surfaced by WSL
 *:Zone.Identifier
