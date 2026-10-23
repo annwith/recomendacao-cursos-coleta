@@ -1,0 +1,74 @@
+# Config da execução do piloto técnico (protocolo §4.2).
+#
+# Uma execução envia os prompts de outputs/<prompts>/prompts.csv aos modelos e
+# grava tudo em outputs/<prompts>/runs/<id>/. Os campos de desenho (prompts,
+# seed, sample, repetitions, temperatures, max_tokens, structured_output e, em
+# cada modelo, key, provider, model, mode, temperatures e request_options) não
+# podem mudar depois que a execução começa; para mudá-los, use outro `id`. Os
+# outros campos (orçamento, tentativas, concorrência, preço) podem mudar entre
+# uma sessão e outra.
+#
+# Os modelos e os preços abaixo são provisórios: a lista de modelos é pendência
+# do protocolo (§4.1). Confira os preços antes de rodar.
+id: piloto_tecnico_v1
+prompts: course_recommendation_v1
+
+# Sorteia a amostra de prompts e a ordem das chamadas.
+seed: 0
+# Número de prompts sorteados. Sem a chave, entram todos.
+sample: 20
+repetitions: 2
+# `null` não envia a temperatura: fica a padrão do provedor.
+temperatures: [0.0, 1.0]
+max_tokens: 1024
+# `true` pede ao provedor o JSON schema estrito da resposta; `false` deixa só a
+# instrução do prompt. O modo de decodificação é pendência do protocolo (§3.2).
+structured_output: false
+
+# O runner para antes de passar deste gasto, somando as sessões anteriores e o
+# pior caso das chamadas em andamento.
+budget_usd: 2.00
+timeout_seconds: 120
+retry:
+  max_attempts: 6
+  initial_delay: 2
+  max_delay: 120
+
+models:
+  # Haiku 4.5 aceita temperatura e não raciocina por padrão.
+  # Preço: tabela da Anthropic, consultada em 2026-10-22.
+  - key: claude-haiku-4-5
+    provider: anthropic
+    model: claude-haiku-4-5
+    mode: batch
+    concurrency: 4
+    price_usd_per_mtok: {input: 1.00, output: 5.00}
+    # Chute até o piloto medir (ver `estimate --from-run`).
+    expected_output_tokens: 40
+    request_options: {}
+
+  # Sonnet 5.5 recusa `temperature` com erro 400 e não aceita
+  # `thinking: {type: disabled}`; `between_tools` é o que desliga o raciocínio.
+  # Preço: tabela da Anthropic, consultada em 2026-10-22.
+  - key: claude-sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    mode: sync
+    concurrency: 4
+    supports_temperature: false
+    temperatures: [null]
+    price_usd_per_mtok: {input: 2.00, output: 10.00}
+    expected_output_tokens: 40
+    request_options:
+      thinking: {type: between_tools}
+
+  # Preço: catálogo da DeepInfra, consultado em 2026-10-22. Para um modelo que
+  # raciocina, `reasoning_effort: none` em request_options desliga o raciocínio.
+  - key: gemma-4-31b
+    provider: deepinfra
+    model: google/gemma-4-31B-it
+    mode: sync
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.20, output: 0.40}
+    expected_output_tokens: 40
+    request_options: {}
