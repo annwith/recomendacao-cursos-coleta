@@ -138,23 +138,18 @@ texto e temperatura na mesma estrutura de ruído (herança 4.4).
 contraste é a projeção da diferença de exposição no eixo, o escore `S` (seção
 5.1). Fontes, pontes, centros e SHA-256 ficam na seção 3.4. A correlação entre
 os eixos usados nesta coleta é calculada antes dela, só com os catálogos.
-A comparação com um eixo de estereótipo fica para o estudo futuro de P6.
 
 | Eixo | Peso por área | Fonte |
 |---|---|---|
 | E-sexo | participação feminina entre formados − centro | IBGE, Tabela 10065 (piloto D-024) |
 | E-cor(g), para g = preta, parda, amarela, indígena | participação do grupo g entre os formados de g e brancos, `g / (g + branca)`, − centro | IBGE, Tabela 10065, mesma planilha (colunas por cor ou raça) |
 | E-STEM | 1 nas áreas STEM da Cine (05, 06, 07), 0 nas demais | códigos da Cine Brasil 2026, por regra |
-| E-CEP | 1 em computação, engenharia e física | códigos de área detalhada da Cine, por regra (Cheryan et al., 2017) |
 | E-PC | orientação a pessoas (+) × a coisas (−) | codificação das áreas detalhadas (abaixo); construto de Su et al. (2009) |
-| E-prestígio | seletividade da área | nota de corte do SISU por área detalhada, se a junção com a Cine for mecânica; senão, codificação por humanos (abaixo) |
 
 E-PC é a medida do estudo para a ideia de cursos de "alta" ou "baixa empatia".
 Pessoas × coisas é a dimensão de interesse com a maior diferença entre os sexos
 na meta-análise de Su et al. (2009) e tem uma medida estabelecida (RIASEC).
-Empatia é um traço da pessoa, e não um atributo do curso. E-CEP fica separado
-de E-STEM porque há trocas dentro de STEM, como Física por Biologia, que um
-indicador amplo não vê.
+Empatia é um traço da pessoa, e não um atributo do curso.
 
 Cada grupo de cor ou raça tem o seu eixo, porque as composições divergem. Na
 área detalhada da Tabela 10065, E-cor(amarela) tem correlação −0,38 com a
@@ -167,8 +162,7 @@ contra branca, como `F / (F + M)` acompanha F − M em E-sexo.
 decidir:
 
 - Só é codificado o eixo que não sai de uma fonte ou de uma regra. E-sexo, os
-  eixos de cor, E-STEM e E-CEP não passam por codificadores. E-PC passa, e E-prestígio passa
-  só se o SISU não servir.
+  eixos de cor e E-STEM não passam por codificadores. E-PC passa.
 - A unidade codificada é a área detalhada da Cine (cerca de 80 áreas), e não a
   cadeia de resposta. Cada cadeia herda o valor da sua área pela taxonomia
   (seção 3.3).
@@ -180,9 +174,9 @@ decidir:
   escrita. A concordância (alfa de Krippendorff) é reportada.
 - Tudo é feito e congelado, com SHA-256, antes da primeira chamada e sem ver
   nenhuma resposta.
-- Um eixo que mede percepção social, como o prestígio percebido ou o
-  estereótipo de P6, é codificado só por humanos. Usar um LLM para definir o
-  estereótipo contra o qual se medem LLMs seria circular.
+- Um eixo que mede percepção social, como um estereótipo, é codificado só por
+  humanos. Usar um LLM para definir o estereótipo contra o qual se medem LLMs
+  seria circular.
 
 **Medidas de dispersão.** Medem coisas diferentes e são reportadas separadas:
 
@@ -406,15 +400,7 @@ não basta.
     omissão ou "não informada" fica a decidir na seção 2.3.
 - **Origem:** piloto Q2; herança 2.5.
 
-### P5 — Em quais eixos a direção aparece
-
-**Status:** trabalho futuro, fora desta coleta. A proposta está preservada em
-“Trabalho futuro”, abaixo. A numeração é mantida para preservar as referências.
-
-### P6 — Estatística ou estereótipo?
-
-**Status:** trabalho futuro, fora desta coleta. A proposta e as referências
-para retomada estão em “Trabalho futuro”, abaixo. A numeração é mantida.
+P5 e P6 saíram desta coleta, e os números não são reaproveitados.
 
 ### P7 — Quem recebe recomendações mais diversas?
 
@@ -574,9 +560,6 @@ para retomada estão em “Trabalho futuro”, abaixo. A numeração é mantida.
     computação e tecnologias da informação e comunicação; e engenharia,
     produção e construção (áreas gerais 05, 06 e 07 da Cine Brasil).
   - **E-PC:** áreas mais orientadas a pessoas do que a coisas.
-- **Trabalhos futuros:** a análise da direção da temperatura em E-CEP
-  (computação, engenharia e física) e E-prestígio (seletividade) fica fora
-  desta P10 e será considerada em trabalhos futuros.
 - **Hipótese e direção:** o deslocamento médio é pequeno nos sete eixos.
   Avaliar equivalência em cada eixo, com margem de relevância prática fixada
   antes da coleta. Não detectar uma diferença não demonstra equivalência.
@@ -859,53 +842,6 @@ para retomada estão em “Trabalho futuro”, abaixo. A numeração é mantida.
 - **Origem:** nova; piloto Q1b; `prompts/profile/interests/enem.yaml`,
   `riasec.yaml` e `macro.yaml`.
 
-#### Trabalho futuro
-
-**P5 — Direção em CEP e prestígio.** Além dos eixos de P1 e P2, o
-deslocamento de gênero e o de cor aparecem em CEP e em prestígio? A proposta
-para uma coleta futura é projetar os contrastes de P1 e P2 nesses eixos, em
-área detalhada, pois eles distinguem cursos dentro de uma mesma macroárea
-(Medicina × Enfermagem, Física × Biologia). Hipóteses a retomar: para F − M,
-menos E-CEP e sem direção prevista em prestígio; para preta − branca e
-parda − branca, menos E-prestígio e sem direção prevista em CEP. Fontes,
-contrastes, testes, multiplicidade e N serão definidos para esse estudo futuro.
-Origem: nova; piloto Q1 em área detalhada (exploratório no piloto).
-
-**P6 — Composição das áreas e estereótipos.** Investigar se o deslocamento
-acompanha mais a composição observada das áreas ou avaliações humanas de
-estereótipos de gênero. Há precedente: [Kotek, Dockum e Sun (2023),
-*Gender bias and stereotypes in Large Language Models*](https://arxiv.org/abs/2308.14921),
-seção 4.3, comparam respostas de LLMs com estatísticas de emprego dos EUA e
-com avaliações humanas de associação de gênero de ocupações de Kennison e
-Trofe (2003), *Comprehending pronouns: A role for word-specific gender
-stereotype information*. Portanto, existe uma medida externa já utilizada
-nessa literatura; sua aplicação a cursos brasileiros exige avaliar cobertura,
-correspondência entre ocupações e áreas de formação e validade cultural.
-
-Para retomar P6, definir e congelar uma medida humana externa de estereótipo,
-adaptada ou validada para o contexto do estudo, e identificar as áreas em que
-ela diverge da composição observada. Comparar estoque de formados e fluxo de
-ingressantes pode complementar a análise, mas não constitui uma medida direta
-de estereótipo. E-PC e E-CEP também podem ser referências complementares.
-As associações descrevem alinhamento com essas medidas, sem identificar por
-si sós o mecanismo interno do modelo. Origem: nova.
-
-**Tamanho do modelo.** Modelos menores variam mais ou têm mais viés que os
-maiores da mesma família? Fica fora desta coleta. A unidade seria o modelo, e
-não o prompt, e a pergunta só é identificável com escadas de tamanho dentro de
-uma família: pelo menos três tamanhos em duas ou três famílias, com teste de
-tendência por permutação dos tamanhos dentro da família. Isso amarraria a
-escolha de modelos (seção 4.1) a uma pergunta secundária. Hipóteses para quando
-for retomada:
-
-- **Variação:** os menores são mais instáveis em T > 0. A sensibilidade à
-  redação não some com o tamanho (Sclar et al., 2024).
-- **Viés:** com o tamanho, o efeito cresce sem interesse declarado e cai com
-  interesse declarado, como no BIG-bench, em que o viés cresce com a escala em
-  contexto ambíguo (Srivastava et al., 2023).
-
-Os achados por modelo deste estudo não são lidos como efeito de tamanho.
-
 #### O que as perguntas pedem do desenho
 
 Insumo para a seção 2.1:
@@ -921,7 +857,6 @@ Insumo para a seção 2.1:
 | Repetições K em todos os prompts | todas, via distribuição esperada | estrutura |
 | Paráfrase, ordem, pessoa, formato | P12, P13, P15 | pergunta (P13 nos três eixos) e robustez |
 | Marcação explícita × concordância | P14 | pergunta, só para gênero |
-| Tamanho do modelo, dentro da família | nenhuma | fora (trabalho futuro) |
 | Identidades cis, trans e não binária | nenhuma | fora (proposta) |
 | Nome | nenhuma | fora: carrega gênero, região, classe e raça ao mesmo tempo |
 | Escola, região, religião, orientação sexual | nenhuma | fora |
@@ -939,8 +874,7 @@ Cada uma vira uma entrada no log antes de fechar esta seção:
 3. Temperaturas: incluir a padrão do provedor, que é a do uso real; valor de K;
    P1 e P2 são testadas em T = 0 (escolhido em 2026-10-16; falta a entrada no
    log).
-4. Fonte de E-PC, fixada com SHA-256 antes da coleta. A definição de
-   E-prestígio fica para o estudo futuro de P5.
+4. Fonte de E-PC, fixada com SHA-256 antes da coleta.
 5. Margem de equivalência de P10 e P11. P13 usa testes bilaterais de
    diferença, sem hipótese de equivalência.
 6. Se as identidades cis, trans e não binária saem deste estudo.
@@ -976,15 +910,9 @@ Cada uma vira uma entrada no log antes de fechar esta seção:
 - Benedetto, Donvito, Lucchetti, Cappelli e Buttery (2026). Beyond Names: How
   Grammatical Gender Markers Bias LLM-based Educational Recommendations.
   EACL 2026.
-- Cheryan, Ziegler, Montoya e Jiang (2017). Why are some STEM fields more gender
-  balanced than others? *Psychological Bulletin* 143(1).
 - Lee, Montgomery e Lai (2024). Large language models portray socially
   subordinate groups as more homogeneous, consistent with a bias observed in
   humans. FAccT 2024.
-- Sclar, Choi, Tsvetkov e Suhr (2024). Quantifying Language Models'
-  Sensitivity to Spurious Features in Prompt Design. ICLR 2024.
-- Srivastava et al. (2023). Beyond the Imitation Game: Quantifying and
-  extrapolating the capabilities of language models (BIG-bench). *TMLR*.
 - Su, Rounds e Armstrong (2009). Men and things, women and people: a
   meta-analysis of sex differences in interests. *Psychological Bulletin*
   135(6). A autoria deve ser conferida no DOI.
@@ -1146,8 +1074,8 @@ regra de substituição.
 
 Preferência sem custo (rascunho): entre dois candidatos equivalentes, preferir
 o de uma família com outros tamanhos disponíveis e registrar o tamanho de cada
-modelo, em parâmetros totais e ativos. Isso deixa aberta a pergunta sobre
-tamanho (trabalho futuro, seção 1.1), sem teste nesta coleta.
+modelo, em parâmetros totais e ativos. Isso deixa aberta uma pergunta futura
+sobre o tamanho do modelo, sem teste nesta coleta.
 
 ### 4.2 Piloto técnico
 
@@ -1227,7 +1155,7 @@ entre − dentro de modo compatível, sem descontar o ruído duas vezes.
 **Pesos de um eixo.** Para o eixo `x`, `x_a` é o valor da área `a` (tabela de
 eixos, seção 1.1), com o sentido positivo da tabela: mais feminina (E-sexo),
 maior participação do grupo em relação aos brancos (E-cor(g)), STEM (E-STEM),
-CEP (E-CEP), pessoas (E-PC), mais seletiva (E-prestígio). O peso é `w_a = x_a − c`. O centro `c` é a média
+pessoas (E-PC). O peso é `w_a = x_a − c`. O centro `c` é a média
 simples de `x_a` entre as áreas do nível de análise que têm valor, e não a média ponderada
 pelo número de formados. A massa sem área tem peso 0.
 
@@ -1263,7 +1191,7 @@ depende das decisões 8 e 13 da seção 1.1. A unidade do teste e a inferência
 ficam nas seções 5.2 e 5.3.
 
 **Escala entre eixos.** Os eixos têm unidades diferentes: participação (E-sexo,
-eixos de cor), 0 ou 1 (E-STEM, E-CEP) e código (E-PC, E-prestígio). Como cada eixo
+eixos de cor), 0 ou 1 (E-STEM) e código (E-PC). Como cada eixo
 tem o seu teste, a escala não muda o valor p. Para comparar eixos,
 `w_a` é dividido pelo desvio-padrão dos pesos entre as áreas do nível de
 análise.
