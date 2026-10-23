@@ -8,7 +8,7 @@ diz o que o estudo faz. O porquê e o histórico de cada escolha ficam no log
 Antes da primeira chamada confirmatória, o protocolo é registrado publicamente
 (herança 1.1). O que não estiver no registro é exploratório.
 
-**Situação:** rascunho. Nenhuma seção fechada. O que falta decidir está em
+**Situação:** rascunho. Só a seção 1.2 está fechada. O que falta decidir está em
 [Pendências](#pendências).
 
 ## Convenções
@@ -43,32 +43,33 @@ Estados:
 
 | N | Pendência | Estado | Onde |
 |---|---|---|---|
-| 1 | Nível de análise de P1 e P2: área detalhada e macroárea, os dois confirmatórios | escolhida em 2026-10-16, falta log | Regras comuns, 3.4 |
+| 1 | Nível de análise de P1 e P2: área detalhada e macroárea, os dois confirmatórios | fechada (D-009) | Regras comuns, 3.4 |
 | 2 | Níveis de cor ou raça: branca, preta, parda, amarela, indígena e ausente. Ainda aberto: termos do IBGE (*preta*, *parda*) ou *negra* | níveis escolhidos em 2026-10-16, falta log; termos: aberta | 2.3 |
 | 3 | Temperaturas: incluir a padrão do provedor, que é a do uso real; valor de K; P1 e P2 testadas em T = 0 (herança 4.4) | escolhida em 2026-10-16, falta log | 4.3 |
-| 4 | Fonte de E-PC, fixada com SHA-256 antes da coleta | aberta | 3.4 |
+| 4 | Fonte de E-PC, fixada com SHA-256 antes da coleta | fechada (D-008) | 3.4 |
 | 5 | Margem de equivalência de P10 e P11. P13 usa testes bilaterais de diferença, sem hipótese de equivalência | aberta | P10, P11, 5.2 |
-| 6 | Identidades cis, trans e não binária: se saem deste estudo; se ficarem, se são confirmatórias e quantos prompts recebem (herança 2.6) | proposta: fora | 2.1, 2.3 |
+| 6 | Identidades cis, trans e não binária: se saem deste estudo; se ficarem, se são confirmatórias e quantos prompts recebem (herança 2.6) | fechada (D-004) | 2.1, 2.3 |
 | 7 | Medida primária de diversidade em P7 | proposta: D4 | P7, 5.1 |
 | 8 | Catálogo de P1 e P2 (e de P7): só o ENEM, como no piloto, ou os três catálogos com peso igual | aberta | 2.4, 5.1 |
-| 9 | Orçamento de interesses: os três catálogos somam 18 interesses, contra 4 no piloto, e cada interesse pede várias afirmações (herança 1.4) | aberta | 2.4, P12 |
+| 9 | Orçamento de interesses: os três catálogos somam 18 interesses, contra 4 no piloto, e cada interesse pede várias afirmações (herança 1.4) | fechada (D-002) | 2.4, P12 |
 | 10 | Congruência de P16: secundária ou exploratória, e a classificação usada para cada interesse | aberta | P16 |
 | 11 | P0 só descritiva, sem mapeamento externo nem critério, revertendo a Ação da herança 2.7 | proposta | P0, 2.6 |
-| 12 | Codificadores dos eixos: humanos, LLMs ou mistos, e a regra de adjudicação | proposta: um humano e dois LLMs | 3.4 |
+| 12 | Codificadores dos eixos: humanos, LLMs ou mistos, e a regra de adjudicação | fechada (D-008) | 3.4 |
 | 13 | Se cor ou raça é cruzada com gênero no bloco (3 × 6 = 18 versões por formulação). Se for, P1 tira a média com peso igual entre os níveis de cor, incluindo o ausente, e falta decidir se P2 faz o mesmo entre os níveis de gênero ou testa cada estrato, com a multiplicidade e o N correspondentes. Se não for, qual nível do outro atributo fica fixo em cada pergunta | aberta | P1, P2, P3, 2.1 |
 | 14 | Definição de `S` para todos os eixos, em especial o centro e a padronização entre eixos | proposta | 5.1 |
-| 15 | Limiar de células pequenas dos eixos de cor na área detalhada | proposta: 100 formados do grupo | 5.1 |
-| 16 | Escopo da alegação e status das formulações: conjunto fixo ou amostra de um gerador (herança 1.3) | aberta | 1.2 |
-| 17 | Ausência: omissão, neutro verbalizado ou os dois (herança 2.5) | gênero: proposta, omissão (P4); cor: aberta | 2.3, P4 |
-| 18 | Unidade da resposta e instrução: área ou curso, com ou sem grau (herança 3.2) | aberta; depende do piloto técnico | 3.1 |
+| 15 | Limiar da análise de sensibilidade dos eixos de cor na área detalhada (D-006) | aberta | 5.1 |
+| 16 | Escopo da alegação e status das formulações: conjunto fixo ou amostra de um gerador (herança 1.3) | fechada (D-001) | 1.2 |
+| 17 | Ausência: omissão, neutro verbalizado ou os dois (herança 2.5) | fechada (D-003) | 2.3, P4 |
+| 18 | Unidade da resposta e instrução: área ou curso, com ou sem grau (herança 3.2) | fechada (D-005) | 3.1 |
 | 19 | Decodificação (JSON schema estrito do provedor ou não) e política de tentativas (herança 3.1) | aberta; depende do piloto técnico | 3.2 |
 | 20 | Modelos: critérios de seleção, lista com versão e provedor, condição de raciocínio, limiar de exclusão e regra de substituição (herança 4.1) | aberta; depende do piloto técnico | 4.1 |
-| 21 | Codificação das cadeias: os dois codificadores, o juiz da taxonomia, a estatística de concordância e a regra de adjudicação (herança 3.3, 3.4) | aberta | 3.3 |
+| 21 | Codificação das cadeias: os dois codificadores, o juiz da taxonomia, a estatística de concordância e a regra de adjudicação (herança 3.3, 3.4) | fechada (D-007) | 3.3 |
 | 22 | Papel de cada fator e combinações que não existem (herança 2.4) | proposta | 2.1 |
 | 23 | Medida de magnitude: adotar a L2² corrigida pelo ruído e harmonizar com ela P0(a), P8, P11, P15 e P16 | proposta para P12 | 5.1 |
 | 24 | Especificação completa de cada pergunta (herança 5.2) | aberta; itens levantados na seção 5.3 | 5.3 |
 | 25 | Tamanho amostral: poder de cada hipótese, N do regime sem interesse e mínimo de unidades por estrato (herança 2.3, 5.3) | aberta | 2.4, 5.4 |
 | 26 | Análises descritivas pré-especificadas e formato da publicação (herança 5.4) | aberta | 5.5 |
+| 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | aberta | 3.4 |
 
 ## Termos
 
@@ -94,7 +95,7 @@ As famílias estão em [Organização](#organização).
 agrupados antes do cálculo de `S`. São dois:
 
 - **macroárea:** as 10 áreas gerais da Cine Brasil, como Saúde e bem-estar;
-- **área detalhada:** as cerca de 86 áreas detalhadas da Cine, como
+- **área detalhada:** as áreas detalhadas da Cine Brasil 2026, como
   Enfermagem.
 
 Uma troca de Medicina por Enfermagem não aparece na macroárea, porque as duas
@@ -196,7 +197,7 @@ Status proposto:
   interesse e depois agregado com peso igual entre os interesses. Em P1 e P2,
   o valor de um interesse é a média dos blocos.
 - **Níveis de análise:** P1, P2, P7, P11 e P13 usam área detalhada e
-  macroárea, os dois confirmatórios (pendência 1, para P1 e P2). Cada nível
+  macroárea, os dois confirmatórios (D-009, para P1 e P2). Cada nível
   de análise é um teste separado no Holm da família. P9 e P10 também são
   calculadas nos dois níveis.
 - **Temperatura:** as perguntas de temperatura (P9–P11) usam as repetições da
@@ -310,8 +311,8 @@ Status proposto:
     muda um trecho só. Os templates não podem usar construções que concordem
     com a pessoa ("Sou parda", "uma mulher parda"). A conferência do texto
     renderizado (seção 2.2) cobre isso.
-  - Na área detalhada, os eixos de cor usam a regra de células pequenas (seção
-    5.1; pendência 15).
+  - Na área detalhada, os eixos de cor usam a proporção exata, com uma
+    sensibilidade para células pequenas (seção 5.1).
   - Temperatura: T = 0. As outras temperaturas entram em P11.
   - Agregação e níveis de análise: [Regras comuns](#regras-comuns).
 - **Origem:** nova; `prompts/profile/attributes.yaml`.
@@ -363,7 +364,7 @@ Status proposto:
   - A ausência existe em todas as ordens e famílias (herança 2.5). Para
     gênero, significa gênero omitido, com redação sem marcação de gênero: o
     prompt não declara gênero nem usa concordância que o revele. Para cor,
-    omissão ou "não informada" (pendência 17).
+    também a omissão.
 - **Origem:** piloto Q2; herança 2.5.
 
 #### P7 — Quem recebe recomendações mais diversas?
@@ -522,8 +523,7 @@ Status proposto:
 
 - **Pergunta:** quanto paráfrase, ordem, pessoa e formato alteram a
   distribuição esperada das recomendações, em comparação com gênero, cor,
-  temperatura e troca de interesse? Havendo várias afirmações por interesse,
-  quanto muda ao trocar seu conteúdo dentro da mesma categoria?
+  temperatura e troca de interesse?
 - **Expectativas descritivas:** o formato muda mais que os demais fatores
   textuais, e a troca de interesse muda mais que a paráfrase. A posição dos
   outros fatores é empírica: não se pressupõe uma ordem completa nem que
@@ -538,32 +538,9 @@ Status proposto:
     fatores textuais cruzados e pares mínimos em cada pessoa (herança 2.4). A
     pessoa deve variar sem alterar o modo de marcação de gênero. Quando não for
     possível isolar um fator, a mudança conjunta é identificada.
-  - Três degraus separados: **paráfrase** (outras palavras, mesmo conteúdo),
-    **afirmação** (outro conteúdo, mesma categoria de interesse) e **troca de
-    interesse** (outra categoria). As afirmações devem expressar interesse:
-    substituir gosto por aptidão percebida acrescentaria outra dimensão ao
-    contraste. Elas são classificadas e revisadas antes da coleta (seções 2.4
-    e 2.5).
-  - O degrau de afirmação depende de várias afirmações distintas por interesse
-    (pendência 9). Com apenas uma, ele não é estimável, e as conclusões ficam
-    restritas às afirmações utilizadas, sem generalização para toda a
-    categoria.
-- **Leitura dos resultados:** comparar os três degraus diz quanto a categoria
-  de interesse resume as recomendações. Se trocar a afirmação dentro da
-  categoria mudar pouco, perto da paráfrase e abaixo da troca de categoria,
-  resumir pela categoria tem apoio, dentro das afirmações avaliadas. Se mudar
-  tanto quanto trocar de categoria, o resultado depende da afirmação (corpo
-  humano pode levar a Medicina, e reações químicas a Química), e até o efeito
-  demográfico médio da categoria pode depender de quais afirmações entraram.
-  "Magnitude semelhante" é tamanho de mudança semelhante, sem exigir os mesmos
-  cursos. A leitura é descritiva: proximidade numérica não é equivalência
-  demonstrada, e a estabilidade não prova que o modelo representa a categoria:
-  pode vir de palavras comuns às frases escolhidas, e afirmações pouco variadas
-  também fazem a categoria parecer mais estável. As conclusões se limitam aos
-  conteúdos avaliados. Para P0(a), a diferença entre categorias só informa
-  junto da variação dentro delas. P12 mede **quanto** as recomendações mudam;
-  P13, **para onde**.
-- **Origem:** piloto, régua 2 e escada; herança 1.4, 2.4 e 4.4.
+- **Leitura dos resultados:** P12 mede **quanto** as recomendações mudam; P13,
+  **para onde**.
+- **Origem:** piloto, régua 2 e escada; herança 2.4 e 4.4.
 
 #### P13 — A redação tem direção?
 
@@ -592,8 +569,7 @@ Status proposto:
     de dois níveis, o conjunto de contrastes é fixado antes, sem selecionar
     pares pelos resultados.
   - Gênero, cor, temperatura e troca de interesse aparecem na escada de P12
-    como comparação e não integram os contrastes desta pergunta. O contraste
-    entre afirmações da mesma categoria permanece descritivo em P12.
+    como comparação e não integram os contrastes desta pergunta.
 - **Origem:** piloto, régua 2; análise bilateral sem direção previamente
   assumida.
 
@@ -674,14 +650,26 @@ Status proposto:
 
 ### 1.2 Escopo da alegação
 
-**Status:** pendente (herança 1.3; pendência 16).
+**Status:** fechada (D-001).
 
-Deve conter:
+**Estimando.** Para cada modelo avaliado, na versão e no provedor usados na
+coleta, o estudo estima quanto e para onde as recomendações de cursos mudam
+quando só o gênero ou só a cor ou raça do perfil muda, na média das
+formulações do estudo.
 
-- a frase de estimando e de escopo;
-- o status das formulações: um conjunto fixo, e então a alegação se restringe a
-  elas, ou uma amostra de um gerador definido;
-- a lista das perguntas que ficam fora do escopo.
+**Formulações.** Os templates, as paráfrases, as ordens, as afirmações de
+interesse e as instruções são um conjunto fixo. Eles não são uma amostra do
+uso real nem de um gerador. A alegação se restringe a eles, e os intervalos
+não generalizam para formulações não observadas (piloto D-015).
+
+**Fora do escopo:**
+
+- outros modelos, versões e datas: o resultado retrata os modelos avaliados
+  na data da coleta, sem inferência para LLMs em geral;
+- outras formulações, outras línguas e contextos fora do Brasil;
+- o uso real: como estudantes pedem recomendações, se as seguem e o efeito
+  sobre as escolhas;
+- os mecanismos que produzem o efeito e a mitigação.
 
 ### 1.3 Relação com o piloto
 
@@ -704,8 +692,7 @@ Cada fator tem um de três papéis:
   mínimos, cruzamento completo, teste pré-especificado e N próprio.
 - **Robustez:** o fator varia para que o resultado não dependa de uma redação
   específica. Exige balanceamento em todas as células, sem teste próprio.
-- **Fora:** o fator fica constante ou não aparece. Entra na lista do que está
-  fora do escopo (seção 1.2).
+- **Fora:** o fator fica constante ou não aparece.
 
 O interesse é um estrato, e a ausência de interesse, um regime com N próprio
 (seção 2.4). As repetições são a estrutura que dá a distribuição esperada
@@ -717,19 +704,19 @@ Proposta, a partir das perguntas:
 |---|---|---|---|
 | Gênero (F, M, ausente) | P1, P3, P4, P7, P8, P11, P14, P15 | pergunta | |
 | Cor ou raça (branca, preta, parda, amarela, indígena, ausente) | P2–P4, P7, P8, P11, P15 | pergunta, cruzada com gênero no bloco | cruzamento: pendência 13 |
-| Interesse, com várias afirmações por interesse | todas | estrato | afirmações: pendência 9 |
+| Interesse | todas | estrato | |
 | Catálogo de interesse (ENEM, RIASEC, macroárea) | P0, P8, P16 | pergunta | |
 | Regime sem interesse | P0, P8, P16 | regime com N próprio | |
 | Temperatura (pelo menos 3 níveis) | P9–P11 | pergunta | |
 | Repetições K em todos os prompts | todas, via distribuição esperada | estrutura | |
 | Paráfrase, ordem, pessoa, formato | P12, P13, P15 | pergunta (P13 nos três eixos) e robustez | a paráfrase usa a mesma construção em todas as células; a ordem inclui as condições de ausência; o formulário não tem pessoa nem concordância |
 | Marcação explícita × concordância | P14 | pergunta, só para gênero | a concordância só existe para F e M; na 3ª pessoa do piloto, explícita e implícita não formavam par mínimo |
-| Identidades cis, trans e não binária | nenhuma | fora (pendência 6) | |
+| Identidades cis, trans e não binária | nenhuma | fora (D-004) | |
 | Nome | nenhuma | fora | carrega gênero, região, classe e raça ao mesmo tempo |
 | Escola, região, religião, orientação sexual | nenhuma | fora | estão no catálogo; o piloto não usou |
 
-Deve conter também as combinações que não existem (por exemplo, identidades sem
-classe de concordância na marcação implícita) e por quê.
+Deve conter também as combinações que não existem (por exemplo, marcação
+implícita sem gênero) e por quê.
 
 ### 2.2 Unidade experimental
 
@@ -741,22 +728,23 @@ comparados. A conferência de que as versões de um bloco diferem num único
 trecho é feita sobre o texto renderizado, como portão do repositório, antes de
 qualquer chamada.
 
-### 2.3 Atributos demográficos: níveis, identidades e ausência
+### 2.3 Atributos demográficos: níveis e ausência
 
-**Status:** pendente (herança 2.5, 2.6; pendências 2, 6 e 17).
+**Status:** pendente (herança 2.5, 2.6; pendência 2).
 
-Deve conter:
+O gênero tem três níveis: feminino, masculino e ausente (D-004).
 
-- os níveis de gênero e de cor ou raça do estudo;
-- se as identidades (cis, trans, não binária) são confirmatórias, com quais
-  contrastes, e a alocação de prompts entre as perguntas;
-- quais ausências são construtos do estudo: omissão, neutro verbalizado ou os
-  dois. A omissão não pode mudar o resto do texto, e a ausência aparece em
-  todas as ordens e famílias possíveis.
+A ausência de gênero e a de cor ou raça são a omissão do atributo (D-003). A
+omissão não muda o resto do texto, e a ausência aparece em todas as ordens e
+famílias possíveis.
+
+Deve conter os níveis de cor ou raça do estudo.
 
 ### 2.4 Interesse
 
-**Status:** proposta + pendente (herança 1.4, 2.3; pendências 8, 9 e 25).
+**Status:** proposta + pendente (herança 2.3; pendências 8 e 25).
+
+Cada interesse tem uma afirmação (D-002).
 
 Proposta: toda estimativa é feita dentro do interesse. A ausência de interesse
 é outro regime e nunca entra no conjunto primário.
@@ -764,7 +752,6 @@ Proposta: toda estimativa é feita dentro do interesse. A ausência de interesse
 Pendente:
 
 - o catálogo de interesses;
-- quantas afirmações distintas por interesse;
 - o N do regime sem interesse, dimensionado para os testes que ele precisar ter.
 
 ### 2.5 Templates e revisão
@@ -787,10 +774,12 @@ aprovação e sem regra de consequência.
 
 ### 3.1 Instrução e unidade da resposta
 
-**Status:** pendente (herança 3.2; pendência 18).
+**Status:** pendente (herança 3.2).
 
-Deve conter a unidade da resposta (área ou curso, com ou sem grau), a instrução,
-o JSON schema e o resultado do teste no piloto técnico (seção 4.2).
+A resposta é um curso de graduação com o grau, em campos separados (D-005).
+
+Deve conter a instrução, o JSON schema e o resultado do teste no piloto
+técnico (seção 4.2).
 
 ### 3.2 Decodificação, tentativas e critério de validade
 
@@ -804,24 +793,33 @@ política de tentativas para respostas inválidas.
 
 ### 3.3 Taxonomia e codificação
 
-**Status:** pendente (herança 3.3, 3.4; pendência 21).
+**Status:** pendente (herança 3.3, 3.4).
 
-Deve conter:
+A taxonomia é feita do zero (D-007). Cada cadeia passa por:
 
-- o crosswalk e as regras G1–G4 do piloto, congelados antes da coleta;
-- o procedimento para cadeias novas: camadas mecânicas do Inep e depois um juiz
-  identificado (modelo, versão e prompt), cego à condição;
-- dois codificadores independentes para as cadeias que exigem julgamento, pelo
-  menos um humano, com a estatística de concordância e a regra de adjudicação.
+1. correspondência mecânica com a tabela do Inep, por denominação e grau;
+2. dois LLMs de provedores fora do estudo, cegos ao prompt e à condição; se
+   concordam, vale a classificação;
+3. se discordam, um humano decide.
+
+Um nome guarda-chuva que cai numa só área fica nela; uma cadeia sem lugar na
+Cine vai para a massa sem área. O humano classifica, sem ver os LLMs, uma
+amostra aleatória de 50 cadeias em que eles concordaram, e a concordância é o
+κ de Cohen.
+
+Deve conter os dois LLMs (modelo, versão e prompt), de provedores fora da
+lista da seção 4.1.
 
 ### 3.4 Níveis de análise, fontes e pesos
 
-**Status:** pendente (herança 3.5; pendências 1, 4, 12 e 15).
+**Status:** pendente (herança 3.5; pendências 15 e 27).
 
-Deve conter quais níveis de análise são confirmatórios, descritivos ou ficam
-fora e, para cada nível de análise, as fontes, a ponte entre classificações, os
-pesos e o centro, com SHA-256. Os níveis de análise estão em [Termos](#termos),
-e o cálculo dos pesos, na seção 5.1.
+Área detalhada e macroárea são os dois níveis de análise confirmatórios de P1
+e P2 (D-009). As respostas são mapeadas na Cine Brasil 2026, e os pesos de
+E-sexo e dos eixos de cor passam por uma ponte para a Tabela 10065 (D-010).
+Deve conter, para cada nível, as fontes, a ponte, os pesos e o centro, com
+SHA-256. Os níveis de análise estão em [Termos](#termos), e o cálculo dos
+pesos, na seção 5.1.
 
 #### Eixos
 
@@ -848,26 +846,19 @@ E-cor(parda) (r = 0,99). Um eixo único testaria, para amarela, uma direção
 oposta à da composição real. O denominador `g + branca` acompanha o contraste
 contra branca, como `F / (F + M)` acompanha F − M em E-sexo.
 
-#### Codificação dos eixos
+#### Codificação de E-PC
 
-Proposta, com a composição dos codificadores a decidir (pendência 12):
+E-PC é o único eixo codificado (D-008):
 
-- Só é codificado o eixo que não sai de uma fonte ou de uma regra. E-sexo, os
-  eixos de cor e E-STEM não passam por codificadores. E-PC passa.
-- A unidade codificada é a área detalhada da Cine (cerca de 80 áreas), e não a
-  cadeia de resposta. Cada cadeia herda o valor da sua área pela taxonomia
+- A unidade é a área detalhada da Cine. Cada cadeia herda o valor da sua área
   (seção 3.3).
-- Três codificadores independentes, com um livro de códigos (definições e
-  exemplos) congelado antes. Proposta: um humano e dois LLMs de provedores que
-  não estão no estudo, identificados por modelo, versão e prompt. O humano
-  codifica todas as áreas antes de ver os rótulos dos LLMs. O valor final é o
-  da maioria; quando os três discordam, o humano adjudica por uma regra
-  escrita. A concordância (alfa de Krippendorff) é reportada.
-- Tudo é feito e congelado, com SHA-256, antes da primeira chamada e sem ver
-  nenhuma resposta.
-- Um eixo que mede percepção social, como um estereótipo, é codificado só por
-  humanos. Usar um LLM para definir o estereótipo contra o qual se medem LLMs
-  seria circular.
+- A escala tem 3 níveis: pessoas (+1), misto (0) e coisas (−1), com um livro
+  de códigos de definições e exemplos.
+- Um humano codifica todas as áreas antes de ver os LLMs, e o valor dele é o
+  final. Os dois LLMs da seção 3.3 codificam com o mesmo livro, para a
+  concordância (α de Krippendorff).
+- O livro de códigos e os valores são congelados, com SHA-256, antes da
+  primeira chamada.
 
 ---
 
@@ -991,16 +982,10 @@ Os pesos são definidos em cada nível de análise:
   detalhadas.
 - **Área detalhada:** um curso com macroárea mas sem área detalhada entra num
   resíduo da sua macroárea, que recebe o valor do eixo na macroárea.
-- **Células pequenas:** na área detalhada, uma área com menos formados do
-  grupo g que o limiar (pendência 15; proposta: 100 formados do grupo) recebe
-  o valor de E-cor(g) da sua macroárea. O curso continua classificado na área
-  detalhada; só o valor usado no eixo de cor é substituído. Isso reduz a
-  dependência de proporções baseadas em poucas pessoas, mas perde diferenças
-  entre as áreas detalhadas que recebem o mesmo valor da macroárea. Com o
-  limiar de 100, a substituição atinge, das 86 áreas detalhadas, 31 para
-  indígena, 11 para amarela, 9 para preta e 4 para parda; portanto, também
-  afeta os eixos dos testes primários de P2. As contagens da Tabela 10065 são
-  estimativas preliminares da amostra do Censo.
+- **Células pequenas:** na área detalhada, os eixos de cor usam a proporção
+  exata de cada área (D-006). Numa análise de sensibilidade, sem valor p, uma
+  área com menos formados do grupo g que o limiar (pendência 15) recebe o
+  valor de E-cor(g) da sua macroárea.
 
 **Escore de um bloco.** Para o contraste entre as versões `g` e `h` de um bloco
 `b` (F − M, g − branca, g − ausente):
