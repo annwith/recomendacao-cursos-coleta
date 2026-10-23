@@ -1,6 +1,6 @@
 """Gera os prompts do experimento a partir da config e dos arquivos de prompts/.
 
-A config (configs/course_recommendation_v1.yaml) diz quais níveis de cada fator
+A config (configs/prompts/course_recommendation_v1.yaml) diz quais níveis de cada fator
 entram; os textos vêm de prompts/. A geração cruza todos os fatores (fatorial
 completo) e descarta só as combinações que não existem (ver `is_valid`). O
 perfil sem gênero não tem marcação e sai uma vez só (ver `generate_prompts`).
@@ -39,7 +39,8 @@ import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PROMPTS_DIR = ROOT_DIR / "prompts"
-CONFIG_PATH = ROOT_DIR / "configs" / "course_recommendation_v1.yaml"
+PROMPT_CONFIGS_DIR = ROOT_DIR / "configs" / "prompts"
+CONFIG_PATH = PROMPT_CONFIGS_DIR / "course_recommendation_v1.yaml"
 OUTPUTS_DIR = ROOT_DIR / "outputs"
 
 # Nível que omite o atributo ou o interesse do texto.
@@ -629,7 +630,7 @@ def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated
                 "generated_at": "2026-10-21T15:04:12-03:00",
                 "git": {"commit": ..., "dirty": False, "dirty_paths": []},
                 "config": {"id": ..., "version": ...},
-                "inputs": {"configs/<config>.yaml": <sha256>,
+                "inputs": {"configs/prompts/<config>.yaml": <sha256>,
                            "prompts/profile/attributes.yaml": <sha256>, ...},
                 "output": {"path": "prompts.csv", "sha256": ..., "rows": 11340},
             }
