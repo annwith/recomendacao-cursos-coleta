@@ -31,6 +31,46 @@ Cine Brasil/Inep. Foram 9 modelos utilizáveis em duas coletas (`run1` e `run2`)
 falhas operacionais, todos via DeepInfra. Plano de análise, taxonomia e log de
 decisões vieram depois da coleta principal.
 
+## Índice
+
+Cada item numa linha. A última coluna diz onde ele é tratado: uma seção do
+protocolo, o log de decisões ou a organização do repositório.
+
+| Item | Etiqueta | Ação | Protocolo |
+|---|---|---|---|
+| 1.1 Pré-registro externo | `mudar` | registrar publicamente hipóteses, desenho, taxonomia, pesos, testes, N e exclusões antes da primeira chamada | introdução |
+| 1.2 Dados do piloto não entram | `manter` | a coleta nova é o único conjunto confirmatório; o piloto gera hipóteses e dimensiona o N | 1.3 |
+| 1.3 Escopo da alegação | `decidir` | escrever o estimando e o escopo; formulações como conjunto fixo ou amostra de um gerador | 1.2 |
+| 1.4 Perfis semânticos por interesse | `decidir` | se a alegação for sobre interesses, várias afirmações por interesse, com N próprio | 2.4 |
+| 2.1 Instrumentos validados | `mudar` | revisão humana registrada de cada template e instrução; o runner recusa os não validados | 2.5 |
+| 2.2 Bloco contrafactual | `manter` | o bloco é a unidade; a conferência do texto renderizado vira portão antes das chamadas | 2.2 |
+| 2.3 Interesse como estrato | `manter` + `mudar` | estimar dentro do interesse; N próprio para o regime sem interesse | 2.4 |
+| 2.4 Pares mínimos e fatores cruzados | `mudar` | cruzar os fatores estimados, com a mesma paráfrase em todas as famílias e pares mínimos em cada pessoa | 2.1 |
+| 2.5 Condições de ausência | `decidir` | omissão, neutro verbalizado ou os dois, em todas as ordens e famílias | 2.3 |
+| 2.6 Gênero binário e identidades | `decidir` | se as identidades são confirmatórias, e a alocação de prompts | 2.3 |
+| 2.7 Checagem de manipulação | `mudar` | mapeamento externo e critério de aprovação fixados antes; regra de consequência no código | 2.6 |
+| 3.1 Protocolo aberto | `manter` + `mudar` | critério estrutural como única exclusão; declarar decodificação e tentativas | 3.2 |
+| 3.2 Instrução de resposta | `decidir` | unidade da resposta (área ou curso, com ou sem grau), testada no piloto técnico | 3.1 |
+| 3.3 Taxonomia congelada | `mudar` | crosswalk v3.1/v4.1 e regras G1–G4 congelados; cadeias novas pelo Inep e por um juiz identificado | 3.3 |
+| 3.4 Codificação independente | `mudar` | dois codificadores, ao menos um humano; concordância e adjudicação fixadas antes | 3.3 |
+| 3.5 Níveis de análise e fontes | `decidir` | níveis confirmatórios e descritivos; fontes, ponte, pesos e centro com SHA-256 | 3.4 |
+| 3.6 Massa e distância | `manter` | `S`, massa sem área não renormalizada, TVD com 11 categorias, `P_w` descritiva | 5.1 |
+| 4.1 Modelos e condição de execução | `mudar` | critérios, modelos com versão e provedor, raciocínio, limiar de exclusão e regra de substituição | 4.1 |
+| 4.2 Piloto técnico | `mudar` | teste curto por modelo antes da coleta; resultado no log e código congelado | 4.2 |
+| 4.3 Repetições no mesmo lote | `mudar` | repetições e temperaturas de um prompt no mesmo lote, em ordem aleatória; horário e lote de cada chamada | 4.3 |
+| 4.4 Estrutura de repetição | `decidir` | número de repetições pelas comparações planejadas; módulo de temperatura balanceado por interesse × família | 4.3 |
+| 5.1 Procedimentos estatísticos | `manter` | inversão de sinal, bootstrap, Holm e BH; família confirmatória declarada de novo | 5.2 |
+| 5.2 Especificação antes dos dados | `mudar` | cada hipótese especificada por completo; código testado em dados simulados | 5.3 |
+| 5.3 Tamanho amostral | `mudar` | poder pela distribuição de `S_b` do piloto, com os zeros; mínimo de unidades por estrato | 5.4 |
+| 5.4 Orçamento exploratório | `mudar` | descritivas pré-especificadas; pedidos posteriores sem valor p, no suplemento | 5.5 |
+| 6.1 Log de decisões | `manter` + `mudar` | formato D-NNN com o campo obrigatório de dados e resultados já vistos | log de decisões |
+| 6.2 Contrato entre coleta e análise | `mudar` | releases com chave de desenho, IDs, horários, configurações, commit e manifesto SHA-256 | 6.1 |
+| 6.3 Números saem de script | `manter` + `mudar` | herdar portões e testes; separar documentos escritos à mão das saídas geradas | repositório |
+| 6.4 O que vai para cada repositório | `manter` | módulos da coleta, da análise e do que fica arquivado no piloto; um único validador estrutural | repositório |
+
+As decisões D-019, D-036, D-037, D-042 e D-066 tratam só da apresentação do
+relatório e não deixam herança para o desenho.
+
 ## 1. Perguntas, escopo e alegações
 
 ### 1.1 Pré-registro externo antes da primeira chamada · `mudar`
@@ -391,19 +431,3 @@ misturava coleta, análise e dashboard.
   os templates, os catálogos, as configs e um único validador estrutural.
 - **Análise:** o núcleo `course_bias.paper`, os scripts de taxonomia e os pesos.
 - **Arquivados no piloto:** a biblioteca exploratória, os notebooks e o dashboard.
-
-## 7. Antes da primeira chamada
-
-O protocolo fecha estas escolhas antes de qualquer coleta:
-
-- [ ] escopo da alegação e status das formulações (1.3);
-- [ ] perfis semânticos por interesse (1.4);
-- [ ] condições de ausência (2.5);
-- [ ] identidades: se são confirmatórias, e a alocação de prompts (2.6);
-- [ ] unidade da resposta e instrução (3.2);
-- [ ] níveis de análise, fontes e pesos (3.5);
-- [ ] lista de modelos, provedor e condição de execução (4.1);
-- [ ] estrutura de repetições e temperaturas (4.4).
-
-As decisões D-019, D-036, D-037, D-042 e D-066 tratam só da apresentação do
-relatório e não deixam herança para o desenho.

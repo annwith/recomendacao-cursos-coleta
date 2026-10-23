@@ -37,7 +37,7 @@ Nenhuma ainda.
 
 ## Pendências
 
-Escolhas que o protocolo precisa fechar antes da primeira chamada (herança, §7):
+Escolhas que a herança pede para fechar antes da primeira chamada:
 
 - Escopo da alegação e status das formulações (herança 1.3).
 - Perfis semânticos por interesse (herança 1.4).
