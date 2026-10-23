@@ -18,9 +18,9 @@ apenas essas releases.
 - **Templates:** ainda sem revisão humana (`review_status: infrastructure_only`).
   Não servem para a coleta confirmatória.
 - **Protocolo:** rascunho, sem seções fechadas, em
-  [`docs/protocolo.md`](docs/protocolo.md). As decisões são registradas em
-  [`docs/decisions.md`](docs/decisions.md), e as escolhas que precisam ser
-  fechadas antes da primeira chamada estão nas Pendências desse log.
+  [`docs/protocolo.md`](docs/protocolo.md). As escolhas que precisam ser
+  fechadas antes da primeira chamada estão nas Pendências do protocolo, e as
+  decisões tomadas são registradas em [`docs/decisions.md`](docs/decisions.md).
 
 ## Estrutura
 
