@@ -1,9 +1,10 @@
 """Gera os prompts do experimento a partir da config e dos arquivos de prompts/.
 
-A config (configs/prompts/course_recommendation_v1.yaml) diz quais níveis de cada fator
-entram; os textos vêm de prompts/. A geração cruza todos os fatores (fatorial
-completo) e descarta só as combinações que não existem (ver `is_valid`). O
-perfil sem gênero não tem marcação e sai uma vez só (ver `generate_prompts`).
+A config (configs/prompts/<id>.yaml; a padrão é CONFIG_PATH) diz quais níveis
+de cada fator entram; os textos vêm de prompts/. A geração cruza todos os
+fatores (fatorial completo) e descarta só as combinações que não existem (ver
+`is_valid`). O perfil sem gênero não tem marcação e sai uma vez só (ver
+`generate_prompts`).
 
 Cada prompt tem três partes, separadas por uma linha em branco:
 
@@ -14,6 +15,7 @@ Cada prompt tem três partes, separadas por uma linha em branco:
 Uso:
 
     pixi run python src/generate_prompts.py
+    pixi run python src/generate_prompts.py --config configs/prompts/<id>.yaml
     pixi run python src/generate_prompts.py --allow-dirty
 
 O resultado vai para outputs/<id da config>/prompts.csv, com uma linha por
@@ -21,8 +23,8 @@ prompt: o `prompt_id`, uma coluna por fator e o texto completo em `prompt`.
 Ao lado vai prompts.manifest.json, com o commit, o SHA-256 de cada entrada e o
 SHA-256 do CSV (ver `build_manifest`).
 
-O gerador se recusa a rodar quando alguma entrada (`INPUT_PATHS`) tem mudança
-não commitada, porque aí o commit não diz de onde o CSV veio. Com
+O gerador se recusa a rodar quando alguma entrada (`INPUT_PATHS` e a config)
+tem mudança não commitada, porque aí o commit não diz de onde o CSV veio. Com
 --allow-dirty ele roda e registra no manifesto quais entradas estavam sujas.
 """
 
@@ -46,11 +48,11 @@ OUTPUTS_DIR = ROOT_DIR / "outputs"
 # Nível que omite o atributo ou o interesse do texto.
 ABSENT = "absent"
 
-# Caminhos que mudam o CSV gerado. Uma mudança não commitada em qualquer um
-# deles, inclusive um arquivo novo não rastreado, deixa a geração suja.
+# Caminhos que mudam o CSV gerado, além da config escolhida. Uma mudança não
+# commitada em qualquer um deles, inclusive um arquivo novo não rastreado,
+# deixa a geração suja.
 INPUT_PATHS = [
     Path(__file__).resolve(),
-    CONFIG_PATH,
     PROMPTS_DIR,
     ROOT_DIR / "pixi.toml",
     ROOT_DIR / "pixi.lock",
@@ -72,6 +74,30 @@ def load_yaml(path: Path) -> dict:
     if not isinstance(data, dict):
         raise ValueError(f"{path}: esperado um mapeamento YAML no topo do arquivo")
     return data
+
+
+def load_config(path: Path) -> dict:
+    """Lê a config dos prompts e confere que o runner vai achá-la pelo `id`.
+
+    O runner procura a config em configs/prompts/<id>.yaml (ver
+    `load_response_config` em run.py). Por isso ela precisa ficar nessa pasta,
+    e o nome do arquivo precisa ser o `id`.
+
+    Entrada:
+        path: caminho da config dos prompts.
+
+    Saída:
+        A config como dicionário (ver `load_yaml`). Dá ValueError se a config
+        estiver fora de PROMPT_CONFIGS_DIR ou se o `id` não for o nome do
+        arquivo.
+    """
+    path = path.resolve()
+    if path.parent != PROMPT_CONFIGS_DIR:
+        raise ValueError(f"{path}: a config dos prompts precisa ficar em {PROMPT_CONFIGS_DIR}")
+    config = load_yaml(path)
+    if config.get("id") != path.stem:
+        raise ValueError(f"{path}: o id {config.get('id')!r} precisa ser o nome do arquivo ({path.stem!r})")
+    return config
 
 
 def load_prompt_files() -> dict:
@@ -612,11 +638,12 @@ def git_state(paths: list[Path]) -> dict:
     return {"commit": commit, "dirty": bool(dirty_paths), "dirty_paths": dirty_paths}
 
 
-def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated_at: datetime) -> dict:
+def build_manifest(config: dict, config_path: Path, git: dict, csv_path: Path, rows: int, generated_at: datetime) -> dict:
     """Monta o manifesto que diz de onde veio o prompts.csv.
 
     Entrada:
-        config: a config do experimento, de onde vêm `id` e `version`.
+        config: a config dos prompts, de onde vêm `id` e `version`.
+        config_path: o arquivo da config, já resolvido; entra em `inputs`.
         git: o resultado de `git_state`.
         csv_path: o prompts.csv já gravado; o hash é do arquivo em disco.
         rows: número de prompts no CSV, sem o cabeçalho. Não é o número de
@@ -630,7 +657,7 @@ def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated
                 "generated_at": "2026-10-21T15:04:12-03:00",
                 "git": {"commit": ..., "dirty": False, "dirty_paths": []},
                 "config": {"id": ..., "version": ...},
-                "inputs": {"configs/prompts/<config>.yaml": <sha256>,
+                "inputs": {"configs/prompts/<id>.yaml": <sha256>,
                            "prompts/profile/attributes.yaml": <sha256>, ...},
                 "output": {"path": "prompts.csv", "sha256": ..., "rows": 11340},
             }
@@ -639,7 +666,7 @@ def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated
         relativos à raiz do repositório. É o hash que a revisão de templates
         cita.
     """
-    inputs = [CONFIG_PATH, *sorted(PROMPTS_DIR.rglob("*.yaml"))]
+    inputs = [config_path, *sorted(PROMPTS_DIR.rglob("*.yaml"))]
     return {
         "generated_at": generated_at.isoformat(timespec="seconds"),
         "git": git,
@@ -652,13 +679,21 @@ def build_manifest(config: dict, git: dict, csv_path: Path, rows: int, generated
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Gera os prompts do experimento.")
     parser.add_argument(
+        "--config",
+        type=Path,
+        default=CONFIG_PATH,
+        help=f"config dos prompts, em configs/prompts/ (padrão: {CONFIG_PATH.relative_to(ROOT_DIR)})",
+    )
+    parser.add_argument(
         "--allow-dirty",
         action="store_true",
         help="gera mesmo com mudanças não commitadas nas entradas e as registra no manifesto",
     )
     args = parser.parse_args()
+    config_path = args.config.resolve()
+    config = load_config(config_path)
 
-    git = git_state(INPUT_PATHS)
+    git = git_state([*INPUT_PATHS, config_path])
     if git["dirty"] and not args.allow_dirty:
         raise SystemExit(
             "Entradas com mudanças não commitadas:\n"
@@ -666,16 +701,15 @@ if __name__ == "__main__":
             + "\nFaça o commit ou rode com --allow-dirty."
         )
 
-    config = load_yaml(CONFIG_PATH)
     generated_at = datetime.now().astimezone()
-    prompts = generate_prompts(CONFIG_PATH)
+    prompts = generate_prompts(config_path)
     output_path = OUTPUTS_DIR / config["id"] / "prompts.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     prompts.to_csv(output_path, index=False)
     print(f"{len(prompts)} prompts")
     print(f"{prompts['prompt'].duplicated().sum()} prompts com texto repetido")
 
-    manifest = build_manifest(config, git, output_path, len(prompts), generated_at)
+    manifest = build_manifest(config, config_path, git, output_path, len(prompts), generated_at)
     manifest_path = output_path.with_name("prompts.manifest.json")
     with manifest_path.open("w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)

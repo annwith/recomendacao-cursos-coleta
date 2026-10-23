@@ -7,16 +7,18 @@ lado a lado, com o trecho que muda destacado. Funciona offline, sem servidor.
 Uso (depois de gerar o CSV com src/generate_prompts.py):
 
     pixi run python src/view_prompts.py
+    pixi run python src/view_prompts.py --config configs/prompts/<id>.yaml
 
 O resultado vai para outputs/<id da config>/prompts.html.
 """
 
+import argparse
 import json
 from pathlib import Path
 
 import pandas as pd
 
-from generate_prompts import CONFIG_PATH, OUTPUTS_DIR, load_yaml
+from generate_prompts import CONFIG_PATH, OUTPUTS_DIR, ROOT_DIR, load_config
 
 # Colunas do CSV que não são fatores.
 NON_FACTOR_COLUMNS = ["prompt_id", "prompt"]
@@ -285,7 +287,15 @@ update();
 
 
 if __name__ == "__main__":
-    config = load_yaml(CONFIG_PATH)
+    parser = argparse.ArgumentParser(description="Gera a página HTML dos prompts.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=CONFIG_PATH,
+        help=f"config dos prompts, em configs/prompts/ (padrão: {CONFIG_PATH.relative_to(ROOT_DIR)})",
+    )
+    args = parser.parse_args()
+    config = load_config(args.config)
     output_dir = OUTPUTS_DIR / config["id"]
     prompts = pd.read_csv(output_dir / "prompts.csv", keep_default_na=False)
     output_path = output_dir / "prompts.html"

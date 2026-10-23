@@ -13,7 +13,8 @@ apenas essas releases.
 - **Geração de prompts:** pronta. Ver [Uso](#uso).
 - **Runner** (chamadas aos modelos): pronto para o Claude (síncrono e Batch) e
   para a DeepInfra, mas ainda sem nenhuma chamada real. Ver [Execução](#execução).
-- **Testes:** só do runner, em `tests/`, sem rede (`pixi run test`).
+- **Testes:** do runner e da leitura da config dos prompts, em `tests/`, sem
+  rede (`pixi run test`).
 - **Templates:** ainda sem revisão humana (`review_status: infrastructure_only`).
   Não servem para a coleta confirmatória.
 - **Protocolo:** rascunho, sem seções fechadas, em
@@ -30,7 +31,7 @@ prompts/profile/    perfil: atributos, interesses, ordem e templates da
                     narrativa (1ª e 3ª pessoa) e do formulário
 prompts/response/   instruções de resposta (aberta ou com lista) e lista de cursos
 src/                gerador e visualizador de prompts, e o runner
-tests/              testes do runner
+tests/              testes, sem rede
 docs/               protocolo, log de decisões e herança do piloto
 outputs/            saídas geradas, fora do git
 ```
@@ -59,6 +60,13 @@ pixi run python src/status.py configs/runs/piloto_tecnico.yaml    # mostra a sit
 config (fatorial completo). Cada linha do `prompts.csv` tem o `prompt_id`, uma
 coluna por fator e o texto completo enviado ao modelo. Atributo ou interesse
 omitido aparece como `absent`.
+
+Por padrão, o gerador e o visualizador usam
+`configs/prompts/course_recommendation_v1.yaml`. Para usar outra config, passe
+`--config configs/prompts/<id>.yaml` aos dois. A config precisa ficar em
+`configs/prompts/`, e o nome do arquivo precisa ser o `id` de dentro dela,
+porque o runner procura a config por esse caminho. O resultado vai para
+`outputs/<id>/`.
 
 Fatores que não se aplicam ficam vazios, e o prompt sai uma vez só:
 
