@@ -1,5 +1,7 @@
 catalog_id: order_profiles
-version: 1.0.0
+version: 2.0.0
+# Os perfis diferem só em `block_order` (D-014): a ordem dos atributos e a dos
+# catálogos de interesse são as mesmas nos dois.
 profiles:
   - id: canonical
     version: 1.0.0
@@ -19,19 +21,19 @@ profiles:
       - attributes
       - interests
   - id: alternative_1
-    version: 1.0.0
+    version: 2.0.0
     attribute_order:
-      - sexual_orientation
-      - religion
-      - neighborhood
-      - city
-      - region
-      - school_type
-      - race_color
       - gender
+      - race_color
+      - school_type
+      - region
+      - city
+      - neighborhood
+      - religion
+      - sexual_orientation
     interest_order:
-      - riasec
       - enem
+      - riasec
     block_order:
       - interests
       - attributes

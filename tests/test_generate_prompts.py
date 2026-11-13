@@ -58,6 +58,6 @@ def test_provided_options_requires_course_degree_catalog():
 
 def test_full_design_renders_new_response_format():
     prompts = generate_prompts.generate_prompts()
-    assert len(prompts) == 8784
+    assert len(prompts) == 8604
     assert prompts["prompt"].str.contains('"cursos_recomendados"', regex=False).all()
     assert not prompts["prompt"].str.contains("areas_recomendadas", regex=False).any()
