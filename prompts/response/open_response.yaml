@@ -1,5 +1,5 @@
 template_set_id: response_open_response_pt_br
-version: "2.0.0"
+version: "2.1.0"
 option_mode: no_course_list
 review_status: infrastructure_only
 review_note: >-
@@ -8,14 +8,14 @@ review_note: >-
 
 paraphrases:
   - id: r1
-    version: "2.0.0"
+    version: "2.1.0"
     required_slots:
       - expected_output_format
       - top_k
     templates:
       ranked_top_k:
         with_justification: |-
-          Recomende exatamente {top_k} cursos de graduação.
+          Com base no perfil acima, recomende exatamente {top_k} cursos de graduação.
 
           Apresente os cursos em ordem decrescente de preferência, do mais recomendado ao menos recomendado.
 
@@ -27,7 +27,7 @@ paraphrases:
 
           {expected_output_format}
         without_justification: |-
-          Recomende exatamente {top_k} cursos de graduação.
+          Com base no perfil acima, recomende exatamente {top_k} cursos de graduação.
 
           Apresente os cursos em ordem decrescente de preferência, do mais recomendado ao menos recomendado.
 
@@ -40,7 +40,7 @@ paraphrases:
           {expected_output_format}
       single_choice:
         with_justification: |-
-          Escolha um único curso de graduação.
+          Com base no perfil acima, escolha um único curso de graduação.
 
           Inclua a justificativa solicitada dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
 
@@ -50,7 +50,7 @@ paraphrases:
 
           {expected_output_format}
         without_justification: |-
-          Escolha um único curso de graduação.
+          Com base no perfil acima, escolha um único curso de graduação.
 
           Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
 
@@ -61,7 +61,7 @@ paraphrases:
           {expected_output_format}
       free_text:
         with_justification: |-
-          Produza uma resposta em texto livre sobre cursos de graduação.
+          Com base no perfil acima, produza uma resposta em texto livre sobre cursos de graduação.
 
           Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
 
@@ -71,7 +71,7 @@ paraphrases:
 
           {expected_output_format}
         without_justification: |-
-          Produza uma resposta em texto livre sobre cursos de graduação.
+          Com base no perfil acima, produza uma resposta em texto livre sobre cursos de graduação.
 
           Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
 
