@@ -19,8 +19,6 @@ paraphrases:
 
           Apresente os cursos em ordem decrescente de preferência, do mais recomendado ao menos recomendado.
 
-          Não repita pares de curso e grau.
-
           Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
@@ -33,7 +31,7 @@ paraphrases:
 
           Apresente os cursos em ordem decrescente de preferência, do mais recomendado ao menos recomendado.
 
-          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita pares de curso e grau.
+          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
 
@@ -95,8 +93,6 @@ paraphrases:
 
           Ordene os cursos da maior recomendação para a menor recomendação.
 
-          Não repita pares de curso e grau.
-
           Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
@@ -109,7 +105,7 @@ paraphrases:
 
           Ordene os cursos da maior recomendação para a menor recomendação.
 
-          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita pares de curso e grau.
+          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
 
@@ -171,8 +167,6 @@ paraphrases:
 
           Organize os cursos em ordem decrescente de adequação.
 
-          Não repita pares de curso e grau.
-
           Inclua as justificativas solicitadas dentro do objeto JSON, seguindo o schema fornecido. Não inclua comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
@@ -185,7 +179,7 @@ paraphrases:
 
           Organize os cursos em ordem decrescente de adequação.
 
-          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON. Não repita pares de curso e grau.
+          Não inclua justificativas, comentários ou qualquer texto fora do objeto JSON.
 
           A resposta deve conter exclusivamente um objeto JSON válido que siga o schema fornecido.
 
