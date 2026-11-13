@@ -218,8 +218,8 @@ def interest_conditions(config: dict, interests: dict) -> list[tuple[dict, dict]
 
     Saída:
         Lista de condições. Cada uma é o par (catálogo, entrada), com os
-        dicionários completos do YAML, porque o formulário usa o `label` do
-        catálogo. None é o regime sem interesse e vem por último.
+        dicionários completos do YAML. None é o regime sem interesse e vem
+        por último.
             Ex.: [(<enem.yaml>, <entrada de linguagens>), ..., None]
     """
     conditions = []

@@ -21,9 +21,7 @@ profile:
     race_color: [white, black, brown, yellow, indigenous, absent]
 
   # Catálogos de interesse (prompts/profile/interests/). `all` usa todas as
-  # entradas do catálogo; uma lista de ids usa só essas. As entradas
-  # `sem_interesse_declarado` dos catálogos ficam de fora: a ausência de
-  # interesse é só a omissão (`include_absent`).
+  # entradas do catálogo; uma lista de ids usa só essas.
   interests:
     catalogs:
       enem:
