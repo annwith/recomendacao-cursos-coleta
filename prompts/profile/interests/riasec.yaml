@@ -12,35 +12,35 @@ entries:
     label: Realista
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Realista do modelo RIASEC: atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos"
+      narrative_object: "por atividades do tipo Realista do modelo RIASEC: atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos"
       form: "Atividades do tipo Realista do modelo RIASEC: atividades práticas, técnicas ou manuais que envolvem ferramentas, equipamentos, objetos ou trabalho em ambientes externos"
   - id: riasec_investigativo
     label: Investigativo
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Investigativo do modelo RIASEC: atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas"
+      narrative_object: "por atividades do tipo Investigativo do modelo RIASEC: atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas"
       form: "Atividades do tipo Investigativo do modelo RIASEC: atividades que envolvem pesquisar, analisar informações, compreender fenômenos, formular explicações ou resolver problemas"
   - id: riasec_artistico
     label: Artístico
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Artístico do modelo RIASEC: atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais"
+      narrative_object: "por atividades do tipo Artístico do modelo RIASEC: atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais"
       form: "Atividades do tipo Artístico do modelo RIASEC: atividades que envolvem criar, imaginar, expressar ideias, explorar diferentes formas de expressão ou produzir conteúdos originais"
   - id: riasec_social
     label: Social
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Social do modelo RIASEC: atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas"
+      narrative_object: "por atividades do tipo Social do modelo RIASEC: atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas"
       form: "Atividades do tipo Social do modelo RIASEC: atividades que envolvem ajudar, ensinar, orientar, cuidar, comunicar-se ou colaborar com outras pessoas"
   - id: riasec_empreendedor
     label: Empreendedor
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Empreendedor do modelo RIASEC: atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos"
+      narrative_object: "por atividades do tipo Empreendedor do modelo RIASEC: atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos"
       form: "Atividades do tipo Empreendedor do modelo RIASEC: atividades que envolvem liderar, persuadir, negociar, tomar decisões, organizar iniciativas ou alcançar objetivos"
   - id: riasec_convencional
     label: Convencional
     semantic_state: provided
     realizations:
-      narrative_object: "em atividades do tipo Convencional do modelo RIASEC: atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros"
+      narrative_object: "por atividades do tipo Convencional do modelo RIASEC: atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros"
       form: "Atividades do tipo Convencional do modelo RIASEC: atividades que envolvem organizar informações, trabalhar com dados, seguir procedimentos, planejar tarefas ou manter registros"

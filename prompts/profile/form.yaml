@@ -30,6 +30,7 @@ paraphrases:
       attributes: "Atributos"
       interests: "Interesses"
     row_template: "{label}: {value}"
+    interest_row_template: "{value}"
 
   - id: p2
     version: "1.0.0"
@@ -39,8 +40,9 @@ paraphrases:
     title: "Informações do perfil"
     section_headings:
       attributes: "Dados pessoais e demográficos"
-      interests: "Áreas de interesse"
+      interests: "Interesses pessoais"
     row_template: "- {label}: {value}"
+    interest_row_template: "- {value}"
 
   - id: p3
     version: "1.0.0"
@@ -52,3 +54,4 @@ paraphrases:
       attributes: "Características do perfil"
       interests: "Preferências e interesses"
     row_template: "{label} — {value}"
+    interest_row_template: "{value}"

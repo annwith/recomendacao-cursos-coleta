@@ -382,8 +382,9 @@ def render_form(
 
     Entrada:
         template_set: conteúdo de form.yaml. Usa `paraphrases` (cada uma com
-            `title`, `section_headings` e `row_template`), `context_rows` e
-            `context_values`.
+            `title`, `section_headings`, `row_template` e
+            `interest_row_template`), `context_rows` e `context_values`. A
+            linha de interesse não tem rótulo: o valor já diz o que é.
         presentation: uma apresentação de `presentations` com format "form".
         levels: uma combinação de `attribute_combinations`, {id do atributo: nível ou None}.
         interest: uma condição de `interest_conditions`, (catálogo, entrada) ou None.
@@ -418,7 +419,7 @@ def render_form(
         ],
         "interests": (
             [] if interest is None
-            else [row.format(label=interest[0]["label"], value=interest[1]["realizations"]["form"])]
+            else [paraphrase["interest_row_template"].format(value=interest[1]["realizations"]["form"])]
         ),
     }
     for block in order["block_order"]:
