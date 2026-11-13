@@ -76,6 +76,23 @@ Fatores que não se aplicam ficam vazios, e o prompt sai uma vez só:
 - `order`, quando todas as ordens dão o mesmo texto (perfil com um só elemento
   para ordenar).
 
+### Formato da resposta
+
+A resposta aberta pede cursos de graduação e seus graus (D-005), em ordem de
+preferência. Por exemplo, um item da lista `cursos_recomendados` é
+`{"curso": "Matemática", "grau": "licenciatura"}`. Os graus aceitos são
+`bacharelado`, `licenciatura` e `tecnológico`. A validação exige exatamente
+`top_k` itens, nomes não vazios, campos sem extras e pares curso–grau distintos.
+O mesmo curso com graus diferentes conta como recomendações distintas.
+
+O schema implementado continua restrito a `ranked_top_k` sem justificativa.
+`provided_options` fica indisponível até a adaptação do catálogo de áreas para
+cursos e graus. Os templates continuam pendentes de revisão humana.
+
+CSVs gerados com o antigo campo `areas_recomendadas` precisam ser regenerados
+antes de usar o runner atualizado. Para uma execução já iniciada, preserve os
+artefatos anteriores e use novos IDs para os prompts e a execução.
+
 ### Proveniência
 
 Ao lado do CSV vai `prompts.manifest.json`, com o commit, o SHA-256 da config e

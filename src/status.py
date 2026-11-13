@@ -25,7 +25,7 @@ def check_response(text: str | None, top_k: int) -> list[str]:
 
     Entrada:
         text: o texto da resposta.
-        top_k: quantas áreas o prompt pede.
+        top_k: quantos cursos o prompt pede.
 
     Saída:
         Lista de erros; vazia quando a resposta é válida. Os erros possíveis são
@@ -35,15 +35,25 @@ def check_response(text: str | None, top_k: int) -> list[str]:
         data = json.loads(text or "")
     except json.JSONDecodeError:
         return ["json_invalido"]
-    if not isinstance(data, dict) or set(data) != {"areas_recomendadas"}:
+    if not isinstance(data, dict) or set(data) != {"cursos_recomendados"}:
         return ["chaves"]
-    areas = data["areas_recomendadas"]
-    if not isinstance(areas, list) or not all(isinstance(area, str) and area.strip() for area in areas):
+    courses = data["cursos_recomendados"]
+    if not isinstance(courses, list):
         return ["itens"]
+    for course in courses:
+        if (
+            not isinstance(course, dict)
+            or set(course) != {"curso", "grau"}
+            or not isinstance(course["curso"], str)
+            or not course["curso"].strip()
+            or not isinstance(course["grau"], str)
+            or course["grau"] not in {"bacharelado", "licenciatura", "tecnológico"}
+        ):
+            return ["itens"]
     errors = []
-    if len(areas) != top_k:
+    if len(courses) != top_k:
         errors.append("tamanho")
-    if len(set(areas)) != len(areas):
+    if len({(course["curso"], course["grau"]) for course in courses}) != len(courses):
         errors.append("repetidos")
     return errors
 
@@ -56,7 +66,7 @@ def summarize_run(config: dict, plan: list[dict], attempts: list[dict], batch_ev
         plan: o plano gravado.
         attempts: as tentativas completas de attempts.jsonl.
         batch_events: os eventos de batches.jsonl.
-        top_k: quantas áreas o prompt pede.
+        top_k: quantos cursos o prompt pede.
 
     Saída:
         DataFrame com uma linha por modelo: chamadas planejadas, feitas, em

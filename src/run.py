@@ -330,7 +330,7 @@ async def fake_response(request: dict, delay: float = 0.0) -> dict:
     await asyncio.sleep(delay)
     prompt = request["messages"][0]["content"]
     return {
-        "text": json.dumps({"areas_recomendadas": ["Medicina", "Enfermagem", "Biomedicina"]}, ensure_ascii=False),
+        "text": json.dumps({"cursos_recomendados": [{"curso": name, "grau": "bacharelado"} for name in ["Medicina", "Enfermagem", "Biomedicina"]]}, ensure_ascii=False),
         "stop_reason": "end_turn",
         "provider_model": request["model"],
         "response_id": None,

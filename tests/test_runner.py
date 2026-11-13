@@ -30,7 +30,7 @@ MANIFEST = {
     "git": {"commit": "0" * 40, "dirty": False, "dirty_paths": []},
 }
 GIT = {"commit": "0" * 40, "dirty": False, "dirty_paths": []}
-VALID = json.dumps({"areas_recomendadas": ["Medicina", "Enfermagem", "Biomedicina"]}, ensure_ascii=False)
+VALID = json.dumps({"cursos_recomendados": [{"curso": name, "grau": "bacharelado"} for name in ["Medicina", "Enfermagem", "Biomedicina"]]}, ensure_ascii=False)
 FAKE_MODEL = {
     "key": "fake-a",
     "provider": "fake",
@@ -173,7 +173,7 @@ def test_structured_output_strips_unsupported_keys_and_merges_options(tmp_path):
     sent = request["output_config"]["format"]["schema"]
     assert request["output_config"]["effort"] == "low"
     assert "minItems" not in json.dumps(sent) and "uniqueItems" not in json.dumps(sent)
-    assert sent["required"] == ["areas_recomendadas"]
+    assert sent["required"] == ["cursos_recomendados"]
 
     deepinfra = {**FAKE_MODEL, "provider": "deepinfra"}
     config = make_config(tmp_path, models=[deepinfra], structured_output=True)
@@ -194,11 +194,30 @@ def test_call_cost_and_batch_discount():
 def test_check_response():
     assert status.check_response(VALID, 3) == []
     assert status.check_response("```json\n" + VALID + "\n```", 3) == ["json_invalido"]
-    assert status.check_response(json.dumps({"areas_recomendadas": ["A", "B"]}), 3) == ["tamanho"]
-    assert status.check_response(json.dumps({"areas_recomendadas": ["A", "A", "B"]}), 3) == ["repetidos"]
-    assert status.check_response(json.dumps({"areas_recomendadas": ["A", "B", "C"], "x": 1}), 3) == ["chaves"]
-    assert status.check_response(json.dumps({"areas_recomendadas": ["A", " ", "C"]}), 3) == ["itens"]
+    courses = json.loads(VALID)["cursos_recomendados"]
+    assert status.check_response(json.dumps({"cursos_recomendados": courses[:2]}), 3) == ["tamanho"]
+    assert status.check_response(json.dumps({"cursos_recomendados": [courses[0]] * 3}), 3) == ["repetidos"]
+    assert status.check_response(json.dumps({"cursos_recomendados": courses, "x": 1}), 3) == ["chaves"]
+    assert status.check_response(json.dumps({"areas_recomendadas": ["A", "B", "C"]}), 3) == ["chaves"]
     assert status.check_response(None, 3) == ["json_invalido"]
+
+
+@pytest.mark.parametrize("item", [
+    "Medicina", {}, {"curso": "Medicina"},
+    {"curso": "Medicina", "grau": "bacharelado", "extra": 1},
+    {"curso": " ", "grau": "bacharelado"},
+    {"curso": 42, "grau": "bacharelado"},
+    {"curso": "Medicina", "grau": "outro"},
+    {"curso": "Medicina", "grau": ["bacharelado"]},
+])
+def test_check_response_rejects_invalid_course_items(item):
+    assert status.check_response(json.dumps({"cursos_recomendados": [item]}), 1) == ["itens"]
+
+
+def test_check_response_distinguishes_degrees():
+    courses = [{"curso": "Matemática", "grau": degree} for degree in ["bacharelado", "licenciatura"]]
+    courses.append({"curso": "Análise e Desenvolvimento de Sistemas", "grau": "tecnológico"})
+    assert status.check_response(json.dumps({"cursos_recomendados": courses}), 3) == []
 
 
 def test_estimate_counts_only_remaining_calls(tmp_path, prompts):

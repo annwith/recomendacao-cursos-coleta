@@ -430,8 +430,8 @@ def expected_schema(config: dict) -> dict:
             `justification`.
 
     Saída:
-        O schema como dicionário: um objeto com `areas_recomendadas`, uma lista
-        de exatamente `top_k` textos sem repetição. Dá NotImplementedError para
+        O schema como dicionário: um objeto com `cursos_recomendados`, uma lista
+        de exatamente `top_k` pares curso–grau sem repetição. Dá NotImplementedError para
         outros modos de resposta ou com justificativa.
     """
     if config["answer_mode"] != "ranked_top_k" or config["justification"]:
@@ -440,15 +440,23 @@ def expected_schema(config: dict) -> dict:
     return {
         "type": "object",
         "properties": {
-            "areas_recomendadas": {
+            "cursos_recomendados": {
                 "type": "array",
-                "items": {"type": "string"},
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "curso": {"type": "string", "minLength": 1},
+                        "grau": {"type": "string", "enum": ["bacharelado", "licenciatura", "tecnológico"]},
+                    },
+                    "required": ["curso", "grau"],
+                    "additionalProperties": False,
+                },
                 "minItems": top_k,
                 "maxItems": top_k,
                 "uniqueItems": True,
             }
         },
-        "required": ["areas_recomendadas"],
+        "required": ["cursos_recomendados"],
         "additionalProperties": False,
     }
 
@@ -468,20 +476,21 @@ def render_response(template_set: dict, paraphrase_id: str, config: dict, course
             `id` e `label`).
 
     Saída:
-        Um texto só: a instrução com `top_k` e o schema preenchidos e, na
-        resposta fechada (template com `options_header`), a lista de cursos
-        antes dela, separada por uma linha em branco.
+        A instrução com `top_k` e o schema preenchidos. A resposta fechada
+        ainda não tem catálogo de cursos e graus e dá NotImplementedError.
     """
+    if "options_header" in template_set:
+        raise NotImplementedError(
+            "provided_options precisa de um catálogo de cursos e graus; a lista atual contém áreas"
+        )
     paraphrase = by_id(template_set["paraphrases"])[paraphrase_id]
     justification = "with_justification" if config["justification"] else "without_justification"
     schema = json.dumps(expected_schema(config), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     instruction = paraphrase["templates"][config["answer_mode"]][justification].format(
         top_k=config["top_k"], expected_output_format=schema
     )
-    if "options_header" not in template_set:
-        return instruction
-    options = [template_set["options_item"].format(course_label=entry["label"]) for entry in courses["entries"]]
-    return "\n".join([template_set["options_header"], *options]) + "\n\n" + instruction
+    return instruction
+
 
 
 def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
