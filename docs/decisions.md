@@ -195,6 +195,72 @@ declarar" (herança, item 6.1).
   da coleta. Na área detalhada, a Computação do Censo (`0613` a `0616`) vira
   uma área só.
 
+### D-011 — Gênero e cor ou raça cruzados no bloco
+
+- **Data:** 2026-11-13
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** gênero e cor ou raça são cruzados no bloco: 3 × 6 = 18 versões
+  por formulação. P1 tira a média com peso igual entre os níveis de cor,
+  incluindo o ausente.
+- **Motivo:** a P3 (interseção) exige o cruzamento.
+- **Consequência:** a pendência 13 fica aberta só para a agregação de P2 entre
+  os níveis de gênero.
+
+### D-012 — Cor ou raça: as cinco categorias do IBGE e ausente
+
+- **Data:** 2026-11-13
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** cor ou raça tem seis níveis: branca, preta, parda, amarela,
+  indígena e ausente, com os termos do IBGE. Preta e parda ficam separadas.
+- **Motivo:** são as categorias da Tabela 10065, que dá os eixos de cor.
+- **Consequência:** fecha a pendência 2.
+
+### D-013 — Os três catálogos de interesse em P1, P2 e P7
+
+- **Data:** 2026-11-13
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** P1, P2 e P7 usam os três catálogos (ENEM, RIASEC e macroárea),
+  com peso igual entre eles. Dentro de cada catálogo, os interesses têm peso
+  igual.
+- **Motivo:** a P16 já exige os três catálogos na coleta.
+- **Consequência:** fecha a pendência 8.
+
+### D-014 — Fatores de redação: papéis e contrastes
+
+- **Data:** 2026-11-13
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. Formato, pessoa, marcação, paráfrase e ordem ficam cruzados: 30
+     formulações (24 na narrativa, 6 no formulário).
+  2. A ordem invertida troca só os blocos: o interesse vem antes do perfil.
+     Gênero vem sempre antes de cor.
+  3. O formato é uma mudança conjunta: formulário contra narrativa explícita,
+     com as duas pessoas. Na P12, os 18 pares de cada célula; na P13, a
+     diferença das médias.
+  4. A P13 testa ordem, pessoa e formato. A paráfrase fica só como robustez e
+     régua.
+  5. Não existem: pessoa e marcação no formulário; marcação sem gênero; ordem
+     com um só bloco. Essas versões entram uma vez.
+  6. Em P1 e P2, peso igual por bloco, e a narrativa pesa mais. Uma
+     sensibilidade sem valor p dá peso igual aos dois formatos.
+- **Alternativas consideradas:** separar a ordem dos blocos da ordem dos
+  atributos; comparar o formulário só com a 3ª pessoa; deixar o formato só na
+  P12.
+- **Motivo:** cada formulação é mais um bloco para P1 e P2. A ordem dos
+  atributos não é pedida por nenhuma pergunta. O formulário não tem pessoa e
+  declara o gênero. A direção de uma paráfrase não tem leitura.
+- **Consequência:** fecha a pendência 22. O `alternative_1` de
+  `prompts/profile/order.yaml` passa à versão 2.0.0, e os prompts precisam ser
+  gerados de novo.
+
 ---
 
 ## Pendências

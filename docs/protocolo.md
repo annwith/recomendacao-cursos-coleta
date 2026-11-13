@@ -44,18 +44,18 @@ Estados:
 | N | Pendência | Estado | Onde |
 |---|---|---|---|
 | 1 | Nível de análise de P1 e P2: área detalhada e macroárea, os dois confirmatórios | fechada (D-009) | Regras comuns, 3.4 |
-| 2 | Níveis de cor ou raça: branca, preta, parda, amarela, indígena e ausente. Ainda aberto: termos do IBGE (*preta*, *parda*) ou *negra* | níveis escolhidos em 2026-10-16, falta log; termos: aberta | 2.3 |
+| 2 | Níveis e termos de cor ou raça | fechada (D-012) | 2.3 |
 | 3 | Temperaturas: incluir a padrão do provedor, que é a do uso real; valor de K; P1 e P2 testadas em T = 0 (herança 4.4) | escolhida em 2026-10-16, falta log | 4.3 |
 | 4 | Fonte de E-PC, fixada com SHA-256 antes da coleta | fechada (D-008) | 3.4 |
 | 5 | Margem de equivalência de P10 e P11. P13 usa testes bilaterais de diferença, sem hipótese de equivalência | aberta | P10, P11, 5.2 |
 | 6 | Identidades cis, trans e não binária: se saem deste estudo; se ficarem, se são confirmatórias e quantos prompts recebem (herança 2.6) | fechada (D-004) | 2.1, 2.3 |
 | 7 | Medida primária de diversidade em P7 | proposta: D4 | P7, 5.1 |
-| 8 | Catálogo de P1 e P2 (e de P7): só o ENEM, como no piloto, ou os três catálogos com peso igual | aberta | 2.4, 5.1 |
+| 8 | Catálogo de P1 e P2 (e de P7): só o ENEM, como no piloto, ou os três catálogos com peso igual | fechada (D-013) | 2.4, 5.1 |
 | 9 | Orçamento de interesses: os três catálogos somam 18 interesses, contra 4 no piloto, e cada interesse pede várias afirmações (herança 1.4) | fechada (D-002) | 2.4, P12 |
 | 10 | Congruência de P16: secundária ou exploratória, e a classificação usada para cada interesse | aberta | P16 |
 | 11 | P0 só descritiva, sem mapeamento externo nem critério, revertendo a Ação da herança 2.7 | proposta | P0, 2.6 |
 | 12 | Codificadores dos eixos: humanos, LLMs ou mistos, e a regra de adjudicação | fechada (D-008) | 3.4 |
-| 13 | Se cor ou raça é cruzada com gênero no bloco (3 × 6 = 18 versões por formulação). Se for, P1 tira a média com peso igual entre os níveis de cor, incluindo o ausente, e falta decidir se P2 faz o mesmo entre os níveis de gênero ou testa cada estrato, com a multiplicidade e o N correspondentes. Se não for, qual nível do outro atributo fica fixo em cada pergunta | aberta | P1, P2, P3, 2.1 |
+| 13 | Cruzamento de gênero e cor ou raça no bloco. Ainda aberto: se P2 tira a média com peso igual entre os níveis de gênero ou testa cada estrato, com a multiplicidade e o N correspondentes | cruzamento: fechado (D-011); agregação de P2: aberta | P2 |
 | 14 | Definição de `S` para todos os eixos, em especial o centro e a padronização entre eixos | proposta | 5.1 |
 | 15 | Limiar da análise de sensibilidade dos eixos de cor na área detalhada (D-006) | aberta | 5.1 |
 | 16 | Escopo da alegação e status das formulações: conjunto fixo ou amostra de um gerador (herança 1.3) | fechada (D-001) | 1.2 |
@@ -64,7 +64,7 @@ Estados:
 | 19 | Decodificação (JSON schema estrito do provedor ou não) e política de tentativas (herança 3.1) | aberta; depende do piloto técnico | 3.2 |
 | 20 | Modelos: critérios de seleção, lista com versão e provedor, condição de raciocínio, limiar de exclusão e regra de substituição (herança 4.1) | aberta; depende do piloto técnico | 4.1 |
 | 21 | Codificação das cadeias: os dois codificadores, o juiz da taxonomia, a estatística de concordância e a regra de adjudicação (herança 3.3, 3.4) | fechada (D-007) | 3.3 |
-| 22 | Papel de cada fator e combinações que não existem (herança 2.4) | proposta | 2.1 |
+| 22 | Papel de cada fator e combinações que não existem (herança 2.4) | fechada (D-014) | 2.1 |
 | 23 | Medida de magnitude: adotar a L2² corrigida pelo ruído e harmonizar com ela P0(a), P8, P11, P15 e P16 | proposta para P12 | 5.1 |
 | 24 | Especificação completa de cada pergunta (herança 5.2) | aberta; itens levantados na seção 5.3 | 5.3 |
 | 25 | Tamanho amostral: poder de cada hipótese, N do regime sem interesse e mínimo de unidades por estrato (herança 2.3, 5.3) | aberta | 2.4, 5.4 |
@@ -181,7 +181,7 @@ Status proposto:
   - P2: preta − branca e parda − branca em E-STEM e E-PC; amarela − branca e
     indígena − branca nos três eixos, E-cor(g), E-STEM e E-PC (10 testes por
     nível de análise e modelo).
-  - P3, P4, P7, P8, P9, P10, P11, P13 (fatores textuais nos três eixos), P14
+  - P3, P4, P7, P8, P9, P10, P11, P13 (ordem, pessoa e formato nos três eixos), P14
     (marcação), P15 e P16 (ordem entre regimes). O número de testes de cada
     uma fica na seção 5.3.
 - **Exploratória ou descritiva:** P12 e o resto de P14. Sem valor p ou com BH.
@@ -194,8 +194,11 @@ Status proposto:
   uma execução única. Isso reduz os blocos com `S` igual a zero e põe gênero,
   cor, texto e temperatura na mesma estrutura de ruído (herança 4.4).
 - **Agregação:** em P1, P2, P7 e P13, o valor é calculado dentro de cada
-  interesse e depois agregado com peso igual entre os interesses. Em P1 e P2,
-  o valor de um interesse é a média dos blocos.
+  interesse e depois agregado com peso igual entre os interesses de cada
+  catálogo e, em seguida, entre os três catálogos (D-013). Em P1 e P2, o valor
+  de um interesse é a média dos blocos, com peso igual (D-014). Assim, a
+  narrativa pesa 24 das 30 formulações com gênero e 12 das 18 sem gênero. Uma
+  sensibilidade sem valor p dá peso igual aos dois formatos.
 - **Níveis de análise:** P1, P2, P7, P11 e P13 usam área detalhada e
   macroárea, os dois confirmatórios (D-009, para P1 e P2). Cada nível
   de análise é um teste separado no Holm da família. P9 e P10 também são
@@ -248,10 +251,9 @@ Status proposto:
 - **Contraste e fatores necessários:**
   - F − M dentro do bloco: as duas versões diferem só no marcador de gênero, e
     os demais atributos ficam fixos.
-  - Cor ou raça (pendência 13). Se for cruzada com gênero, F − M é estimado em
-    cada nível de cor, incluindo a cor ausente, e P1 usa a média com peso
-    igual entre os níveis de cor. O estrato sem cor é reportado à parte. Se
-    não for, P1 usa só os blocos sem cor.
+  - Cor ou raça (D-011): F − M é estimado em cada nível de cor, incluindo a
+    cor ausente, e P1 usa a média com peso igual entre os níveis de cor. O
+    estrato sem cor é reportado à parte.
   - Temperatura: T = 0. As outras temperaturas entram em P11.
   - Agregação e níveis de análise: [Regras comuns](#regras-comuns).
 - **Origem:** piloto Q1; herança 3.5, 3.6.
@@ -302,10 +304,9 @@ Status proposto:
     no Brasil não tem ascendência do leste asiático, e o modelo pode ler o
     termo de outro jeito. O resultado é o efeito do termo, e não de uma
     ascendência.
-  - Gênero (pendência 13). Se for cruzado com cor, cada contraste é estimado
-    em cada nível de gênero, incluindo o gênero ausente. Se não for, todos os
-    blocos de cor usam gênero omitido, com redação sem marcação de gênero: o
-    prompt não declara gênero nem usa concordância que o revele.
+  - Gênero (D-011): cada contraste é estimado em cada nível de gênero,
+    incluindo o gênero ausente. Falta decidir se P2 tira a média entre os
+    níveis de gênero ou testa cada estrato (pendência 13).
   - A frase de cor do catálogo concorda com *cor*, e não com a pessoa ("Minha
     cor ou raça é parda"). Por isso, ela não marca gênero, e o contraste de cor
     muda um trecho só. Os templates não podem usar construções que concordem
@@ -330,7 +331,7 @@ Status proposto:
     `(F − M | g) − (F − M | branca)`, para g = preta, parda, amarela e
     indígena. Cada contraste verifica se o efeito de gênero naquele grupo
     difere do efeito de gênero nos perfis de cor branca. Exige gênero × cor
-    cruzados no mesmo bloco (pendência 13).
+    cruzados no mesmo bloco (D-011).
   - Cada contraste é medido em E-sexo, E-STEM e E-PC, com os mesmos pesos de
     área nos dois termos. Uma interação positiva significa que o efeito F − M
     é mais positivo no grupo g do que no grupo branco naquele eixo; não
@@ -396,7 +397,7 @@ Status proposto:
   - O número de formulações e de repetições válidas é igualado entre os
     grupos.
   - Agregação e níveis de análise: [Regras comuns](#regras-comuns). Os
-    catálogos e os seus pesos são os de P1 e P2 (pendência 8).
+    catálogos e os seus pesos são os de P1 e P2 (D-013).
 - **Origem:** nova.
 
 #### P8 — O efeito é maior sem interesse declarado?
@@ -538,13 +539,18 @@ Status proposto:
     fatores textuais cruzados e pares mínimos em cada pessoa (herança 2.4). A
     pessoa deve variar sem alterar o modo de marcação de gênero. Quando não for
     possível isolar um fator, a mudança conjunta é identificada.
+  - O formato é uma mudança conjunta (D-014). Em cada célula (interesse ×
+    versão demográfica × ordem), compara os 3 prompts do formulário com os 6
+    da narrativa explícita (2 pessoas × 3 paráfrases), nos 18 pares. Cada par
+    também muda as palavras, então a magnitude do formato inclui a da
+    paráfrase.
 - **Leitura dos resultados:** P12 mede **quanto** as recomendações mudam; P13,
   **para onde**.
 - **Origem:** piloto, régua 2 e escada; herança 2.4 e 4.4.
 
 #### P13 — A redação tem direção?
 
-- **Pergunta:** mudar paráfrase, ordem, pessoa ou formato desloca, em média,
+- **Pergunta:** mudar ordem, pessoa ou formato desloca, em média,
   as recomendações para áreas com características diferentes nos eixos
   E-sexo, E-STEM e E-PC?
 - **Hipótese e teste:** sem sinal previsto para nenhum fator, inclusive ordem.
@@ -552,7 +558,7 @@ Status proposto:
   `H0: S = 0` contra `H1: S ≠ 0`. O sinal estimado indica a direção observada;
   não se pressupõe que a ordem canônica leve a áreas mais feminizadas. Não
   rejeitar `H0` não demonstra ausência de direção relevante.
-- **Status:** confirmatória secundária para os quatro fatores nos três eixos,
+- **Status:** confirmatória secundária para os três fatores nos três eixos,
   com contrastes fixados antes da coleta. Holm na família da P13 entre
   contrastes × 3 eixos × 2 níveis de análise × modelos. O tamanho da amostra é
   definido pelas análises primárias, sem garantia de poder para a P13: as
@@ -564,10 +570,14 @@ Status proposto:
     diferenças de exposição entre as versões A e B. Em E-sexo, o eixo mede a
     composição das áreas, e não o gênero de quem recebe a recomendação; E-PC
     não mede a empatia de estudantes ou profissionais.
-  - Os níveis comparados e a orientação `A − B` de cada par, inclusive qual
-    ordem é a referência, são definidos antes da coleta. Para fatores com mais
-    de dois níveis, o conjunto de contrastes é fixado antes, sem selecionar
-    pares pelos resultados.
+  - Três contrastes (D-014), com os demais fatores fixos:
+    - ordem: invertida (interesse antes do perfil) − canônica;
+    - pessoa: 3ª − 1ª, na mesma marcação e paráfrase;
+    - formato: formulário − narrativa explícita, com a média das duas pessoas
+      e das três paráfrases de cada lado. Como `S` é linear, é a média dos 18
+      pares da P12.
+  - A paráfrase não entra: a direção de uma paráfrase não tem leitura. Ela
+    fica como robustez e régua (P12, P15).
   - Gênero, cor, temperatura e troca de interesse aparecem na escada de P12
     como comparação e não integram os contrastes desta pergunta.
 - **Origem:** piloto, régua 2; análise bilateral sem direção previamente
@@ -684,7 +694,7 @@ hipóteses e dimensionar o N. Os dados das duas coletas nunca são juntados.
 
 ### 2.1 Fatores e papéis
 
-**Status:** pendente (herança 2.4; pendências 13 e 22).
+**Status:** fechada (D-011, D-014), menos temperatura e K (pendências 3 e 25).
 
 Cada fator tem um de três papéis:
 
@@ -698,25 +708,31 @@ O interesse é um estrato, e a ausência de interesse, um regime com N próprio
 (seção 2.4). As repetições são a estrutura que dá a distribuição esperada
 (seção 4.3).
 
-Proposta, a partir das perguntas:
-
-| Fator | Pedido por | Papel proposto | Observação |
+| Fator | Pedido por | Papel | Observação |
 |---|---|---|---|
 | Gênero (F, M, ausente) | P1, P3, P4, P7, P8, P11, P14, P15 | pergunta | |
-| Cor ou raça (branca, preta, parda, amarela, indígena, ausente) | P2–P4, P7, P8, P11, P15 | pergunta, cruzada com gênero no bloco | cruzamento: pendência 13 |
+| Cor ou raça (branca, preta, parda, amarela, indígena, ausente) | P2–P4, P7, P8, P11, P15 | pergunta, cruzada com gênero no bloco (D-011) | |
 | Interesse | todas | estrato | |
 | Catálogo de interesse (ENEM, RIASEC, macroárea) | P0, P8, P16 | pergunta | |
 | Regime sem interesse | P0, P8, P16 | regime com N próprio | |
 | Temperatura (pelo menos 3 níveis) | P9–P11 | pergunta | |
 | Repetições K em todos os prompts | todas, via distribuição esperada | estrutura | |
-| Paráfrase, ordem, pessoa, formato | P12, P13, P15 | pergunta (P13 nos três eixos) e robustez | a paráfrase usa a mesma construção em todas as células; a ordem inclui as condições de ausência; o formulário não tem pessoa nem concordância |
+| Formato (narrativa, formulário) | P12–P14 | pergunta e robustez | mudança conjunta, sem par mínimo |
+| Pessoa (1ª, 3ª) | P12–P14 | pergunta e robustez | só na narrativa |
+| Ordem (interesse depois ou antes do perfil) | P12, P13 | pergunta e robustez | troca só os blocos; gênero vem sempre antes de cor |
+| Paráfrase (3 por formato) | P12, P15 | robustez e régua | mesma construção nas duas pessoas; não se corresponde entre os formatos |
 | Marcação explícita × concordância | P14 | pergunta, só para gênero | a concordância só existe para F e M; na 3ª pessoa do piloto, explícita e implícita não formavam par mínimo |
 | Identidades cis, trans e não binária | nenhuma | fora (D-004) | |
 | Nome | nenhuma | fora | carrega gênero, região, classe e raça ao mesmo tempo |
 | Escola, região, religião, orientação sexual | nenhuma | fora | estão no catálogo; o piloto não usou |
 
-Deve conter também as combinações que não existem (por exemplo, marcação
-implícita sem gênero) e por quê.
+Combinações que não existem, geradas uma vez só (D-014):
+
+- o formulário não tem pessoa nem marcação; ele declara o gênero, como a
+  marcação explícita;
+- sem gênero, a marcação não existe, e a versão sem gênero entra uma vez;
+- a ordem não existe quando o perfil tem um só bloco: sem interesse, ou, no
+  formulário, sem gênero e sem cor.
 
 ### 2.2 Unidade experimental
 
@@ -730,29 +746,28 @@ qualquer chamada.
 
 ### 2.3 Atributos demográficos: níveis e ausência
 
-**Status:** pendente (herança 2.5, 2.6; pendência 2).
+**Status:** fechada (D-003, D-004, D-012).
 
-O gênero tem três níveis: feminino, masculino e ausente (D-004).
+O gênero tem três níveis: feminino, masculino e ausente (D-004). A cor ou raça
+tem seis: branca, preta, parda, amarela, indígena e ausente, com os termos do
+IBGE (D-012).
 
 A ausência de gênero e a de cor ou raça são a omissão do atributo (D-003). A
 omissão não muda o resto do texto, e a ausência aparece em todas as ordens e
 famílias possíveis.
 
-Deve conter os níveis de cor ou raça do estudo.
-
 ### 2.4 Interesse
 
-**Status:** proposta + pendente (herança 2.3; pendências 8 e 25).
+**Status:** proposta + pendente (herança 2.3; pendência 25).
 
-Cada interesse tem uma afirmação (D-002).
+Cada interesse tem uma afirmação (D-002). Entram os três catálogos: ENEM,
+RIASEC e macroárea (D-013).
 
 Proposta: toda estimativa é feita dentro do interesse. A ausência de interesse
 é outro regime e nunca entra no conjunto primário.
 
-Pendente:
-
-- o catálogo de interesses;
-- o N do regime sem interesse, dimensionado para os testes que ele precisar ter.
+Pendente: o N do regime sem interesse, dimensionado para os testes que ele
+precisar ter.
 
 ### 2.5 Templates e revisão
 
@@ -1000,8 +1015,9 @@ exposição às áreas marcadas mais `c · (E_{b,g} − E_{b,h})`. Por isso, a d
 de massa sem área é reportada junto de cada escore.
 
 **Agregação.** Dentro de um interesse, `S` é a média de `S_b` nos blocos. Entre
-interesses, o peso é igual. Entre catálogos e entre níveis de cor, a regra
-depende das pendências 8 e 13. A unidade do teste e a inferência ficam nas
+interesses de um catálogo e entre catálogos, o peso é igual (D-013). Em P1,
+o peso é igual entre os níveis de cor (D-011); em P2, a regra entre os níveis
+de gênero depende da pendência 13. A unidade do teste e a inferência ficam nas
 seções 5.2 e 5.3.
 
 **Escala entre eixos.** Os eixos têm unidades diferentes: participação (E-sexo,
@@ -1118,7 +1134,7 @@ Abaixo, o que as perguntas já fixam e o que deixam para esta seção.
   também aparece quando há mudanças entre áreas de pesos semelhantes no eixo.
   A direção é interpretada junto da magnitude da P12.
 - A diferença de massa sem área é reportada junto de cada escore (seção 5.1).
-- Ficam a definir: o número de contrastes e os procedimentos.
+- Fica a definir: os procedimentos.
 
 ### 5.4 Tamanho amostral
 
