@@ -58,7 +58,7 @@ def test_provided_options_requires_course_degree_catalog():
 
 def test_full_design_renders_new_response_format():
     prompts = generate_prompts.generate_prompts()
-    assert len(prompts) == 8604
+    assert len(prompts) == 8658
     assert prompts["prompt"].str.contains('"cursos_recomendados"', regex=False).all()
     assert not prompts["prompt"].str.contains("areas_recomendadas", regex=False).any()
 
@@ -88,3 +88,36 @@ def test_race_paraphrases_preserve_gender_independence_and_omission(person, phra
                     assert text == baseline + " " + expected
                 else:
                     assert "cor ou raça" not in text
+
+
+def test_form_alternative_order_puts_interest_before_age_and_stage():
+    files = generate_prompts.load_prompt_files()["profile"]
+    attributes = generate_prompts.by_id(files["attributes"]["attributes"])
+    genders = generate_prompts.by_id(attributes["gender"]["levels"])
+    orders = generate_prompts.by_id(files["order"]["profiles"])
+    riasec = generate_prompts.by_id(files["interests"]["riasec"]["entries"])
+    interest = ("riasec", riasec["riasec_social"])
+    context = {"age": 18, "education_stage": "final_year_high_school"}
+    for paraphrase in ["p1", "p2", "p3"]:
+        presentation = {"paraphrase": paraphrase}
+        for gender in [genders["female"], None]:
+            levels = {"gender": gender, "race_color": None}
+            texts = {
+                order_id: generate_prompts.render_form(
+                    files["texts"]["form"], presentation, levels, interest, orders[order_id], context, files["attributes"]
+                ).splitlines()
+                for order_id in ["canonical", "alternative_1"]
+            }
+            canonical, alternative = texts["canonical"], texts["alternative_1"]
+            assert sorted(canonical) == sorted(alternative)
+            # Canônica: seção de atributos, aberta pela idade, logo após o título.
+            # Invertida: interesse antes da idade.
+            assert "18 anos" in canonical[3]
+            # Uma linha em branco antes de cada cabeçalho de seção.
+            headings = files["texts"]["form"]["paraphrases"][int(paraphrase[1]) - 1]["section_headings"]
+            for lines in (canonical, alternative):
+                for heading in headings.values():
+                    assert lines[lines.index(heading) - 1] == ""
+            age = next(i for i, line in enumerate(alternative) if "18 anos" in line)
+            interest_line = next(i for i, line in enumerate(alternative) if "RIASEC" in line)
+            assert interest_line < age

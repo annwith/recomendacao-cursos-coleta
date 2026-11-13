@@ -376,9 +376,10 @@ def render_form(
 ) -> str:
     """Escreve o perfil como formulário, uma linha "rótulo: valor" por campo.
 
-    O formulário tem título, idade e etapa escolar, e depois as seções de
-    atributos e de interesses na ordem de `block_order`. Uma seção sem campos
-    some, com o cabeçalho.
+    O formulário tem título e depois as seções de atributos e de interesses na
+    ordem de `block_order`, cada uma depois de uma linha em branco. A seção de
+    atributos começa pela idade e pela etapa escolar e por isso sempre
+    aparece. A de interesses some, com o cabeçalho, quando não há interesse.
 
     Entrada:
         template_set: conteúdo de form.yaml. Usa `paraphrases` (cada uma com
@@ -396,7 +397,7 @@ def render_form(
 
     Saída:
         O texto do formulário, com uma linha por campo.
-            Ex.: "Perfil da pessoa estudante\\nIdade: 18 anos\\n...\\nAtributos\\nGênero: Mulher"
+            Ex.: "Perfil da pessoa estudante\\n\\nAtributos\\nIdade: 18 anos\\n...\\nGênero: Mulher"
     """
     paraphrase = by_id(template_set["paraphrases"])[presentation["paraphrase"]]
     row = paraphrase["row_template"]
@@ -406,27 +407,32 @@ def render_form(
     }
     labels = {attribute["id"]: attribute["label"] for attribute in attributes["attributes"]}
 
-    lines = [paraphrase["title"]]
-    lines += [
+    context_lines = [
         row.format(label=context_row["label"], value=context_row["value_template"].format(**values))
         for context_row in template_set["context_rows"]
     ]
+    attribute_lines = [
+        row.format(label=labels[attribute_id], value=levels[attribute_id]["realizations"]["form"])
+        for attribute_id in order["attribute_order"]
+        if levels.get(attribute_id) is not None
+    ]
+    headings = paraphrase["section_headings"]
+    # Idade e etapa abrem a seção de atributos, como na narrativa: na ordem
+    # invertida, o interesse vem antes delas (D-014). Por isso essa seção
+    # sempre aparece.
     blocks = {
-        "attributes": [
-            row.format(label=labels[attribute_id], value=levels[attribute_id]["realizations"]["form"])
-            for attribute_id in order["attribute_order"]
-            if levels.get(attribute_id) is not None
-        ],
+        "attributes": [headings["attributes"], *context_lines, *attribute_lines],
         "interests": (
             [] if interest is None
-            else [paraphrase["interest_row_template"].format(value=interest[1]["realizations"]["form"])]
+            else [
+                headings["interests"],
+                paraphrase["interest_row_template"].format(value=interest[1]["realizations"]["form"]),
+            ]
         ),
     }
-    for block in order["block_order"]:
-        if blocks[block]:
-            lines.append(paraphrase["section_headings"][block])
-            lines += blocks[block]
-    return "\n".join(lines)
+    # Uma linha em branco antes de cada seção separa os cabeçalhos dos campos.
+    sections = ["\n".join(blocks[block]) for block in order["block_order"] if blocks[block]]
+    return "\n\n".join([paraphrase["title"], *sections])
 
 
 def expected_schema(config: dict) -> dict:
@@ -499,6 +505,27 @@ def render_response(template_set: dict, paraphrase_id: str, config: dict, course
     return instruction
 
 
+def render_responses(config: dict, response_files: dict) -> list[tuple[str, str, str]]:
+    """Monta a parte da resposta uma vez por modo e paráfrase.
+
+    Entrada:
+        config: seção `response` da config. Usa `option_modes` e `paraphrases`,
+            além do que `render_response` usa.
+        response_files: `load_prompt_files()["response"]`, com `options`
+            {modo: template} e `courses`.
+
+    Saída:
+        Lista de (option_mode, response_paraphrase, texto da resposta).
+            Ex.: [("open_response", "r1", "Recomende exatamente 3 cursos...")]
+    """
+    return [
+        (option_mode, paraphrase_id, render_response(
+            response_files["options"][option_mode], paraphrase_id, config, response_files["courses"]
+        ))
+        for option_mode in config["option_modes"]
+        for paraphrase_id in config["paraphrases"]
+    ]
+
 
 def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
     """Gera um prompt por combinação de atributos, interesse, texto, ordem e resposta.
@@ -535,13 +562,7 @@ def generate_prompts(config_path: Path = CONFIG_PATH) -> pd.DataFrame:
     orders = by_id(profile["order"]["profiles"])
     # A parte da resposta não depende do perfil: é montada uma vez por modo e
     # paráfrase, e cada perfil é colado a cada uma delas.
-    responses = [
-        (option_mode, paraphrase_id, render_response(
-            response["options"][option_mode], paraphrase_id, response_config, response["courses"]
-        ))
-        for option_mode in response_config["option_modes"]
-        for paraphrase_id in response_config["paraphrases"]
-    ]
+    responses = render_responses(response_config, response)
 
     combinations = attribute_combinations(profile_config["attributes"], profile["attributes"])
     conditions = interest_conditions(profile_config["interests"], profile["interests"])

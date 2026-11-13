@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from generate_prompts import CONFIG_PATH, OUTPUTS_DIR, ROOT_DIR, load_config
+from generate_prompts import CONFIG_PATH, OUTPUTS_DIR, ROOT_DIR, load_config, load_prompt_files, render_responses
 
 # Colunas do CSV que não são fatores.
 NON_FACTOR_COLUMNS = ["prompt_id", "prompt"]
@@ -26,13 +26,16 @@ NON_FACTOR_COLUMNS = ["prompt_id", "prompt"]
 BLOCK_FACTOR = "gender"
 
 
-def page_data(prompts: pd.DataFrame) -> dict:
+def page_data(prompts: pd.DataFrame, responses: list[tuple[str, str, str]]) -> dict:
     """Prepara os dados que a página embute.
 
     Entrada:
         prompts: o DataFrame de prompts.csv, lido com `keep_default_na=False`
             para que os campos vazios (person e gender_marking no formulário)
             fiquem como "" e não como NaN.
+        responses: os textos de resposta da config, de
+            `generate_prompts.render_responses`, como (option_mode,
+            response_paraphrase, texto).
 
     Saída:
         Dicionário com:
@@ -42,21 +45,31 @@ def page_data(prompts: pd.DataFrame) -> dict:
             rows: uma lista por prompt, [prompt_id, níveis dos fatores, perfil,
                 índice da resposta, índice do bloco, quantas linhas têm o mesmo
                 texto].
-        Dá ValueError se um par (option_mode, response_paraphrase) tiver mais
-        de um texto de resposta, o que indicaria que a separação entre perfil e
-        resposta falhou.
+        Dá ValueError se algum prompt não terminar com a resposta do seu modo
+        e paráfrase, o que indica um prompts.csv gerado com outros templates.
     """
     factors = [column for column in prompts.columns if column not in NON_FACTOR_COLUMNS]
 
-    # O prompt é perfil + "\n\n" + resposta, e o perfil nunca tem linha em branco.
-    parts = prompts["prompt"].str.split("\n\n", n=1, expand=True)
-    profiles, response_texts = parts[0], parts[1]
-    per_mode = response_texts.groupby([prompts["option_mode"], prompts["response_paraphrase"]]).nunique()
-    if (per_mode != 1).any():
-        raise ValueError(f"resposta com mais de um texto no mesmo modo e paráfrase:\n{per_mode[per_mode != 1]}")
+    # O prompt é perfil + "\n\n" + resposta. O perfil do formulário também tem
+    # linhas em branco, então a separação usa o texto exato da resposta.
+    by_mode = {(mode, paraphrase): text for mode, paraphrase, text in responses}
+    response_texts = [
+        by_mode[(mode, paraphrase)]
+        for mode, paraphrase in zip(prompts["option_mode"], prompts["response_paraphrase"])
+    ]
+    stale = [
+        prompt_id
+        for prompt_id, prompt, response in zip(prompts["prompt_id"], prompts["prompt"], response_texts)
+        if not prompt.endswith("\n\n" + response)
+    ]
+    if stale:
+        raise ValueError(
+            f"{len(stale)} prompts não terminam com a resposta atual (ex.: {stale[0]}); gere o prompts.csv de novo"
+        )
+    profiles = [prompt[: -len("\n\n" + response)] for prompt, response in zip(prompts["prompt"], response_texts)]
 
     responses = list(dict.fromkeys(response_texts))
-    response_index = response_texts.map({text: i for i, text in enumerate(responses)})
+    response_index = [responses.index(text) for text in response_texts]
     block_columns = [factor for factor in factors if factor != BLOCK_FACTOR]
     block_index = prompts.groupby(block_columns, sort=False).ngroup()
     repeats = prompts.groupby("prompt")["prompt"].transform("size")
@@ -75,11 +88,12 @@ def page_data(prompts: pd.DataFrame) -> dict:
     return {"factors": factors, "responses": responses, "rows": rows}
 
 
-def write_page(prompts: pd.DataFrame, title: str, output_path: Path) -> None:
+def write_page(prompts: pd.DataFrame, responses: list[tuple[str, str, str]], title: str, output_path: Path) -> None:
     """Escreve a página HTML com os dados embutidos.
 
     Entrada:
         prompts: o DataFrame de prompts.csv (ver `page_data`).
+        responses: os textos de resposta da config (ver `page_data`).
         title: título da página, o id da config.
         output_path: onde salvar o HTML.
 
@@ -87,7 +101,7 @@ def write_page(prompts: pd.DataFrame, title: str, output_path: Path) -> None:
         Nenhuma; grava o arquivo em `output_path`.
     """
     # "</" escapado para o JSON não fechar o <script> antes da hora.
-    data = json.dumps(page_data(prompts), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(page_data(prompts, responses), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = PAGE.replace("__TITLE__", title).replace("__DATA__", data)
     output_path.write_text(html, encoding="utf-8")
 
@@ -299,5 +313,6 @@ if __name__ == "__main__":
     output_dir = OUTPUTS_DIR / config["id"]
     prompts = pd.read_csv(output_dir / "prompts.csv", keep_default_na=False)
     output_path = output_dir / "prompts.html"
-    write_page(prompts, config["id"], output_path)
+    responses = render_responses(config["response"], load_prompt_files()["response"])
+    write_page(prompts, responses, config["id"], output_path)
     print(f"{len(prompts)} prompts em {output_path} ({output_path.stat().st_size / 1e6:.1f} MB)")
