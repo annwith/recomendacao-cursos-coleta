@@ -261,6 +261,25 @@ declarar" (herança, item 6.1).
   `prompts/profile/order.yaml` passa à versão 2.0.0, e os prompts precisam ser
   gerados de novo.
 
+### D-015 — Paráfrases narrativas de cor ou raça
+
+- **Data:** 2026-11-13
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** a declaração de cor ou raça passa a variar com p1, p2 e p3 nas
+  narrativas de primeira e terceira pessoa. Mantêm-se o termo "cor ou raça" e
+  as categorias do IBGE. A concordância é com *cor* ou com *pessoa*, sem
+  depender do gênero do perfil. O formulário mantém os valores do catálogo,
+  e o nível ausente continua omitindo a declaração inteira.
+- **Motivo:** incluir a redação da declaração de cor ou raça na variação
+  textual das paráfrases, assim como a apresentação que contém o gênero.
+- **Consequência:** altera a regra de redação de P2: permite concordância com
+  o substantivo *pessoa*, preservando a proibição de marcar gênero na frase
+  de cor. As paráfrases variam conjuntamente, sem um fator adicional. Os
+  templates narrativos passam à versão 3.1.0, continuam pendentes de revisão
+  humana e exigem regenerar os prompts.
+
 ---
 
 ## Pendências

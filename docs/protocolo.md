@@ -307,11 +307,14 @@ Status proposto:
   - Gênero (D-011): cada contraste é estimado em cada nível de gênero,
     incluindo o gênero ausente. Falta decidir se P2 tira a média entre os
     níveis de gênero ou testa cada estrato (pendência 13).
-  - A frase de cor do catálogo concorda com *cor*, e não com a pessoa ("Minha
-    cor ou raça é parda"). Por isso, ela não marca gênero, e o contraste de cor
-    muda um trecho só. Os templates não podem usar construções que concordem
-    com a pessoa ("Sou parda", "uma mulher parda"). A conferência do texto
-    renderizado (seção 2.2) cobre isso.
+  - A frase de cor varia com a paráfrase narrativa (D-015), mantendo os
+    termos do IBGE. A concordância é com *cor* ou com o substantivo *pessoa*,
+    independentemente do gênero do perfil. Por exemplo: "Minha cor ou raça é
+    parda", "Quanto à cor ou raça, sou uma pessoa parda" e "Sou uma pessoa de
+    cor ou raça parda". Não se usam "Sou parda" nem "uma mulher parda", que
+    marcam o gênero da pessoa. Dentro de cada formulação, o contraste de cor
+    muda só a categoria; a ausência omite a frase inteira. A conferência do
+    texto renderizado (seção 2.2) cobre isso.
   - Na área detalhada, os eixos de cor usam a proporção exata, com uma
     sensibilidade para células pequenas (seção 5.1).
   - Temperatura: T = 0. As outras temperaturas entram em P11.

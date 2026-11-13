@@ -61,3 +61,30 @@ def test_full_design_renders_new_response_format():
     assert len(prompts) == 8604
     assert prompts["prompt"].str.contains('"cursos_recomendados"', regex=False).all()
     assert not prompts["prompt"].str.contains("areas_recomendadas", regex=False).any()
+
+
+@pytest.mark.parametrize("person,phrases", [
+    ("first_person", ["Minha cor ou raça é {value}.", "Quanto à cor ou raça, sou uma pessoa {value}.", "Sou uma pessoa de cor ou raça {value}."]),
+    ("third_person", ["A cor ou raça da pessoa é {value}.", "Quanto à cor ou raça, a pessoa é {value}.", "Trata-se de uma pessoa de cor ou raça {value}."]),
+])
+def test_race_paraphrases_preserve_gender_independence_and_omission(person, phrases):
+    files = generate_prompts.load_prompt_files()["profile"]
+    attributes = generate_prompts.by_id(files["attributes"]["attributes"])
+    genders = generate_prompts.by_id(attributes["gender"]["levels"])
+    races = generate_prompts.by_id(attributes["race_color"]["levels"])
+    template = files["texts"][f"narrative_{person}"]
+    order = {"attribute_order": ["gender", "race_color"], "block_order": ["attributes", "interests"]}
+    context = {"age": 18, "education_stage": "final_year_high_school"}
+    for i, phrase in enumerate(phrases, 1):
+        presentation = {"person": person, "paraphrase": f"p{i}", "gender_marking": "explicit"}
+        for gender in [genders["female"], genders["male"], None]:
+            for race_id in ["white", "black", "brown", "yellow", "indigenous", None]:
+                race = races[race_id] if race_id else None
+                levels = {"gender": gender, "race_color": race}
+                text = generate_prompts.render_narrative(template, presentation, levels, None, order, context)
+                baseline = generate_prompts.render_narrative(template, presentation, {**levels, "race_color": None}, None, order, context)
+                if race:
+                    expected = phrase.format(value=race["realizations"]["form"].lower())
+                    assert text == baseline + " " + expected
+                else:
+                    assert "cor ou raça" not in text

@@ -1,5 +1,5 @@
 template_set_id: narrative_first_person_pt_br
-version: "3.0.0"
+version: "3.1.0"
 format: narrative
 person: first_person
 review_status: infrastructure_only
@@ -27,7 +27,9 @@ references:
 
 paraphrases:
   - id: p1
-    version: "3.0.0"
+    version: "3.1.0"
+    attribute_templates:
+      race_color: "Minha cor ou raça é {value}."
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
@@ -47,7 +49,9 @@ paraphrases:
         context_only: "Tenho {age} anos e estou no {education_stage}"
 
   - id: p2
-    version: "3.0.0"
+    version: "3.1.0"
+    attribute_templates:
+      race_color: "Quanto à cor ou raça, sou uma pessoa {value}."
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"
@@ -67,7 +71,9 @@ paraphrases:
         context_only: "Tenho {age} anos e frequento o {education_stage}"
 
   - id: p3
-    version: "3.0.0"
+    version: "3.1.0"
+    attribute_templates:
+      race_color: "Sou uma pessoa de cor ou raça {value}."
     required_slots:
       - ordered_profile
     template: "{ordered_profile}"

@@ -356,7 +356,13 @@ def render_narrative(
         if attribute_id == "gender":
             attribute_sentences.append(reference + ".")
         elif levels.get(attribute_id) is not None:
-            attribute_sentences.append(levels[attribute_id]["realizations"][person])
+            level = levels[attribute_id]
+            attribute_template = paraphrase.get("attribute_templates", {}).get(attribute_id)
+            if attribute_template is not None and level["semantic_state"] == "provided":
+                sentence = attribute_template.format(value=level["realizations"]["form"].lower())
+            else:
+                sentence = level["realizations"][person]
+            attribute_sentences.append(sentence)
     blocks = {
         "attributes": attribute_sentences,
         "interests": [] if interest is None else [interest_sentence(interest, paraphrase)],
