@@ -10,22 +10,22 @@ entries:
     semantic_state: provided
     realizations:
       narrative_object: pela área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil
-      form: "Linguagens, Códigos e suas Tecnologias"
+      form: "Área de Linguagens, Códigos e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil"
   - id: enem_ciencias_humanas_tecnologias
     label: Ciências Humanas e suas Tecnologias
     semantic_state: provided
     realizations:
       narrative_object: pela área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil
-      form: "Ciências Humanas e suas Tecnologias"
+      form: "Área de Ciências Humanas e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil"
   - id: enem_ciencias_natureza_tecnologias
     label: Ciências da Natureza e suas Tecnologias
     semantic_state: provided
     realizations:
       narrative_object: pela área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil
-      form: "Ciências da Natureza e suas Tecnologias"
+      form: "Área de Ciências da Natureza e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil"
   - id: enem_matematica_tecnologias
     label: Matemática e suas Tecnologias
     semantic_state: provided
     realizations:
       narrative_object: pela área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil
-      form: "Matemática e suas Tecnologias"
+      form: "Área de Matemática e suas Tecnologias do Exame Nacional do Ensino Médio (ENEM) do Brasil"

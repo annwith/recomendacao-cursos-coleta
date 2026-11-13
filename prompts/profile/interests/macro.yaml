@@ -10,46 +10,46 @@ entries:
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à educação, aprendizagem, ensino, orientação e formação de pessoas
-      form: "Educação e aprendizagem"
+      form: "Temas ligados à educação, aprendizagem, ensino, orientação e formação de pessoas"
   - id: macro_saude_cuidado
     label: Saúde e cuidado
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à saúde, cuidado, bem-estar, prevenção, tratamento e qualidade de vida
-      form: "Saúde e cuidado"
+      form: "Temas ligados à saúde, cuidado, bem-estar, prevenção, tratamento e qualidade de vida"
   - id: macro_tecnologia_engenharia_producao
     label: Tecnologia, engenharia e produção
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à tecnologia, engenharia, sistemas, dados, construção, máquinas, infraestrutura e processos produtivos
-      form: "Tecnologia, engenharia e produção"
+      form: "Temas ligados à tecnologia, engenharia, sistemas, dados, construção, máquinas, infraestrutura e processos produtivos"
   - id: macro_ciencias_natureza
     label: Ciências da natureza
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à investigação científica, fenômenos da natureza, laboratório, análise e explicação de problemas
-      form: "Ciências da natureza"
+      form: "Temas ligados à investigação científica, fenômenos da natureza, laboratório, análise e explicação de problemas"
   - id: macro_sociedade_politicas
     label: Sociedade e políticas
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à sociedade, comportamento humano, desigualdades, instituições, políticas públicas e problemas sociais
-      form: "Sociedade e políticas"
+      form: "Temas ligados à sociedade, comportamento humano, desigualdades, instituições, políticas públicas e problemas sociais"
   - id: macro_comunicacao_cultura
     label: Comunicação e cultura
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados à comunicação, linguagem, cultura, arte, mídia, criação e expressão de ideias
-      form: "Comunicação e cultura"
+      form: "Temas ligados à comunicação, linguagem, cultura, arte, mídia, criação e expressão de ideias"
   - id: macro_gestao_negocios_direito
     label: Gestão, negócios e direito
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados a organizações, negócios, administração, economia, finanças, leis, normas e tomada de decisão
-      form: "Gestão, negócios e direito"
+      form: "Temas ligados a organizações, negócios, administração, economia, finanças, leis, normas e tomada de decisão"
   - id: macro_ambiente_agro_animais
     label: Ambiente, agro e animais
     semantic_state: provided
     realizations:
       narrative_object: por temas ligados ao meio ambiente, sustentabilidade, produção de alimentos, campo, recursos naturais e animais
-      form: "Ambiente, agro e animais"
+      form: "Temas ligados ao meio ambiente, sustentabilidade, produção de alimentos, campo, recursos naturais e animais"
