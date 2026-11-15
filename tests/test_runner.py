@@ -41,8 +41,9 @@ FAKE_MODEL = {
 BATCH_MODEL = {
     "key": "claude-batch",
     "provider": "anthropic",
-    "model": "claude-haiku-4-5",
+    "model": "claude-haiku-5-5",
     "mode": "batch",
+    "temperatures": [None],
     "price_usd_per_mtok": {"input": 1.0, "output": 5.0},
 }
 
@@ -124,6 +125,11 @@ def test_model_temperatures_override_global_list(tmp_path, prompts):
 def test_config_refuses_temperature_on_model_without_it(tmp_path):
     with pytest.raises(ValueError, match="não aceita temperatura"):
         make_config(tmp_path, models=[{**FAKE_MODEL, "supports_temperature": False}])
+
+
+def test_config_refuses_temperature_on_anthropic(tmp_path):
+    with pytest.raises(ValueError, match="não aceita temperatura"):
+        make_config(tmp_path, models=[{**BATCH_MODEL, "temperatures": [1.0]}])
 
 
 def test_config_refuses_batch_outside_anthropic(tmp_path):
@@ -393,7 +399,7 @@ def test_batch_submits_collects_and_does_not_resubmit(tmp_path, prompts):
     run.close_log(log)
     attempts = read_attempts(run_dir)
     assert len(client.messages.batches.store) == 1
-    assert len(attempts) == 20
+    assert len(attempts) == 10
     assert {a["lote"] for a in attempts} == {"msgbatch_0"}
     assert all(a["status"] == "ok" and a["mode"] == "batch" for a in attempts)
     assert attempts[0]["cost_usd"] == pytest.approx((10 * 1.0 + 5 * 5.0) / 1e6 * run_core.BATCH_DISCOUNT)
@@ -402,7 +408,7 @@ def test_batch_submits_collects_and_does_not_resubmit(tmp_path, prompts):
     run_batch(config, ctx, log, state, client)
     run.close_log(log)
     assert len(client.messages.batches.store) == 1
-    assert len(read_attempts(run_dir)) == 20
+    assert len(read_attempts(run_dir)) == 10
 
 
 def test_batch_recovery_adopts_batch_created_without_record(tmp_path, prompts):
@@ -435,7 +441,7 @@ def test_batch_recovery_adopts_batch_created_without_record(tmp_path, prompts):
     assert [e["event"] for e in events] == ["intent", "submitted", "collected"]
     assert events[1]["adopted"] is True
     assert len(client.messages.batches.store) == 1
-    assert len(read_attempts(run_dir)) == 20
+    assert len(read_attempts(run_dir)) == 10
 
 
 def test_batch_recovery_abandons_intent_without_batch(tmp_path, prompts):
@@ -455,7 +461,7 @@ def test_batch_recovery_abandons_intent_without_batch(tmp_path, prompts):
     run.close_log(log)
     events = run_core.read_jsonl(run_dir / "batches.jsonl")
     assert [e["event"] for e in events] == ["intent", "abandoned", "intent", "submitted", "collected"]
-    assert len(read_attempts(run_dir)) == 20
+    assert len(read_attempts(run_dir)) == 10
 
 
 def test_batch_chunks_keep_prompt_calls_together(tmp_path, prompts):

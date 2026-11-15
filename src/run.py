@@ -282,8 +282,8 @@ def build_request(model: dict, prompt: str, temperature, config: dict, schema: d
 
     Saída:
         O corpo da requisição como dicionário.
-            Ex.: {"model": "claude-haiku-4-5", "max_tokens": 1024,
-                  "messages": [{"role": "user", "content": "..."}], "temperature": 0.0}
+            Ex.: {"model": "google/gemma-4-31B-it", "max_tokens": 1024,
+                  "messages": [{"role": "user", "content": "..."}], "temperature": 1.0}
     """
     request = {
         "model": model["model"],

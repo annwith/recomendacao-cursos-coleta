@@ -54,7 +54,7 @@ def load_run_config(path: Path) -> dict:
         A config com os padrões de RUN_DEFAULTS e, em cada modelo, de
         MODEL_DEFAULTS. Um modelo sem `temperatures` herda a lista global. Dá
         ValueError se faltar campo, se o provedor não existir, se o modo batch
-        for pedido fora da Anthropic ou se um modelo com
+        for pedido fora da Anthropic ou se um modelo da Anthropic ou com
         `supports_temperature: false` tiver temperatura diferente de null.
     """
     config = load_yaml(path)
@@ -78,7 +78,10 @@ def load_run_config(path: Path) -> dict:
             raise ValueError(f"{path}: modo {model['mode']!r} não existe (sync, batch)")
         if model["mode"] == "batch" and model["provider"] != "anthropic":
             raise ValueError(f"{path}: {key}: o modo batch só existe no provedor anthropic")
-        if not model["supports_temperature"] and any(t is not None for t in model["temperatures"]):
+        # A API da Anthropic recusa `temperature` em todos os modelos desde a
+        # versão 2026-10-21, a que o SDK 2.x envia.
+        no_temperature = not model["supports_temperature"] or model["provider"] == "anthropic"
+        if no_temperature and any(t is not None for t in model["temperatures"]):
             raise ValueError(f"{path}: {key} não aceita temperatura; use temperatures: [null]")
         models.append(model)
     keys = [model["key"] for model in models]
