@@ -897,11 +897,11 @@ sobre o tamanho do modelo, sem teste nesta coleta.
 
 ### 4.2 Piloto técnico
 
-**Status:** pendente (herança 4.2).
+**Status:** fechada (D-016).
 
-Deve conter o teste curto por modelo, antes da coleta: validade, tokens de
-saída, ausência de raciocínio, limites de taxa e respeito à temperatura e à
-semente. O resultado é registrado no log e o código é congelado em seguida.
+Antes da coleta, um teste curto por modelo e provedor confere validade, tokens
+de saída, ausência de raciocínio e limites de taxa. O resultado é registrado no
+log e o código é congelado em seguida.
 
 ### 4.3 Repetições, temperaturas, lotes e ordem
 

@@ -280,6 +280,19 @@ declarar" (herança, item 6.1).
   templates narrativos passam à versão 3.1.0, continuam pendentes de revisão
   humana e exigem regenerar os prompts.
 
+### D-016 — O que o piloto técnico testa
+
+- **Data:** 2026-11-15
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** o piloto técnico testa, por modelo e provedor, validade, tokens
+  de saída, ausência de raciocínio e limites de taxa. Não testa respeito à
+  temperatura nem à semente.
+- **Motivo:** o piloto técnico confere que a requisição está certa. O efeito da
+  temperatura nas respostas é questão da análise. A semente não é enviada.
+- **Consequência:** fecha a seção 4.2 e muda a Ação da herança 4.2.
+
 ---
 
 ## Pendências

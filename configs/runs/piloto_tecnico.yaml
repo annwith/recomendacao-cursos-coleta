@@ -52,20 +52,6 @@ models:
     request_options:
       thinking: {type: disabled}
 
-  # Sonnet 5.5 não aceita `thinking: {type: disabled}`; `between_tools` é o
-  # que desliga o raciocínio.
-  # Preço: tabela da Anthropic, consultada em 2026-11-15.
-  - key: claude-sonnet-5-5
-    provider: anthropic
-    model: claude-sonnet-5-5
-    mode: sync
-    concurrency: 4
-    temperatures: [null]
-    price_usd_per_mtok: {input: 2.00, output: 10.00}
-    expected_output_tokens: 40
-    request_options:
-      thinking: {type: between_tools}
-
   # Preço: catálogo da DeepInfra, consultado em 2026-10-22. Para um modelo que
   # raciocina, `reasoning_effort: none` em request_options desliga o raciocínio.
   - key: gemma-4-31b
