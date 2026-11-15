@@ -1,0 +1,76 @@
+# Config da coleta de temperatura, modelos baratos.
+# Roda T = 0,3 e 0,6 numa parte dos prompts, escolhida por
+# src/stratified_sample.py. O nível T = 0 vem da coleta principal
+# (coleta_baratos.yaml). Os modelos caros ficam em coleta_temperatura_caros.yaml,
+# com o mesmo desenho. O Haiku fica de fora: a API da Anthropic recusa
+# `temperature`.
+#
+# Ver o cabeçalho de piloto_tecnico_baratos.yaml: os campos de desenho não
+# podem mudar depois que a execução começa; para mudá-los, use outro `id`.
+id: coleta_temperatura_baratos_v1
+prompts: course_recommendation_v1
+
+seed: 0
+# Unidades por estrato (interesse × família). Provisório: sai da margem de
+# equivalência da P11 (pendência 5).
+temperature_sample:
+  units_per_stratum: 1
+repetitions: 5
+temperatures: [0.3, 0.6]
+max_tokens: 1024
+structured_output: false
+
+# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 7,0).
+# Pode mudar entre sessões.
+budget_usd: 15.00
+timeout_seconds: 120
+retry:
+  max_attempts: 6
+  initial_delay: 2
+  max_delay: 120
+
+models:
+  # Preços da DeepInfra: catálogo consultado em 2026-11-15.
+  # `reasoning_effort: none` desliga o raciocínio
+  # (docs.deepinfra.com/chat/reasoning, consultada em 2026-11-15).
+  - key: gemma-4-31b
+    provider: deepinfra
+    model: google/gemma-4-31B-it
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.20, output: 0.40}
+    expected_output_tokens: 40
+
+  - key: llama-4-scout
+    provider: deepinfra
+    model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.30}
+    expected_output_tokens: 40
+
+  - key: mistral-small-3-2
+    provider: deepinfra
+    model: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.075, output: 0.20}
+    expected_output_tokens: 40
+
+  # Versão com data (0731).
+  - key: deepseek-v4-flash-0731
+    provider: deepinfra
+    model: deepseek-ai/DeepSeek-V4-Flash-0731
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.06, output: 0.18}
+    expected_output_tokens: 40
+    request_options:
+      reasoning_effort: none
+
+  # Qwen3.5 raciocina por padrão; `enable_thinking: false` desliga (página
+  # do modelo na DeepInfra).
+  - key: qwen3-5-9b
+    provider: deepinfra
+    model: Qwen/Qwen3.5-9B
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.15}
+    expected_output_tokens: 40
+    request_options:
+      chat_template_kwargs: {enable_thinking: false}

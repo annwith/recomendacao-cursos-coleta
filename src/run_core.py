@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from generate_prompts import load_yaml, sha256_file
+from stratified_sample import LAYER_STEP, temperature_sample_ids
 
 PROVIDERS = ("anthropic", "deepinfra", "fake")
 # O Batch da Anthropic cobra metade do preço síncrono.
@@ -25,6 +26,7 @@ CHARS_PER_TOKEN = 3.5
 RUN_DEFAULTS = {
     "seed": 0,
     "sample": None,
+    "temperature_sample": None,
     "structured_output": False,
     "budget_usd": None,
     "timeout_seconds": 120,
@@ -84,6 +86,12 @@ def load_run_config(path: Path) -> dict:
         if no_temperature and any(t is not None for t in model["temperatures"]):
             raise ValueError(f"{path}: {key} não aceita temperatura; use temperatures: [null]")
         models.append(model)
+    temperature_sample = config["temperature_sample"]
+    if temperature_sample is not None:
+        if config["sample"] is not None:
+            raise ValueError(f"{path}: use `sample` ou `temperature_sample`, não os dois")
+        if set(temperature_sample) != {"units_per_stratum"} or temperature_sample["units_per_stratum"] not in LAYER_STEP:
+            raise ValueError(f"{path}: temperature_sample precisa só de units_per_stratum, de 1 a 3")
     keys = [model["key"] for model in models]
     if len(set(keys)) != len(keys):
         raise ValueError(f"{path}: keys de modelo repetidas")
@@ -111,6 +119,9 @@ def design_sha256(config: dict) -> str:
         SHA-256 dos campos RUN_DESIGN_KEYS e, em cada modelo, MODEL_DESIGN_KEYS.
     """
     design = {key: config[key] for key in RUN_DESIGN_KEYS}
+    # Só entra quando existe, para não mudar o hash das execuções anteriores.
+    if config["temperature_sample"] is not None:
+        design["temperature_sample"] = config["temperature_sample"]
     design["models"] = [{key: model[key] for key in MODEL_DESIGN_KEYS} for model in config["models"]]
     return sha256_text(canonical_json(design))
 
@@ -157,7 +168,8 @@ def build_plan(config: dict, prompts: pd.DataFrame) -> list[dict]:
 
     Entrada:
         config: a config de `load_run_config`. Usa seed, sample (n prompts
-            sorteados, ou None para todos), repetitions e models.
+            sorteados, ou None para todos), temperature_sample (ver
+            stratified_sample.py), repetitions e models.
         prompts: o prompts.csv, com as colunas prompt_id e prompt.
 
     Saída:
@@ -168,6 +180,8 @@ def build_plan(config: dict, prompts: pd.DataFrame) -> list[dict]:
     prompt_ids = list(prompts["prompt_id"])
     if config["sample"] is not None:
         prompt_ids = sorted(rng.sample(prompt_ids, config["sample"]))
+    if config["temperature_sample"] is not None:
+        prompt_ids = temperature_sample_ids(prompts, config["temperature_sample"]["units_per_stratum"])
     texts = dict(zip(prompts["prompt_id"], prompts["prompt"]))
 
     calls = []

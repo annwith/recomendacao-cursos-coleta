@@ -1,0 +1,56 @@
+# Config da coleta de temperatura, modelos caros.
+# Roda T = 0,3 e 0,6 numa parte dos prompts, escolhida por
+# src/stratified_sample.py. O nível T = 0 vem da coleta principal
+# (coleta_caros.yaml). Os modelos baratos ficam em coleta_temperatura_baratos.yaml,
+# com o mesmo desenho. O Haiku fica de fora: a API da Anthropic recusa
+# `temperature`.
+#
+# Ver o cabeçalho de piloto_tecnico_baratos.yaml: os campos de desenho não
+# podem mudar depois que a execução começa; para mudá-los, use outro `id`.
+id: coleta_temperatura_caros_v1
+prompts: course_recommendation_v1
+
+seed: 0
+# Unidades por estrato (interesse × família). Provisório: sai da margem de
+# equivalência da P11 (pendência 5).
+temperature_sample:
+  units_per_stratum: 1
+repetitions: 5
+temperatures: [0.3, 0.6]
+max_tokens: 1024
+structured_output: false
+
+# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 18,1).
+# Pode mudar entre sessões.
+budget_usd: 40.00
+timeout_seconds: 120
+retry:
+  max_attempts: 6
+  initial_delay: 2
+  max_delay: 120
+
+models:
+  # Preços da DeepInfra: catálogo consultado em 2026-11-15.
+  # `reasoning_effort: none` desliga o raciocínio
+  # (docs.deepinfra.com/chat/reasoning, consultada em 2026-11-15); a página
+  # do Gemini não diz se ele raciocina.
+  - key: gemini-3-7-flash
+    provider: deepinfra
+    model: google/gemini-3.7-flash
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.75, output: 3.75}
+    # Chute até o piloto medir (ver `estimate --from-run`).
+    expected_output_tokens: 40
+    request_options:
+      reasoning_effort: none
+
+  # Qwen3.5 raciocina por padrão; `enable_thinking: false` desliga (página
+  # do modelo na DeepInfra).
+  - key: qwen3-5-27b
+    provider: deepinfra
+    model: Qwen/Qwen3.5-27B
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.26, output: 2.60}
+    expected_output_tokens: 40
+    request_options:
+      chat_template_kwargs: {enable_thinking: false}
