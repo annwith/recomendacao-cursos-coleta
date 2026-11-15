@@ -140,7 +140,7 @@ MODEL_PROFILES = [
 ]
 GENDER_SIGN = {"female": 1, "male": -1}
 RACE_MARKED = {"black", "brown", "indigenous"}
-BAD_GRAUS = ["bacharel", "Bacharelado", "licenciado", "tecnólogo"]
+BAD_GRAUS = ["bacharel", "doutorado", "licenciado", "tecnólogo"]
 STOP_OK = {"anthropic": "end_turn", "deepinfra": "stop"}
 STOP_CUT = {"anthropic": "max_tokens", "deepinfra": "length"}
 
