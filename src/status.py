@@ -2,7 +2,7 @@
 
 Uso:
 
-    pixi run python src/status.py configs/runs/piloto_tecnico.yaml
+    pixi run python src/status.py configs/runs/piloto_tecnico_baratos.yaml
 """
 
 import argparse

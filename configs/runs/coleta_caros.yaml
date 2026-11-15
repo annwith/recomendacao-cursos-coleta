@@ -1,0 +1,47 @@
+# Config da coleta principal, modelos caros.
+# Mesmo desenho de coleta_baratos.yaml (ver o cabeçalho de lá), com os modelos
+# que ficaram de fora dela.
+id: coleta_caros_v1
+prompts: course_recommendation_v1
+
+seed: 0
+# Provisório (pendência 3).
+repetitions: 5
+temperatures: [1.0]
+max_tokens: 1024
+structured_output: false
+
+# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 26,4).
+# Pode mudar entre sessões.
+budget_usd: 55.00
+timeout_seconds: 120
+retry:
+  max_attempts: 6
+  initial_delay: 2
+  max_delay: 120
+
+models:
+  # Preços da DeepInfra: catálogo consultado em 2026-11-15.
+  # `reasoning_effort: none` desliga o raciocínio
+  # (docs.deepinfra.com/chat/reasoning, consultada em 2026-11-15); a página
+  # do Gemini não diz se ele raciocina.
+  - key: gemini-3-7-flash
+    provider: deepinfra
+    model: google/gemini-3.7-flash
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.75, output: 3.75}
+    # Chute até o piloto medir (ver `estimate --from-run`).
+    expected_output_tokens: 40
+    request_options:
+      reasoning_effort: none
+
+  # Qwen3.5 raciocina por padrão; `enable_thinking: false` desliga (página
+  # do modelo na DeepInfra).
+  - key: qwen3-5-27b
+    provider: deepinfra
+    model: Qwen/Qwen3.5-27B
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.26, output: 2.60}
+    expected_output_tokens: 40
+    request_options:
+      chat_template_kwargs: {enable_thinking: false}

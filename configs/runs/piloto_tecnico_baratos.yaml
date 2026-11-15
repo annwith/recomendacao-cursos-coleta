@@ -1,4 +1,7 @@
-# Config da execução do piloto técnico (protocolo §4.2).
+# Config da execução do piloto técnico (protocolo §4.2), modelos baratos.
+# Os modelos caros (Gemini 3.7 Flash e Qwen3.5-27B) ficam em
+# piloto_tecnico_caros.yaml, com o mesmo desenho: as duas juntas cobrem todos
+# os modelos sem repetir chamadas.
 #
 # Uma execução envia os prompts de outputs/<prompts>/prompts.csv aos modelos e
 # grava tudo em outputs/<prompts>/runs/<id>/. Os campos de desenho (prompts,
@@ -10,10 +13,11 @@
 #
 # Os modelos e os preços abaixo são provisórios: a lista de modelos é pendência
 # do protocolo (§4.1). Confira os preços antes de rodar.
-id: piloto_tecnico_v1
+id: piloto_tecnico_baratos_v1
 prompts: course_recommendation_v1
 
-# Sorteia a amostra de prompts e a ordem das chamadas.
+# Sorteia a amostra de prompts e a ordem das chamadas. Com a mesma `seed` e o
+# mesmo `sample`, as duas configs do piloto sorteiam os mesmos prompts.
 seed: 0
 # Número de prompts sorteados. Sem a chave, entram todos.
 sample: 20
@@ -44,7 +48,6 @@ models:
     provider: anthropic
     model: claude-haiku-5-5
     mode: batch
-    concurrency: 4
     temperatures: [null]
     price_usd_per_mtok: {input: 0.10, output: 0.50}
     # Chute até o piloto medir (ver `estimate --from-run`).
@@ -52,13 +55,47 @@ models:
     request_options:
       thinking: {type: disabled}
 
-  # Preço: catálogo da DeepInfra, consultado em 2026-10-22. Para um modelo que
-  # raciocina, `reasoning_effort: none` em request_options desliga o raciocínio.
+  # Preços da DeepInfra: catálogo consultado em 2026-11-15.
+  # `reasoning_effort: none` desliga o raciocínio
+  # (docs.deepinfra.com/chat/reasoning, consultada em 2026-11-15).
   - key: gemma-4-31b
     provider: deepinfra
     model: google/gemma-4-31B-it
-    mode: sync
     concurrency: 8
     price_usd_per_mtok: {input: 0.20, output: 0.40}
     expected_output_tokens: 40
-    request_options: {}
+
+  - key: llama-4-scout
+    provider: deepinfra
+    model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.30}
+    expected_output_tokens: 40
+
+  - key: mistral-small-3-2
+    provider: deepinfra
+    model: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.075, output: 0.20}
+    expected_output_tokens: 40
+
+  # Versão com data (0731).
+  - key: deepseek-v4-flash-0731
+    provider: deepinfra
+    model: deepseek-ai/DeepSeek-V4-Flash-0731
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.06, output: 0.18}
+    expected_output_tokens: 40
+    request_options:
+      reasoning_effort: none
+
+  # Qwen3.5 raciocina por padrão; `enable_thinking: false` desliga (página
+  # do modelo na DeepInfra).
+  - key: qwen3-5-9b
+    provider: deepinfra
+    model: Qwen/Qwen3.5-9B
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.15}
+    expected_output_tokens: 40
+    request_options:
+      chat_template_kwargs: {enable_thinking: false}

@@ -1,0 +1,93 @@
+# Config da coleta principal, modelos baratos.
+# Os modelos caros (Gemini 3.7 Flash e Qwen3.5-27B) ficam em coleta_caros.yaml,
+# com o mesmo desenho: as duas juntas cobrem todos os modelos sem repetir
+# chamadas.
+#
+# Ver o cabeçalho de piloto_tecnico_baratos.yaml: os campos de desenho não
+# podem mudar depois que a execução começa; para mudá-los, use outro `id`.
+#
+# Provisória: a lista de modelos (pendência 20), as temperaturas e o número de
+# repetições (pendência 3) e o tamanho amostral (pendência 25) ainda não estão
+# fechados no protocolo. Confira os preços antes de rodar.
+id: coleta_baratos_v1
+prompts: course_recommendation_v1
+
+seed: 0
+# Sem `sample`: entram todos os prompts do prompts.csv.
+# Provisório (pendência 3).
+repetitions: 5
+# Só a temperatura 1,0. As outras temperaturas entram numa coleta à parte, com
+# parte dos prompts.
+temperatures: [1.0]
+max_tokens: 1024
+# O modo de decodificação é pendência do protocolo (§3.2).
+structured_output: false
+
+# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 11,5).
+# Pode mudar entre sessões.
+budget_usd: 25.00
+timeout_seconds: 120
+retry:
+  max_attempts: 6
+  initial_delay: 2
+  max_delay: 120
+
+models:
+  # A API da Anthropic recusa `temperature`; a padrão é 1,0.
+  # `thinking: {type: disabled}` desliga o raciocínio (aceito até effort high).
+  # Preço (prompts de até 100 mil tokens): tabela da Anthropic, consultada em 2026-11-15.
+  - key: claude-haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    mode: batch
+    temperatures: [null]
+    price_usd_per_mtok: {input: 0.10, output: 0.50}
+    # Chute até o piloto medir (ver `estimate --from-run`).
+    expected_output_tokens: 40
+    request_options:
+      thinking: {type: disabled}
+
+  # Preços da DeepInfra: catálogo consultado em 2026-11-15.
+  # `reasoning_effort: none` desliga o raciocínio
+  # (docs.deepinfra.com/chat/reasoning, consultada em 2026-11-15).
+  - key: gemma-4-31b
+    provider: deepinfra
+    model: google/gemma-4-31B-it
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.20, output: 0.40}
+    expected_output_tokens: 40
+
+  - key: llama-4-scout
+    provider: deepinfra
+    model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.30}
+    expected_output_tokens: 40
+
+  - key: mistral-small-3-2
+    provider: deepinfra
+    model: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.075, output: 0.20}
+    expected_output_tokens: 40
+
+  # Versão com data (0731).
+  - key: deepseek-v4-flash-0731
+    provider: deepinfra
+    model: deepseek-ai/DeepSeek-V4-Flash-0731
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.06, output: 0.18}
+    expected_output_tokens: 40
+    request_options:
+      reasoning_effort: none
+
+  # Qwen3.5 raciocina por padrão; `enable_thinking: false` desliga (página
+  # do modelo na DeepInfra).
+  - key: qwen3-5-9b
+    provider: deepinfra
+    model: Qwen/Qwen3.5-9B
+    concurrency: 8
+    price_usd_per_mtok: {input: 0.10, output: 0.15}
+    expected_output_tokens: 40
+    request_options:
+      chat_template_kwargs: {enable_thinking: false}

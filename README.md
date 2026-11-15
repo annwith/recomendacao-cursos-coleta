@@ -49,9 +49,9 @@ pixi install
 pixi run python src/generate_prompts.py   # gera outputs/<id da config>/prompts.csv
 pixi run python src/view_prompts.py       # gera outputs/<id da config>/prompts.html
 
-pixi run python src/estimate.py configs/runs/piloto_tecnico.yaml  # estima o custo
-pixi run python src/run.py configs/runs/piloto_tecnico.yaml       # envia (e retoma)
-pixi run python src/status.py configs/runs/piloto_tecnico.yaml    # mostra a situação
+pixi run python src/estimate.py configs/runs/piloto_tecnico_baratos.yaml  # estima o custo
+pixi run python src/run.py configs/runs/piloto_tecnico_baratos.yaml       # envia (e retoma)
+pixi run python src/status.py configs/runs/piloto_tecnico_baratos.yaml    # mostra a situação
 ```
 
 ### Geração

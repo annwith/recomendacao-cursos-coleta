@@ -8,7 +8,7 @@ então uma queda perde no máximo as chamadas que estavam em andamento.
 
 Uso:
 
-    pixi run python src/run.py configs/runs/piloto_tecnico.yaml
+    pixi run python src/run.py configs/runs/piloto_tecnico_baratos.yaml
 
 A estimativa de custo fica em estimate.py, a situação da execução em
 status.py, e o que os três compartilham em run_core.py.

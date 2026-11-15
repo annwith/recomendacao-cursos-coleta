@@ -6,7 +6,7 @@ modelo da config. `--count-tokens` conta os tokens de entrada no Claude, e
 
 Uso:
 
-    pixi run python src/estimate.py configs/runs/piloto_tecnico.yaml
+    pixi run python src/estimate.py configs/runs/piloto_tecnico_baratos.yaml
 """
 
 import argparse
