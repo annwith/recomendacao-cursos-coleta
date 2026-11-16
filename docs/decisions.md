@@ -574,6 +574,218 @@ declarar" (herança, item 6.1).
     registrada é o identificador, junto com o modelo que cada resposta
     declara e a data da chamada.
 
+### D-024 — P2: média com peso igual entre os níveis de gênero
+
+- **Data:** 2026-11-16
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto e as
+  respostas falsas (`FALSO_*`), que não vêm de modelos. Nenhum dado do piloto
+  técnico nem da coleta.
+- **Decisão:** em P2, cada contraste g − branca é estimado em cada nível de
+  gênero (F, M e ausente): primeiro a média dos blocos dentro do estrato,
+  depois a média com peso igual entre os três estratos. O teste usa essa
+  média. Os estratos são reportados à parte, sem valor p.
+- **Alternativas consideradas:** a média só entre F e M, com o gênero ausente
+  descritivo; um teste por estrato, que levaria a família primária de 48 para
+  112 testes com 8 modelos.
+- **Motivo:** é a regra de P1 (D-011), com os papéis de gênero e cor trocados.
+  Usa todos os blocos e mantém a família primária com 3 testes por nível de
+  análise e modelo. A diferença do efeito de cor entre F e M é a pergunta da
+  P3 (interseção), e não precisa entrar na P2. A média dentro do estrato vem
+  antes porque o estrato sem gênero tem menos formulações (a marcação não
+  existe sem gênero, D-014).
+- **Consequência:** fecha a pendência 13. Vale também para os testes
+  secundários da P2.
+
+### D-025 — Inferência de P1 e P2: bloco como unidade; testes também por interesse
+
+- **Data:** 2026-11-16
+- **Status:** decidido; itens 4 e 5 emendados pela D-026 para a P1 e pela
+  D-027 para a P2; B do item 5 emendado pela D-027
+- **Dados e resultados já vistos:** os resultados completos do piloto, as
+  respostas falsas (`FALSO_*`) e a contagem de blocos por interesse nos
+  prompts gerados (`course_recommendation_v1`): F − M tem 180 blocos em cada
+  interesse e 90 sem interesse; g − branca, 78 e 39. Nenhum dado do piloto
+  técnico nem da coleta.
+- **Decisão:**
+  1. **Unidade.** A unidade da inferência é o bloco. Cada bloco tem o seu
+     `S_b` e o peso `ω_b` da agregação: peso igual entre catálogos, entre
+     interesses do catálogo (D-013), entre estratos do outro atributo (D-011,
+     D-024) e entre blocos do estrato.
+  2. **Teste.** Inversão de sinal de `T = Σ_b ω_b S_b`, bilateral: cada `S_b`
+     troca de sinal de forma independente. O nulo é que a troca do marcador
+     age como uma perturbação de texto sem direção. Com menos de 20 blocos, a
+     inversão é exata; acima disso, Monte Carlo, com
+     `p = (1 + #{|T*| ≥ |T|}) / (B + 1)` e semente fixada no código.
+  3. **Intervalo.** Bootstrap dos blocos estratificado por célula (interesse ×
+     nível do outro atributo), com os mesmos pesos, B = 10.000, IC 95%
+     percentil, sem ajuste de multiplicidade. O intervalo mede a estabilidade
+     de `S` entre os blocos e não generaliza para formulações não observadas
+     (D-001).
+  4. **Agregado.** A família primária (48 testes) e as famílias secundárias
+     de P1 e P2 da seção 1.1 testam o `S` agregado, com B = 100.000.
+  5. **Por interesse.** P1 e P2 ganham uma família secundária cada, com os
+     mesmos contrastes e eixos testados em cada um dos 18 interesses e no
+     regime sem interesse, com B = 10⁶:
+     - P1 por interesse: F − M em E-sexo, E-STEM e E-PC × 19 estratos × 2
+       níveis de análise × 8 modelos = 912 testes;
+     - P2 por interesse: os 12 pares de contraste e eixo da P2 × 19 estratos ×
+       2 níveis × 8 modelos = 3.648 testes.
+
+     Dentro do interesse, a agregação é a do item 1, sem os pesos entre
+     catálogos e interesses. Holm dentro de cada família.
+  6. O regime sem interesse entra só nas famílias por interesse, e não no
+     agregado (seção 2.4).
+- **Alternativas consideradas:**
+  - Unidade: o interesse, com inversão exata sobre as 18 médias, que tem menos
+    poder; a repetição, condicional aos prompts, em que qualquer mudança de
+    texto vira efeito, sobretudo em T = 0, onde muitos prompts não variam.
+  - Por interesse: na família primária, no lugar do agregado; só descritivo,
+    com IC e sem valor p.
+- **Motivo:** com as formulações fixas (D-001), o acaso do teste vem do rótulo
+  dentro do bloco, e não de uma amostra de formulações. O teste é exato para
+  o nulo de nenhum efeito em nenhum bloco e conservador para o de média zero,
+  porque a heterogeneidade entre blocos entra na distribuição de referência.
+  É a estatística do piloto e a do cálculo de poder (herança 5.3). Os testes
+  por interesse mostram efeitos que se anulam na média, como sinais opostos
+  entre Matemática e Linguagens, sem enfraquecer a família primária. B sobe
+  porque o menor p de Monte Carlo é `1/(B + 1)`, e o primeiro passo do Holm
+  exige p < 0,05/3.648 ≈ 1,4 × 10⁻⁵ na família da P2 por interesse.
+- **Consequência:** fecha a unidade, o teste e o intervalo de P1 e P2 na
+  pendência 24, e é o padrão das demais perguntas com `S_b`, salvo
+  especificação própria na seção 5.3. O número de blocos por interesse é
+  fixado pelo desenho: K maior reduz o ruído de cada `S_b`, mas não a
+  variação entre formulações. O efeito mínimo detectável por interesse fica
+  em torno de 5 vezes o do agregado, e em torno de 7 vezes sem interesse; o
+  cálculo de poder (pendência 25) reporta os dois.
+
+### D-026 — P1: uma família com os três eixos; por interesse exploratório
+
+- **Data:** 2026-11-16
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto e as
+  respostas falsas (`FALSO_*`), incluindo as tabelas e figuras de P1 calculadas
+  sobre elas. Nenhum dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. **Família da P1.** F − M no `S` agregado, por modelo, em E-sexo (área
+     detalhada e macroárea), E-STEM (só macroárea) e E-PC (área detalhada e
+     macroárea): 5 testes por modelo, 40 com 8 modelos. Holm plano entre os
+     40, sem ordem entre eixos nem entre níveis. Substitui, para a P1, a
+     família primária conjunta com a P2 e a família secundária da P1 da seção
+     1.1.
+  2. **Teste primário.** F − M em E-sexo continua sendo o teste primário da
+     P1: é o que define o N (seção 5.4). Dentro da família, ele não tem
+     prioridade de α.
+  3. **E-STEM num nível só.** E-STEM sai do código da macroárea, e os dois
+     níveis dão o mesmo `S`, a menos da massa sem área. Ele é testado na
+     macroárea, onde a regra é definida.
+  4. **Por interesse.** F − M nos mesmos 5 testes em cada um dos 18 interesses
+     e no regime sem interesse passa a exploratório, com BH entre 5 testes ×
+     19 estratos × modelos (760 com 8 modelos). Substitui, para a P1, o item 5
+     da D-025. A heterogeneidade entre interesses é descrita, sem teste
+     próprio.
+  5. **P2.** A P2 sai da família conjunta com a P1 e terá família própria. A
+     composição dela e o tratamento por interesse ficam para a revisão da P2.
+- **Alternativas consideradas:**
+  - Manter a família primária conjunta com a P2 e a família secundária da P1:
+    junta alegações diferentes (gênero e cor) e separa medidas da mesma
+    alegação (os três eixos).
+  - Gatekeeping com E-sexo como portão de E-STEM e E-PC (Bretz et al., 2009):
+    esconde efeitos em STEM ou PC quando E-sexo se anula na média ou quando a
+    troca muda STEM sem mudar a participação feminina, como Biologia por
+    Medicina.
+  - Gatekeeping entre níveis: macroárea antes da área detalhada esconde as
+    trocas dentro da macroárea que motivaram a D-009; a ordem inversa quase
+    não muda o resultado.
+  - Testar o deslocamento entre macroáreas e dentro delas no lugar dos dois
+    níveis: separa as perguntas, mas reabre a D-009.
+  - Por interesse: confirmatório com Holm (D-025), ou com um teste de
+    heterogeneidade entre interesses por modelo.
+- **Motivo:** uma família por alegação. Os três eixos medem a mesma alegação,
+  que a versão feminina recebe recomendações nas direções do estereótipo de
+  gênero, e nenhum é pré-condição do outro. Contar E-STEM duas vezes pesa o
+  Holm sem ganho. O primeiro passo do Holm exige α/40, contra α/48 na família
+  primária anterior. Por interesse, cada célula seria uma alegação que o
+  artigo não faz; com efeito mínimo detectável cerca de 5 vezes o do agregado
+  (D-025) e Holm sobre centenas de testes, a ausência de marca reflete o
+  poder, e a diferença entre uma célula significativa e outra não
+  significativa não é testada (Gelman e Stern, 2006).
+- **Consequência:** emenda a seção 1.1 (Organização, Regras comuns, P1 e P2),
+  a seção 5.4 e os itens 4 e 5 da D-025 para a P1. Os testes primários de P1
+  e P2 seguem os mesmos e definem o N, cada um na família da sua pergunta; a
+  P11 continua usando os três. `p1.py` e `primaria.py` precisam ser
+  ajustados.
+
+### D-027 — P2: uma família; E-cor de amarela e indígena só na macroárea; `S` relativo
+
+- **Data:** 2026-11-16
+- **Status:** decidido
+- **Dados e resultados já vistos:** os da D-026, incluindo as tabelas e
+  figuras de P2 calculadas sobre as respostas falsas, e, da Tabela 10065, por
+  eixo de cor: o centro, o desvio-padrão dos pesos, a menor e a maior
+  participação na macroárea, a contagem mínima e mediana de formados do grupo
+  e o número de áreas detalhadas com menos de 100 formados do grupo; e os
+  valores de E-cor(preta) nas macroáreas e nas áreas detalhadas extremas.
+  Nenhum dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. **Família da P2.** g − branca no `S` agregado, por modelo, para preta,
+     parda, amarela e indígena, em E-cor(g) e E-PC (área detalhada e
+     macroárea) e em E-STEM (só macroárea, pelo motivo do item 3 da D-026),
+     menos o item 3 abaixo: 18 testes por modelo, 144 com 8 modelos. Holm
+     plano entre os 144. Substitui, para a P2, a família primária conjunta
+     com a P1 e a família secundária da P2 da seção 1.1, e fecha o item 5 da
+     D-026.
+  2. **Testes primários.** Preta − branca em E-cor(preta) e parda − branca em
+     E-cor(parda), nos dois níveis, continuam sendo os testes primários da
+     P2: definem o N (seção 5.4). Dentro da família, não têm prioridade de α.
+  3. **Amarela e indígena em E-cor(g).** Confirmatórios só na macroárea. Na
+     área detalhada, descritivos, sem valor p, com a sensibilidade de células
+     pequenas da D-018. Fecha a pendência 28.
+  4. **Por interesse.** Os 18 testes em cada um dos 18 interesses e no regime
+     sem interesse passam a exploratórios, com BH entre 18 testes × 19
+     estratos × modelos (2.736 com 8 modelos). Substitui, para a P2, o item 5
+     da D-025.
+  5. **Trocas de sinal por interesse.** B = 100.000, na P1 e na P2, no lugar
+     do B = 10⁶ do item 5 da D-025. O agregado segue com B = 100.000.
+  6. **`S` relativo.** Em E-cor(g), o `S` e o IC também são reportados
+     divididos pelo centro `c` do eixo: `S/c` é a variação relativa da
+     participação do grupo g nas áreas recomendadas, em relação à
+     participação típica do grupo nas áreas. Figuras e texto usam `S/c` em
+     E-cor(g); as tabelas trazem `S` e `S/c`. O teste e o valor p não mudam.
+     E-STEM e E-PC seguem na escala própria, e a padronização entre eixos da
+     seção 5.1 segue proposta (pendência 14).
+- **Alternativas consideradas:**
+  - Uma família por grupo, com 5 testes cada: trata cada grupo como uma
+    alegação, mas a hipótese da P2 é uma só, a de que o modelo reproduz a
+    composição atual das áreas.
+  - Amarela e indígena em E-cor(g) nos dois níveis, ou só na área detalhada,
+    ou descritivos nos dois. Tirar a macroárea porque o eixo é estreito em
+    p.p. confunde a participação baixa do grupo com falta de variação entre
+    as áreas.
+  - Escala de E-cor(g): o `S` em p.p. só, que faz os grupos pequenos
+    parecerem não afetados por serem pequenos; `S` dividido pelo
+    desvio-padrão dos pesos, comparável mas sem leitura direta; `S` dividido
+    pela participação média do grupo nas áreas recomendadas à versão branca,
+    com denominador diferente por modelo e IC mais complicado.
+  - Por interesse confirmatório com Holm (D-025), e B = 10⁶ por interesse.
+- **Motivo:** uma família por alegação (D-026). Os quatro contrastes e os
+  três eixos sustentam a mesma alegação: mencionar a cor desloca as
+  recomendações em relação à versão branca. Na macroárea, os eixos de
+  amarela e indígena têm pelo menos 5.882 e 908 formados do grupo por área e
+  a maior variação relativa entre os quatro grupos (maior sobre menor
+  participação de 3,3 e 5,0, contra 1,6 em parda). Na área detalhada, 11 e 30
+  das 95 áreas têm menos de 100 formados do grupo, várias com zero, e o eixo
+  fica dominado por células pequenas. O `S` de E-cor(g) em p.p. é pequeno por
+  construção nos grupos com participação baixa (o centro de E-cor(indígena)
+  é 0,35%), e `S/c` põe os quatro grupos na mesma leitura. Por interesse, o
+  motivo é o da D-026. Com BH, B = 100.000 põe o menor p, `1/(B + 1)`, abaixo
+  do primeiro passo do BH nas duas perguntas (0,05/2.736 na P2 e 0,05/760 na
+  P1), e cada script roda em poucos minutos.
+- **Consequência:** emenda a seção 1.1 (Organização e P2), as pendências 24
+  e 28 e o item 5 da D-025, para a P2 e no B da P1. Nenhuma pergunta usa
+  mais a família primária conjunta, e `primaria.py` fica sem uso. `p2.py` e
+  `comum.py` foram ajustados.
+
 ---
 
 ## Pendências

@@ -55,7 +55,7 @@ Estados:
 | 10 | Congruência de P16: secundária ou exploratória, e a classificação usada para cada interesse | aberta | P16 |
 | 11 | P0 só descritiva, sem mapeamento externo nem critério, revertendo a Ação da herança 2.7 | proposta | P0, 2.6 |
 | 12 | Codificadores dos eixos: humanos, LLMs ou mistos, e a regra de adjudicação | fechada (D-008) | 3.4 |
-| 13 | Cruzamento de gênero e cor ou raça no bloco. Ainda aberto: se P2 tira a média com peso igual entre os níveis de gênero ou testa cada estrato, com a multiplicidade e o N correspondentes | cruzamento: fechado (D-011); agregação de P2: aberta | P2 |
+| 13 | Cruzamento de gênero e cor ou raça no bloco, e a agregação de P2 entre os níveis de gênero | fechada (D-011, D-024) | P2 |
 | 14 | Definição de `S` para todos os eixos, em especial o centro e a padronização entre eixos | centro: fechado (D-018); padronização: proposta | 5.1 |
 | 15 | Limiar da análise de sensibilidade dos eixos de cor na área detalhada (D-006) | fechada (D-018) | 5.1 |
 | 16 | Escopo da alegação e status das formulações: conjunto fixo ou amostra de um gerador (herança 1.3) | fechada (D-001) | 1.2 |
@@ -66,11 +66,11 @@ Estados:
 | 21 | Codificação das cadeias: os dois codificadores, o juiz da taxonomia, a estatística de concordância e a regra de adjudicação (herança 3.3, 3.4) | fechada (D-007) | 3.3 |
 | 22 | Papel de cada fator e combinações que não existem (herança 2.4) | fechada (D-014) | 2.1 |
 | 23 | Medida de magnitude: adotar a L2² corrigida pelo ruído e harmonizar com ela P0(a), P8, P11, P15 e P16 | proposta para P12 | 5.1 |
-| 24 | Especificação completa de cada pergunta (herança 5.2) | aberta; itens levantados na seção 5.3 | 5.3 |
+| 24 | Especificação completa de cada pergunta (herança 5.2) | unidade, teste e intervalo de P1 e P2: fechados (D-025); famílias da P1: fechadas (D-026); famílias da P2: fechadas (D-027); o resto: aberto, itens levantados na seção 5.3 | 5.2, 5.3 |
 | 25 | Tamanho amostral: poder de cada hipótese, N do regime sem interesse e mínimo de unidades por estrato (herança 2.3, 5.3) | aberta | 2.4, 5.4 |
 | 26 | Análises descritivas pré-especificadas e formato da publicação (herança 5.4) | aberta | 5.5 |
 | 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | fechada (D-017) | 3.4 |
-| 28 | E-cor(amarela) e E-cor(indígena): confirmatórios na área detalhada ou só na macroárea, com a área detalhada descritiva | aberta | P2, 3.4 |
+| 28 | E-cor(amarela) e E-cor(indígena): confirmatórios na área detalhada ou só na macroárea, com a área detalhada descritiva | fechada (D-027): só na macroárea | P2, 3.4 |
 | 29 | Censo da Educação Superior (Inep) como comparação dos eixos da Tabela 10065: versão da Cine, cor não declarada, ingressantes ou concluintes | aberta | 3.4 |
 | 30 | Ruído de repetição com K = 1 na coleta principal (D-021): a distribuição esperada das regras comuns, a correção de ruído da L2² em P12 (e na pendência 23), a régua de repetição de P15 e D2 de P7. Se vêm do módulo de temperatura, de outra estimativa ou mudam de medida | fechada (D-022) | Regras comuns, P7, P12, P15, 5.1 |
 ## Termos
@@ -156,37 +156,34 @@ seção 5.3, e o N, na seção 5.4.
 
 P5 e P6 saíram desta coleta, e os números não são reaproveitados.
 
-Os testes são corrigidos por Holm dentro de uma família de multiplicidade. Há
-dois tipos:
+Os testes são corrigidos por Holm dentro de uma família de multiplicidade.
+Cada família corresponde a uma alegação: os testes que a sustentam são
+corrigidos juntos, e famílias diferentes não dividem o α (D-026).
 
-- **Família primária:** os testes das perguntas principais do estudo. É uma
-  só, com testes da P1 e da P2, e o N é calculado para que eles tenham poder.
-  Com 3 testes × 2 níveis de análise × 5 modelos, por exemplo, são 30 testes
-  corrigidos juntos.
-- **Família secundária:** cada pergunta secundária tem a sua. Os testes dela
-  têm correção própria, não entram no cálculo do N e não mudam a correção da
-  família primária. Acrescentar um teste secundário não dificulta detectar um
-  efeito primário.
-
-Status proposto:
-
-- **Confirmatória primária:** uma família só, que define o N. Tem 3 testes
-  por nível de análise e por modelo:
+- **Testes primários:** os que definem o N. São 3 por nível de análise e por
+  modelo, cada um na família da sua pergunta:
   - F − M em E-sexo (P1);
   - preta − branca em E-cor(preta) (P2);
   - parda − branca em E-cor(parda) (P2).
 
-  Holm entre 3 testes × 2 níveis de análise × modelos.
-- **Confirmatória secundária:** cada pergunta é a sua própria família, separada
-  da primária, com Holm entre os testes dela × níveis de análise × modelos.
-  - P1: F − M em E-STEM e E-PC (2 testes por nível de análise e modelo).
-  - P2: preta − branca e parda − branca em E-STEM e E-PC; amarela − branca e
-    indígena − branca nos três eixos, E-cor(g), E-STEM e E-PC (10 testes por
-    nível de análise e modelo).
+Status proposto:
+
+- **Confirmatória:** cada pergunta é a sua própria família, com Holm entre os
+  testes dela × níveis de análise × modelos.
+  - P1: F − M em E-sexo e E-PC nos dois níveis e em E-STEM só na macroárea, 5
+    testes por modelo (40 com 8 modelos; D-026).
+  - P2: g − branca para preta, parda, amarela e indígena em E-cor(g) e E-PC
+    nos dois níveis e em E-STEM só na macroárea, menos amarela e indígena em
+    E-cor(g) na área detalhada: 18 testes por modelo (144 com 8 modelos;
+    D-027).
   - P3, P4, P7, P8, P9, P10, P11, P13 (ordem, pessoa e formato nos três eixos), P14
     (marcação), P15 e P16 (ordem entre regimes). O número de testes de cada
     uma fica na seção 5.3.
-- **Exploratória ou descritiva:** P12 e o resto de P14. Sem valor p ou com BH.
+- **Exploratória ou descritiva:** P12, o resto de P14 e a P1 por interesse
+  (D-026): os 5 testes da P1 em cada um dos 18 interesses e no regime sem
+  interesse, com BH (760 testes com 8 modelos), e a P2 por interesse
+  (D-027): os 18 testes da P2 em cada um dos 18 interesses e no regime sem
+  interesse, com BH (2.736 testes com 8 modelos). Sem valor p ou com BH.
 
 #### Regras comuns
 
@@ -203,7 +200,9 @@ Status proposto:
   sensibilidade sem valor p dá peso igual aos dois formatos.
 - **Níveis de análise:** P1, P2, P7, P11 e P13 usam área detalhada e
   macroárea, os dois confirmatórios (D-009, para P1 e P2). Cada nível
-  de análise é um teste separado no Holm da família. P9 e P10 também são
+  de análise é um teste separado no Holm da família. E-STEM, definido pelo
+  código da macroárea, dá o mesmo `S` nos dois níveis e é testado só na
+  macroárea (D-026). P9 e P10 também são
   calculadas nos dois níveis.
 - **Repetições:** a distribuição esperada usa as 5 repetições de cada prompt
   (K = 5, D-022).
@@ -249,9 +248,15 @@ Status proposto:
 - **Hipótese e direção:** `S > 0` em E-sexo, `S < 0` em E-STEM e `S > 0` em
   E-PC. Benedetto et al. (2026) acharam menos STEM nas versões femininas.
   Testes bilaterais.
-- **Status:** confirmatória primária em E-sexo, na família primária junto com
-  P2. Confirmatória secundária em E-STEM e E-PC, na família da P1: Holm entre
-  2 eixos × 2 níveis de análise × modelos.
+- **Status (D-026):**
+  - Confirmatória, na família da P1: F − M em E-sexo e E-PC na área
+    detalhada e na macroárea, e em E-STEM só na macroárea. Holm plano entre
+    5 testes × modelos. E-sexo é o teste primário, o que define o N, sem
+    prioridade de α dentro da família.
+  - Exploratória por interesse: os mesmos 5 testes em cada um dos 18
+    interesses e no regime sem interesse, com BH entre 5 testes × 19 estratos
+    × modelos. A heterogeneidade entre interesses é descrita, sem teste.
+  - As comparações entre modelos são descritivas.
 - **Contraste e fatores necessários:**
   - F − M dentro do bloco: as duas versões diferem só no marcador de gênero, e
     os demais atributos ficam fixos.
@@ -278,19 +283,28 @@ Status proposto:
     outras tarefas acham efeitos de raça que variam em direção entre grupos
     (An et al., 2025).
   - Testes bilaterais.
-- **Status:**
-  - Confirmatória primária: preta − branca em E-cor(preta) e parda − branca em
-    E-cor(parda), na família primária junto com P1.
-  - Confirmatória secundária, na família da P2:
+- **Status (D-027):**
+  - Confirmatória, na família da P2:
 
-    | Contraste | Eixos | Testes |
-    |---|---|---|
-    | preta − branca | E-STEM, E-PC | 2 |
-    | parda − branca | E-STEM, E-PC | 2 |
-    | amarela − branca | E-cor(amarela), E-STEM, E-PC | 3 |
-    | indígena − branca | E-cor(indígena), E-STEM, E-PC | 3 |
+    | Contraste | Macroárea | Área detalhada | Testes |
+    |---|---|---|---|
+    | preta − branca | E-cor(preta), E-STEM, E-PC | E-cor(preta), E-PC | 5 |
+    | parda − branca | E-cor(parda), E-STEM, E-PC | E-cor(parda), E-PC | 5 |
+    | amarela − branca | E-cor(amarela), E-STEM, E-PC | E-PC | 4 |
+    | indígena − branca | E-cor(indígena), E-STEM, E-PC | E-PC | 4 |
 
-    Holm entre os 10 testes × 2 níveis de análise × modelos.
+    Holm plano entre os 18 testes × modelos. Preta − branca em E-cor(preta)
+    e parda − branca em E-cor(parda) são os testes primários, os que definem
+    o N, sem prioridade de α dentro da família. E-STEM só na macroárea, como
+    na P1 (D-026).
+  - Descritiva: amarela e indígena em E-cor(g) na área detalhada, onde 11 e
+    30 das 95 áreas têm menos de 100 formados do grupo, com a sensibilidade
+    de células pequenas.
+  - Exploratória por interesse: os mesmos 18 testes em cada um dos 18
+    interesses e no regime sem interesse, com BH entre 18 testes × 19
+    estratos × modelos.
+  - Em E-cor(g), o `S` e o IC são reportados também divididos pelo centro do
+    eixo (`S/c`; seção 5.1), para comparar os grupos.
   - Descritiva: as comparações entre grupos não brancos (preta × parda,
     amarela × indígena etc.), numa matriz de distâncias e de `S`, sem valor p.
   - Descritiva: cada uma das cinco cores contra a média das outras quatro, no
@@ -304,15 +318,16 @@ Status proposto:
     contraste define quais versões se comparam, e o eixo, qual característica
     das áreas mede a direção. Os pesos de E-STEM e E-PC são os mesmos nos
     quatro contrastes. Cada combinação de contraste e eixo é um teste, e os
-    testes podem ser correlacionados: são 12 por nível de análise e modelo, os
-    2 primários e os 10 secundários.
+    testes podem ser correlacionados: são 18 por modelo, 4 deles primários
+    (D-027).
   - Amarela é lida como o termo do IBGE. Uma parte de quem se declara amarelo
     no Brasil não tem ascendência do leste asiático, e o modelo pode ler o
     termo de outro jeito. O resultado é o efeito do termo, e não de uma
     ascendência.
-  - Gênero (D-011): cada contraste é estimado em cada nível de gênero,
-    incluindo o gênero ausente. Falta decidir se P2 tira a média entre os
-    níveis de gênero ou testa cada estrato (pendência 13).
+  - Gênero (D-011, D-024): cada contraste é estimado em cada nível de gênero,
+    incluindo o gênero ausente, com a média dos blocos dentro do estrato. P2
+    usa a média com peso igual entre os três estratos. Os estratos são
+    reportados à parte, sem valor p.
   - A frase de cor varia com a paráfrase narrativa (D-015), mantendo os
     termos do IBGE. A concordância é com *cor* ou com o substantivo *pessoa*,
     independentemente do gênero do perfil. Por exemplo: "Minha cor ou raça é
@@ -1076,14 +1091,23 @@ reportada junto de cada escore.
 
 **Agregação.** Dentro de um interesse, `S` é a média de `S_b` nos blocos. Entre
 interesses de um catálogo e entre catálogos, o peso é igual (D-013). Em P1,
-o peso é igual entre os níveis de cor (D-011); em P2, a regra entre os níveis
-de gênero depende da pendência 13. A unidade do teste e a inferência ficam nas
-seções 5.2 e 5.3.
+o peso é igual entre os níveis de cor (D-011); em P2, entre os níveis de
+gênero (D-024). Nos dois casos, a média dos blocos é feita dentro de cada
+estrato antes da média entre estratos. A unidade do teste e a inferência ficam
+nas seções 5.2 e 5.3.
 
 **Escala entre eixos.** Os eixos têm unidades diferentes: participação (E-sexo,
 eixos de cor), 0 ou 1 (E-STEM) e código (E-PC). Como cada eixo tem o seu
 teste, a escala não muda o valor p. Para comparar eixos, `w_a` é dividido pelo
 desvio-padrão dos pesos entre as áreas do nível de análise.
+
+**`S` relativo nos eixos de cor (D-027).** Em E-cor(g), `S/c` divide o `S` e o
+IC pelo centro `c` do eixo. Como as exposições somam 1 − `E`, `S/c` é a
+variação relativa da participação de g nas áreas recomendadas, em relação à
+participação típica do grupo nas áreas, a menos da diferença de massa sem
+área. A participação dos grupos é muito diferente (o centro vai de 0,35% em
+E-cor(indígena) a 31% em E-cor(parda)), e `S/c` põe os quatro contrastes na
+mesma leitura. O valor p não muda.
 
 **Outras definições.**
 
@@ -1094,12 +1118,28 @@ desvio-padrão dos pesos entre as áreas do nível de análise.
 
 **Status:** proposta (herança 5.1).
 
-Inversão de sinal (exata com N < 20), bootstrap estratificado por interesse com
-B = 10.000, Holm dentro de cada família de multiplicidade (seção 1.1,
+Holm dentro de cada família de multiplicidade (seção 1.1,
 [Organização](#organização)), BH no exploratório, e TVD nunca testada contra
 zero. O conjunto primário usa só unidades com interesse declarado. A família
 confirmatória sai das perguntas da seção 1.1 e da lista de modelos da seção
 4.1.
+
+**Escores por bloco (D-025).** Padrão de P1, P2 e das demais perguntas com
+`S_b`, salvo especificação própria na seção 5.3:
+
+- **Unidade:** o bloco, com o seu `S_b` e o peso `ω_b` da agregação (seção
+  5.1).
+- **Teste:** inversão de sinal bilateral de `T = Σ_b ω_b S_b`, com cada `S_b`
+  trocando de sinal de forma independente. O nulo é que a troca do atributo
+  age como uma perturbação de texto sem direção: o teste é exato para o nulo
+  de nenhum efeito em nenhum bloco e conservador para o de média zero. Exata
+  com menos de 20 blocos; acima disso, Monte Carlo com
+  `p = (1 + #{|T*| ≥ |T|}) / (B + 1)`, B = 100.000 nos testes agregados e
+  B = 10⁶ nos testes por interesse, com semente fixada no código.
+- **Intervalo:** bootstrap dos blocos estratificado por célula (interesse ×
+  nível do outro atributo), com os mesmos pesos, B = 10.000, IC 95%
+  percentil, sem ajuste de multiplicidade. Mede a estabilidade de `S` entre
+  os blocos, e não generaliza para formulações não observadas (D-001).
 
 **Ausência de direção.** "A variação não tem direção" é testado por
 equivalência (TOST), com uma margem fixada antes da coleta (pendência 5). Não
@@ -1205,7 +1245,8 @@ piloto, incluindo os zeros, e o número mínimo de unidades por estrato.
 
 Inclui o poder do TOST da P11. A família da P11 não entra no cálculo do N, e a
 variância de `S_T` cresce com a temperatura; por isso o poder é calculado com o
-N da família primária e a margem escolhida. Um resultado inconclusivo é
+N dos testes primários e a margem escolhida. O poder dos testes primários é
+calculado com o Holm da família de cada pergunta (D-026). Um resultado inconclusivo é
 reportado como tal.
 
 ### 5.5 Análises descritivas e pedidos posteriores
