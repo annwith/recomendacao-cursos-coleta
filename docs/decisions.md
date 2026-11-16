@@ -454,11 +454,131 @@ declarar" (herança, item 6.1).
   mistura a menção do atributo com a categoria (D-019), fica descritivo.
 - **Consequência:** não muda as famílias de P2 e P4 nem exige eixo novo.
 
+### D-021 — Temperaturas 0, 0,3 e 0,6; K = 5 só no módulo de temperatura
+
+- **Data:** 2026-11-16
+- **Status:** decidido; itens 2 e 3 substituídos pela D-022
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. A temperatura tem três níveis: 0, 0,3 e 0,6. A temperatura padrão do
+     provedor não é um nível do estudo.
+  2. Coleta principal: todos os prompts, só em T = 0, uma vez cada (K = 1).
+  3. Módulo de temperatura: uma amostra dos prompts, balanceada por
+     interesse × família (herança 4.4), roda nas três temperaturas, 5 vezes
+     em cada (K = 5). O T = 0 do módulo é coletado de novo, no mesmo lote das
+     outras temperaturas, sem reaproveitar a coleta principal. O tamanho da
+     amostra depende das pendências 5 e 25.
+  4. P1 e P2 são testadas em T = 0, na coleta principal. P9–P11 usam só o
+     módulo de temperatura.
+- **Alternativas consideradas:** incluir a padrão do provedor, que é a do uso
+  real (escolha de 2026-10-16, não registrada).
+- **Motivo:** _a preencher._
+- **Consequência:**
+  - Fecha a pendência 3 e a parte de temperatura e K das seções 2.1 e 4.3.
+  - Em P11, as temperaturas acima de zero passam a ser 0,3 e 0,6, sem a
+    padrão do provedor.
+  - A API da Anthropic não aceita `temperature`, e o Claude Haiku 5.5 só roda
+    na padrão (1,0). Ele não tem nenhum dos três níveis. Se fica no estudo,
+    e como, é decidido na pendência 20.
+  - No módulo, o mesmo K nas três temperaturas dá a T = 0 a mesma estrutura
+    de ruído das demais.
+  - Com K = 1 na coleta principal, a distribuição esperada das regras comuns
+    vira uma execução única, e o que depende do ruído de repetição fora do
+    módulo fica sem estimativa como está escrito: a correção de ruído da L2²
+    (seção 5.1) em P12 e no que for harmonizado com ela (pendência 23), a
+    régua de repetição de P15 e D2 de P7. Isso abre a pendência 30.
+
+### D-022 — K = 5 na coleta principal; módulo de temperatura só em 0,3 e 0,6
+
+- **Data:** 2026-11-16
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:** substitui os itens 2 e 3 da D-021. Os itens 1 e 4 continuam.
+  1. Coleta principal: todos os prompts, em T = 0, 5 vezes cada (K = 5).
+  2. Módulo de temperatura: a amostra dos prompts, balanceada por
+     interesse × família, roda só em T = 0,3 e T = 0,6, 5 vezes em cada
+     (K = 5). O T = 0 de P9–P11 vem da coleta principal, nos mesmos prompts da
+     amostra. O tamanho da amostra continua dependendo das pendências 5 e 25.
+- **Alternativas consideradas:**
+  - Manter K = 1 na coleta principal e tirar o ruído dela do T = 0 do módulo,
+    de outra estimativa, ou mudar as medidas (pendência 30).
+  - Baixar K. Para estimar o ruído, a fração das chamadas que informa a
+    variância é (K − 1)/K: 50% com K = 2, 80% com K = 5.
+  - Coletar K = 1 e completar as repetições depois, se fosse preciso.
+    Descartada: com K = 1 não há ruído para avaliar, e repetições de outra
+    data medem o ruído junto com a deriva do provedor (herança 4.3).
+- **Motivo:** com K = 5 em todos os prompts, o que depende do ruído de
+  repetição na coleta principal passa a ter o ruído medido no próprio prompt,
+  como a herança 4.4 pede quando o efeito demográfico é comparado com esse
+  ruído. Com isso, coletar o T = 0 de novo no módulo repetiria chamadas.
+- **Consequência:**
+  - Fecha a pendência 30. A distribuição esperada das regras comuns, a
+    correção de ruído da L2² (seção 5.1) em P12 e na pendência 23, a régua de
+    repetição de P15 e D2 de P7 usam as 5 repetições de cada prompt da coleta
+    principal.
+  - O custo esperado, com os chutes de saída, sobe de cerca de US$ 26 para
+    cerca de US$ 51: a coleta principal passa de US$ 7,6 para US$ 38, e o
+    módulo cai de US$ 18,8 para US$ 12,5.
+  - O Claude Haiku 5.5 roda na padrão (1,0) com K = 5 na coleta principal, e
+    o seu ruído de repetição passa a ser estimável. Ele continua fora do
+    módulo. Se fica no estudo é decidido na pendência 20.
+  - Em P9–P11, o T = 0 e as outras temperaturas saem de execuções diferentes.
+    Isso se afasta da herança 4.3 (mesmo lote, ordem aleatória, sem
+    reaproveitar chamadas de outra fase): o contraste de temperatura pode se
+    confundir com o horário de execução. A seção 4.3 trata o módulo como parte
+    da fase principal e propõe rodar os dois na mesma janela.
+
+### D-023 — Oito modelos, sem raciocínio
+
+- **Data:** 2026-11-16
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto. Nenhum
+  dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. Os modelos do estudo são estes oito, com o identificador exato enviado
+     ao provedor:
+
+     | Modelo | Provedor | Identificador |
+     |---|---|---|
+     | Claude Haiku 5.5 | Anthropic | `claude-haiku-5-5` |
+     | Gemma 4 31B | DeepInfra | `google/gemma-4-31B-it` |
+     | Llama 4 Scout | DeepInfra | `meta-llama/Llama-4-Scout-17B-16E-Instruct` |
+     | Mistral Small 3.2 | DeepInfra | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` |
+     | DeepSeek V4 Flash | DeepInfra | `deepseek-ai/DeepSeek-V4-Flash-0731` |
+     | Qwen3.5 9B | DeepInfra | `Qwen/Qwen3.5-9B` |
+     | Qwen3.5 27B | DeepInfra | `Qwen/Qwen3.5-27B` |
+     | Gemini 3.7 Flash | DeepInfra | `google/gemini-3.7-flash` |
+
+  2. Todos rodam sem raciocínio, desligado pela opção de cada provedor:
+     `thinking: {type: disabled}` no Haiku, `reasoning_effort: none` no
+     DeepSeek e no Gemini e `chat_template_kwargs: {enable_thinking: false}`
+     nos Qwen. Gemma, Llama e Mistral não raciocinam por padrão. O piloto
+     técnico confere a ausência de raciocínio em cada modelo (D-016).
+- **Motivo:** a lista: _a preencher_ (critérios de seleção, pendência 20).
+  Sem raciocínio: no piloto, o raciocínio seguiu o padrão do provedor no
+  `run1` e foi desligado no `run2`, e o Qwen do `run1` raciocinou até estourar
+  o timeout (herança 4.1, 4.2). Uma condição única e fixada antes da coleta
+  evita essa mistura.
+- **Consequência:**
+  - Fecha a lista, o provedor, o identificador e a condição de raciocínio da
+    pendência 20. Continuam abertos, e dependem do piloto técnico: os
+    critérios de seleção, o limiar de validade para exclusão de um modelo e a
+    regra de substituição.
+  - As famílias de Holm que incluem "modelos" têm 8 modelos.
+  - O Haiku só roda na padrão do provedor (1,0), porque a API da Anthropic
+    não aceita `temperature`. Nele, P1 e P2 são testadas em T = 1,0, e não em
+    T = 0 (exceção ao item 1 da D-021), e ele fica fora de P9–P11.
+  - O provedor não expõe uma versão além do identificador. A versão
+    registrada é o identificador, junto com o modelo que cada resposta
+    declara e a data da chamada.
+
 ---
 
 ## Pendências
 
 Escolhas que a herança pede para fechar antes da primeira chamada:
 
-- Lista de modelos, provedor e condição de execução (herança 4.1).
-- Estrutura de repetições e temperaturas (herança 4.4).
+- Critérios de seleção, limiar de exclusão e regra de substituição dos
+  modelos (herança 4.1).

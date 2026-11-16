@@ -7,7 +7,7 @@ prompts: course_recommendation_v1
 seed: 0
 sample: 20
 repetitions: 2
-temperatures: [1.0]
+temperatures: [0.0]
 max_tokens: 1024
 structured_output: false
 

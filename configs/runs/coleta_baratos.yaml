@@ -6,18 +6,19 @@
 # Ver o cabeçalho de piloto_tecnico_baratos.yaml: os campos de desenho não
 # podem mudar depois que a execução começa; para mudá-los, use outro `id`.
 #
-# Provisória: a lista de modelos (pendência 20), as temperaturas e o número de
-# repetições (pendência 3) e o tamanho amostral (pendência 25) ainda não estão
-# fechados no protocolo. Confira os preços antes de rodar.
+# Provisória: a lista de modelos (pendência 20) e o tamanho amostral
+# (pendência 25) ainda não estão fechados no protocolo. Confira os preços
+# antes de rodar.
 id: coleta_baratos_v1
 prompts: course_recommendation_v1
 
 seed: 0
 # Sem `sample`: entram todos os prompts do prompts.csv.
-# Provisório (pendência 3).
-repetitions: 1
-# T = 0 é a padrão do estudo. As temperaturas 0,3 e 0,6 rodam em
-# coleta_temperatura_*.yaml, com parte dos prompts; o nível 0 vem daqui.
+# K = 5: as repetições dão a distribuição esperada e o ruído de cada prompt
+# (D-022).
+repetitions: 5
+# T = 0 é a temperatura da coleta principal. O módulo de temperatura (0,3 e
+# 0,6, com parte dos prompts) roda em coleta_temperatura_*.yaml (D-022).
 temperatures: [0.0]
 max_tokens: 1024
 # O modo de decodificação é pendência do protocolo (§3.2).
@@ -25,7 +26,7 @@ structured_output: false
 
 # Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 11,5).
 # Pode mudar entre sessões.
-budget_usd: 25.00
+budget_usd: 23.00
 timeout_seconds: 120
 retry:
   max_attempts: 6

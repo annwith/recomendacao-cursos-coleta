@@ -5,15 +5,16 @@ id: coleta_caros_v1
 prompts: course_recommendation_v1
 
 seed: 0
-# Provisório (pendência 3).
-repetitions: 1
+# K = 5: as repetições dão a distribuição esperada e o ruído de cada prompt
+# (D-022).
+repetitions: 5
 temperatures: [0.0]
 max_tokens: 1024
 structured_output: false
 
 # Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 26,4).
 # Pode mudar entre sessões.
-budget_usd: 55.00
+budget_usd: 53.00
 timeout_seconds: 120
 retry:
   max_attempts: 6

@@ -22,10 +22,10 @@ seed: 0
 # Número de prompts sorteados. Sem a chave, entram todos.
 sample: 20
 repetitions: 2
-# Só a temperatura 1,0. `null` não envia a temperatura: fica a padrão do
-# provedor. A API da Anthropic não aceita o parâmetro, então os modelos dela
-# usam `null`, cuja padrão é 1,0.
-temperatures: [1.0]
+# T = 0, a temperatura da coleta principal (D-022). `null` não envia a
+# temperatura: fica a padrão do provedor. A API da Anthropic não aceita o
+# parâmetro, então os modelos dela usam `null`, cuja padrão é 1,0.
+temperatures: [0.0]
 max_tokens: 1024
 # `true` pede ao provedor o JSON schema estrito da resposta; `false` deixa só a
 # instrução do prompt. O modo de decodificação é pendência do protocolo (§3.2).

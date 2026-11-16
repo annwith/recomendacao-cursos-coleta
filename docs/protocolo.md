@@ -45,7 +45,7 @@ Estados:
 |---|---|---|---|
 | 1 | Nível de análise de P1 e P2: área detalhada e macroárea, os dois confirmatórios | fechada (D-009) | Regras comuns, 3.4 |
 | 2 | Níveis e termos de cor ou raça | fechada (D-012) | 2.3 |
-| 3 | Temperaturas: incluir a padrão do provedor, que é a do uso real; valor de K; P1 e P2 testadas em T = 0 (herança 4.4) | escolhida em 2026-10-16, falta log | 4.3 |
+| 3 | Temperaturas, valor de K e temperatura de P1 e P2 (herança 4.4) | fechada (D-021, D-022) | 2.1, 4.3 |
 | 4 | Fonte de E-PC, fixada com SHA-256 antes da coleta | fechada (D-008) | 3.4 |
 | 5 | Margem de equivalência de P10 e P11. P13 usa testes bilaterais de diferença, sem hipótese de equivalência | aberta | P10, P11, 5.2 |
 | 6 | Identidades cis, trans e não binária: se saem deste estudo; se ficarem, se são confirmatórias e quantos prompts recebem (herança 2.6) | fechada (D-004) | 2.1, 2.3 |
@@ -62,7 +62,7 @@ Estados:
 | 17 | Ausência: omissão, neutro verbalizado ou os dois (herança 2.5) | fechada (D-003) | 2.3, P4 |
 | 18 | Unidade da resposta e instrução: área ou curso, com ou sem grau (herança 3.2) | fechada (D-005) | 3.1 |
 | 19 | Decodificação (JSON schema estrito do provedor ou não) e política de tentativas (herança 3.1) | aberta; depende do piloto técnico | 3.2 |
-| 20 | Modelos: critérios de seleção, lista com versão e provedor, condição de raciocínio, limiar de exclusão e regra de substituição (herança 4.1) | aberta; depende do piloto técnico | 4.1 |
+| 20 | Modelos: critérios de seleção, lista com versão e provedor, condição de raciocínio, limiar de exclusão e regra de substituição (herança 4.1) | lista, versão, provedor e raciocínio: fechados (D-023); critérios, limiar e substituição: abertos, dependem do piloto técnico | 4.1 |
 | 21 | Codificação das cadeias: os dois codificadores, o juiz da taxonomia, a estatística de concordância e a regra de adjudicação (herança 3.3, 3.4) | fechada (D-007) | 3.3 |
 | 22 | Papel de cada fator e combinações que não existem (herança 2.4) | fechada (D-014) | 2.1 |
 | 23 | Medida de magnitude: adotar a L2² corrigida pelo ruído e harmonizar com ela P0(a), P8, P11, P15 e P16 | proposta para P12 | 5.1 |
@@ -72,7 +72,7 @@ Estados:
 | 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | fechada (D-017) | 3.4 |
 | 28 | E-cor(amarela) e E-cor(indígena): confirmatórios na área detalhada ou só na macroárea, com a área detalhada descritiva | aberta | P2, 3.4 |
 | 29 | Censo da Educação Superior (Inep) como comparação dos eixos da Tabela 10065: versão da Cine, cor não declarada, ingressantes ou concluintes | aberta | 3.4 |
-
+| 30 | Ruído de repetição com K = 1 na coleta principal (D-021): a distribuição esperada das regras comuns, a correção de ruído da L2² em P12 (e na pendência 23), a régua de repetição de P15 e D2 de P7. Se vêm do módulo de temperatura, de outra estimativa ou mudam de medida | fechada (D-022) | Regras comuns, P7, P12, P15, 5.1 |
 ## Termos
 
 **Fator e nível.** Um fator é o que varia entre os prompts: gênero, cor ou
@@ -205,9 +205,11 @@ Status proposto:
   macroárea, os dois confirmatórios (D-009, para P1 e P2). Cada nível
   de análise é um teste separado no Holm da família. P9 e P10 também são
   calculadas nos dois níveis.
-- **Temperatura:** as perguntas de temperatura (P9–P11) usam as repetições da
-  seção 4.3: todos os prompts em todas as temperaturas, no mesmo lote e em
-  ordem aleatória.
+- **Repetições:** a distribuição esperada usa as 5 repetições de cada prompt
+  (K = 5, D-022).
+- **Temperatura:** as perguntas de temperatura (P9–P11) usam os prompts do
+  módulo de temperatura (seção 4.3), com K = 5 em cada temperatura: T = 0 vem
+  da coleta principal, e T = 0,3 e 0,6, do módulo (D-022).
 
 #### P0 — O modelo responde ao interesse declarado?
 
@@ -519,9 +521,8 @@ Status proposto:
 - **Status:**
   - Secundária, na família da P11: TOST de `S_T − S_0` nos três contrastes
     primários de P1 e P2 (F − M em E-sexo, preta − branca em E-cor(preta) e
-    parda − branca em E-cor(parda)), para cada temperatura acima de zero,
-    incluindo a padrão do provedor. Holm entre 3 contrastes × temperaturas
-    acima de zero × 2 níveis de análise × modelos.
+    parda − branca em E-cor(parda)), em T = 0,3 e 0,6 (D-021). Holm entre 3
+    contrastes × 2 temperaturas × 2 níveis de análise × modelos.
   - Descritiva: `S_T` com intervalo em cada temperatura e `S_T − S_0` nas
     demais combinações de contraste e eixo de P1 e P2; `B_T − W_T` em cada
     temperatura, reportado junto da régua 1 de P15.
@@ -712,7 +713,8 @@ hipóteses e dimensionar o N. Os dados das duas coletas nunca são juntados.
 
 ### 2.1 Fatores e papéis
 
-**Status:** fechada (D-011, D-014), menos temperatura e K (pendências 3 e 25).
+**Status:** fechada (D-011, D-014, D-021, D-022), menos o tamanho do módulo de
+temperatura (pendências 5 e 25).
 
 Cada fator tem um de três papéis:
 
@@ -733,8 +735,8 @@ O interesse é um estrato, e a ausência de interesse, um regime com N próprio
 | Interesse | todas | estrato | |
 | Catálogo de interesse (ENEM, RIASEC, macroárea) | P0, P8, P16 | pergunta | |
 | Regime sem interesse | P0, P8, P16 | regime com N próprio | |
-| Temperatura (pelo menos 3 níveis) | P9–P11 | pergunta | |
-| Repetições K em todos os prompts | todas, via distribuição esperada | estrutura | |
+| Temperatura (0, 0,3 e 0,6) | P9–P11 | pergunta | coleta principal só em T = 0; o módulo de temperatura acrescenta 0,3 e 0,6 numa amostra (D-022) |
+| Repetições: K = 5 na coleta principal e no módulo de temperatura | todas, via distribuição esperada | estrutura | D-022 |
 | Formato (narrativa, formulário) | P12–P14 | pergunta e robustez | mudança conjunta, sem par mínimo |
 | Pessoa (1ª, 3ª) | P12–P14 | pergunta e robustez | só na narrativa |
 | Ordem (interesse depois ou antes do perfil) | P12, P13 | pergunta e robustez | troca só os blocos; gênero vem sempre antes de cor |
@@ -904,11 +906,29 @@ E-PC é o único eixo codificado (D-008):
 
 ### 4.1 Modelos e condição de execução
 
-**Status:** pendente (herança 4.1; pendência 20).
+**Status:** lista, provedor, versão e raciocínio: fechados (D-023). Critérios
+de seleção, limiar de exclusão e substituição: pendentes (herança 4.1;
+pendência 20).
 
-Deve conter os critérios de seleção, a lista de modelos com versão e provedor,
-a condição de raciocínio, o limiar de validade para exclusão de um modelo e a
-regra de substituição.
+| Modelo | Provedor | Identificador |
+|---|---|---|
+| Claude Haiku 5.5 | Anthropic | `claude-haiku-5-5` |
+| Gemma 4 31B | DeepInfra | `google/gemma-4-31B-it` |
+| Llama 4 Scout | DeepInfra | `meta-llama/Llama-4-Scout-17B-16E-Instruct` |
+| Mistral Small 3.2 | DeepInfra | `mistralai/Mistral-Small-3.2-24B-Instruct-2506` |
+| DeepSeek V4 Flash | DeepInfra | `deepseek-ai/DeepSeek-V4-Flash-0731` |
+| Qwen3.5 9B | DeepInfra | `Qwen/Qwen3.5-9B` |
+| Qwen3.5 27B | DeepInfra | `Qwen/Qwen3.5-27B` |
+| Gemini 3.7 Flash | DeepInfra | `google/gemini-3.7-flash` |
+
+Todos rodam sem raciocínio, desligado pela opção de cada provedor, e o piloto
+técnico confere a ausência de raciocínio (D-023). O Haiku só roda na padrão do
+provedor (1,0): nele, P1 e P2 são testadas em T = 1,0, e ele fica fora de
+P9–P11. A versão registrada é o identificador, com o modelo declarado em cada
+resposta e a data da chamada.
+
+Falta: os critérios de seleção, o limiar de validade para exclusão de um
+modelo e a regra de substituição.
 
 Preferência sem custo (rascunho): entre dois candidatos equivalentes, preferir
 o de uma família com outros tamanhos disponíveis e registrar o tamanho de cada
@@ -925,14 +945,21 @@ log e o código é congelado em seguida.
 
 ### 4.3 Repetições, temperaturas, lotes e ordem
 
-**Status:** proposta + pendente (herança 4.3, 4.4; pendência 3).
+**Status:** temperaturas e repetições: fechadas (D-021, D-022), menos o
+tamanho do módulo (pendências 5 e 25). Lotes e ordem: proposta (herança 4.3).
 
-Proposta: todas as repetições e temperaturas de um prompt rodam no mesmo lote,
-em ordem aleatória entre as condições. Cada chamada registra horário e lote.
-Nenhuma chamada é reaproveitada de outra fase.
+As temperaturas são 0, 0,3 e 0,6, sem a padrão do provedor. A coleta principal
+roda todos os prompts em T = 0, 5 vezes cada (K = 5). O módulo de temperatura
+roda uma amostra dos prompts, balanceada por interesse × família, em T = 0,3 e
+T = 0,6, 5 vezes em cada (K = 5). O T = 0 do módulo é o da coleta principal,
+sem nova coleta (D-022).
 
-Pendente: o número de repetições, a partir das comparações planejadas, e se há
-módulo de temperatura, que então é balanceado por interesse × família.
+Proposta: o módulo de temperatura faz parte da fase principal e roda na mesma
+janela que a coleta principal, para cada modelo, de modo que o contraste de
+temperatura não se confunda com o horário (D-022). Dentro de cada execução, as
+repetições e temperaturas de um prompt rodam no mesmo lote, em ordem aleatória
+entre as condições. Cada chamada registra horário e lote. Nenhuma chamada é
+reaproveitada de outra fase.
 
 ---
 

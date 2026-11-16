@@ -1,7 +1,7 @@
 # Config da coleta de temperatura, modelos baratos.
-# Roda T = 0,3 e 0,6 numa parte dos prompts, escolhida por
-# src/stratified_sample.py. O nível T = 0 vem da coleta principal
-# (coleta_baratos.yaml). Os modelos caros ficam em coleta_temperatura_caros.yaml,
+# Roda T = 0,3 e 0,6, com 5 repetições, numa parte dos prompts, escolhida por
+# src/stratified_sample.py. O T = 0 desses prompts vem da coleta principal
+# (coleta_*.yaml), também com K = 5 (D-022). Os modelos caros ficam em coleta_temperatura_caros.yaml,
 # com o mesmo desenho. O Haiku fica de fora: a API da Anthropic recusa
 # `temperature`.
 #
@@ -20,9 +20,9 @@ temperatures: [0.3, 0.6]
 max_tokens: 1024
 structured_output: false
 
-# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 7,0).
+# Cerca de 2× o esperado por estimate.py com os chutes de saída (US$ 3,5).
 # Pode mudar entre sessões.
-budget_usd: 15.00
+budget_usd: 7.00
 timeout_seconds: 120
 retry:
   max_attempts: 6
