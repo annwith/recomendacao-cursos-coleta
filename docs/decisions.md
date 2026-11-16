@@ -293,6 +293,47 @@ declarar" (herança, item 6.1).
   temperatura nas respostas é questão da análise. A semente não é enviada.
 - **Consequência:** fecha a seção 4.2 e muda a Ação da herança 4.2.
 
+### D-017 — Ponte entre a Cine 2026 e a Tabela 10065, congelada
+
+- **Data:** 2026-11-15
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto,
+  incluindo a ponte que ele fez (piloto D-056), e as respostas falsas
+  (`FALSO_*`), que não vêm de modelos. A ponte usa só a estrutura da Cine 2026
+  e a Tabela 10065, sem nenhuma resposta.
+- **Decisão:** a ponte da D-010 fica congelada como está no repositório da
+  análise (`recomendacao-cursos-analise`, commit `8a099fe`):
+
+  | Arquivo | Conteúdo | SHA-256 |
+  |---|---|---|
+  | `data/ponte_cine2026_ibge2022.csv` | uma linha por ligação entre área detalhada de 2026 e área do Censo, com regra e justificativa | `1145d9901ea361b3f22b0b09a592dff0bb5f5cabfebafb5de768e3f008487f3f` |
+  | `data/ponte_julgamentos.csv` | os julgamentos humanos, escritos à mão | `668b0a9b3b7170fc6e385f54493242067c7eaced294f8a2cbd96e22e862f8eea` |
+
+  `src/ponte.py` gera a ponte a partir da estrutura da Cine 2026 e da Tabela
+  10065 (SHA-256 em `data/fontes/FONTES.md`). As 96 áreas detalhadas de 2026
+  ficam assim:
+  - 72 pela regra 1, com mesmo código e mesmo rótulo;
+  - 1 pela regra 2: a `0613` de 2026 soma `0613` a `0616` do Censo, como a
+    D-010 já previa;
+  - 11 pela regra 4: as 10 áreas "em processo de definição da classificação"
+    e a `0710`, cada uma ligada à área geral da sua macroárea;
+  - 12 pela regra 5: as 10 áreas interdisciplinares (`0188` a `1088`), em que
+    o rótulo do Censo só acrescenta "e cursos gerais"; a `0681`, com o mesmo
+    rótulo da `0617` do Censo; e a `0011`, Programas básicos.
+
+  A `0011` não tem correspondente no Censo, nem como área detalhada nem como
+  área geral, porque a macroárea `00` não existe lá. Ela fica sem valor nos
+  eixos: fora do centro e com peso 0, como a massa sem área. As áreas `1111` e
+  `1121` do Censo (não sabe e graduação mal especificada) não entram.
+- **Alternativas consideradas:** ligar parte da `0615` do Censo (Gestão e
+  desenvolvimento de sistemas de informação) à `0612` de 2026 (Infraestrutura
+  e gestão de TIC), uma incerteza já anotada no piloto. A Tabela 10065 não
+  lista os cursos de cada área, então não há como repartir as contagens.
+- **Motivo:** as regras são as da D-010. Nas 49 áreas que o piloto ligou, as
+  ligações são as mesmas.
+- **Consequência:** fecha a pendência 27. Qualquer mudança na ponte ou nos
+  julgamentos exige uma entrada nova e um SHA-256 novo.
+
 ---
 
 ## Pendências

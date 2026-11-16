@@ -69,7 +69,7 @@ Estados:
 | 24 | Especificação completa de cada pergunta (herança 5.2) | aberta; itens levantados na seção 5.3 | 5.3 |
 | 25 | Tamanho amostral: poder de cada hipótese, N do regime sem interesse e mínimo de unidades por estrato (herança 2.3, 5.3) | aberta | 2.4, 5.4 |
 | 26 | Análises descritivas pré-especificadas e formato da publicação (herança 5.4) | aberta | 5.5 |
-| 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | aberta | 3.4 |
+| 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | fechada (D-017) | 3.4 |
 
 ## Termos
 
@@ -830,11 +830,12 @@ lista da seção 4.1.
 
 ### 3.4 Níveis de análise, fontes e pesos
 
-**Status:** pendente (herança 3.5; pendências 15 e 27).
+**Status:** pendente (herança 3.5; pendência 15).
 
 Área detalhada e macroárea são os dois níveis de análise confirmatórios de P1
 e P2 (D-009). As respostas são mapeadas na Cine Brasil 2026, e os pesos de
-E-sexo e dos eixos de cor passam por uma ponte para a Tabela 10065 (D-010).
+E-sexo e dos eixos de cor passam por uma ponte para a Tabela 10065 (D-010). A
+ponte está congelada (D-017).
 Deve conter, para cada nível, as fontes, a ponte, os pesos e o centro, com
 SHA-256. Os níveis de análise estão em [Termos](#termos), e o cálculo dos
 pesos, na seção 5.1.
