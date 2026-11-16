@@ -56,8 +56,8 @@ Estados:
 | 11 | P0 só descritiva, sem mapeamento externo nem critério, revertendo a Ação da herança 2.7 | proposta | P0, 2.6 |
 | 12 | Codificadores dos eixos: humanos, LLMs ou mistos, e a regra de adjudicação | fechada (D-008) | 3.4 |
 | 13 | Cruzamento de gênero e cor ou raça no bloco. Ainda aberto: se P2 tira a média com peso igual entre os níveis de gênero ou testa cada estrato, com a multiplicidade e o N correspondentes | cruzamento: fechado (D-011); agregação de P2: aberta | P2 |
-| 14 | Definição de `S` para todos os eixos, em especial o centro e a padronização entre eixos | proposta | 5.1 |
-| 15 | Limiar da análise de sensibilidade dos eixos de cor na área detalhada (D-006) | aberta | 5.1 |
+| 14 | Definição de `S` para todos os eixos, em especial o centro e a padronização entre eixos | centro: fechado (D-018); padronização: proposta | 5.1 |
+| 15 | Limiar da análise de sensibilidade dos eixos de cor na área detalhada (D-006) | fechada (D-018) | 5.1 |
 | 16 | Escopo da alegação e status das formulações: conjunto fixo ou amostra de um gerador (herança 1.3) | fechada (D-001) | 1.2 |
 | 17 | Ausência: omissão, neutro verbalizado ou os dois (herança 2.5) | fechada (D-003) | 2.3, P4 |
 | 18 | Unidade da resposta e instrução: área ou curso, com ou sem grau (herança 3.2) | fechada (D-005) | 3.1 |
@@ -70,6 +70,8 @@ Estados:
 | 25 | Tamanho amostral: poder de cada hipótese, N do regime sem interesse e mínimo de unidades por estrato (herança 2.3, 5.3) | aberta | 2.4, 5.4 |
 | 26 | Análises descritivas pré-especificadas e formato da publicação (herança 5.4) | aberta | 5.5 |
 | 27 | Ponte entre a Cine 2026 e a Tabela 10065: construir pelas regras da D-010 e congelar com SHA-256 | fechada (D-017) | 3.4 |
+| 28 | E-cor(amarela) e E-cor(indígena): confirmatórios na área detalhada ou só na macroárea, com a área detalhada descritiva | aberta | P2, 3.4 |
+| 29 | Censo da Educação Superior (Inep) como comparação dos eixos da Tabela 10065: versão da Cine, cor não declarada, ingressantes ou concluintes | aberta | 3.4 |
 
 ## Termos
 
@@ -289,6 +291,8 @@ Status proposto:
     Holm entre os 10 testes × 2 níveis de análise × modelos.
   - Descritiva: as comparações entre grupos não brancos (preta × parda,
     amarela × indígena etc.), numa matriz de distâncias e de `S`, sem valor p.
+  - Descritiva: cada uma das cinco cores contra a média das outras quatro, no
+    eixo E-part(g), sem valor p (D-019).
 - **Contraste e fatores necessários:**
   - Quatro contrastes g − branca dentro do bloco: as versões diferem só na cor
     ou raça, e os demais atributos ficam fixos. Os contrastes contra a cor
@@ -365,6 +369,17 @@ Status proposto:
   - Maior proximidade relativa não implica distância pequena nem revela qual
     identidade o modelo presume internamente. Os resultados descrevem a
     semelhança entre as distribuições de recomendações.
+  - Descritiva, sem valor p (D-020): a direção do atributo ausente.
+    - Gênero: `S(F − ausente)` e `S(M − ausente)` nos eixos de P1 (E-sexo,
+      E-STEM e E-PC), com a temperatura e a agregação de P1.
+    - Cor: para g = preta, parda, amarela e indígena, `S(g − ausente)` e
+      `S(branca − ausente)` nos eixos de P2 (E-cor(g), E-STEM e E-PC), com a
+      temperatura e a agregação de P2.
+
+    No mesmo eixo, `S(F − ausente) − S(M − ausente) = S(F − M)` e
+    `S(g − ausente) − S(branca − ausente) = S(g − branca)`: a diferença
+    separa o efeito de P1 e de P2 na parte que vem de mencionar cada
+    categoria.
   - A ausência existe em todas as ordens e famílias (herança 2.5). Para
     gênero, significa gênero omitido, com redação sem marcação de gênero: o
     prompt não declara gênero nem usa concordância que o revele. Para cor,
@@ -820,8 +835,9 @@ A taxonomia é feita do zero (D-007). Cada cadeia passa por:
    concordam, vale a classificação;
 3. se discordam, um humano decide.
 
-Um nome guarda-chuva que cai numa só área fica nela; uma cadeia sem lugar na
-Cine vai para a massa sem área. O humano classifica, sem ver os LLMs, uma
+Um nome guarda-chuva que cai numa só área fica nela; um curso com macroárea
+mas sem área detalhada vai para a área residual da macroárea (D-018); uma
+cadeia sem lugar na Cine vai para a massa sem área. O humano classifica, sem ver os LLMs, uma
 amostra aleatória de 50 cadeias em que eles concordaram, e a concordância é o
 κ de Cohen.
 
@@ -830,7 +846,8 @@ lista da seção 4.1.
 
 ### 3.4 Níveis de análise, fontes e pesos
 
-**Status:** pendente (herança 3.5; pendência 15).
+**Status:** pendente (herança 3.5). Centro, áreas residuais e células
+pequenas: fechados (D-018).
 
 Área detalhada e macroárea são os dois níveis de análise confirmatórios de P1
 e P2 (D-009). As respostas são mapeadas na Cine Brasil 2026, e os pesos de
@@ -848,8 +865,9 @@ os eixos usados nesta coleta é calculada antes dela, só com os catálogos.
 
 | Eixo | Peso por área | Fonte |
 |---|---|---|
-| E-sexo | participação feminina entre formados − centro | IBGE, Tabela 10065 (piloto D-024) |
-| E-cor(g), para g = preta, parda, amarela, indígena | participação do grupo g entre os formados de g e brancos, `g / (g + branca)`, − centro | IBGE, Tabela 10065, mesma planilha (colunas por cor ou raça) |
+| E-sexo | participação feminina entre formados, mulheres / total com cor = total, − centro (D-018) | IBGE, Tabela 10065 (piloto D-024) |
+| E-cor(g), para g = preta, parda, amarela, indígena | participação do grupo g entre os formados de g e brancos, `g / (g + branca)`, com sexo = total, − centro | IBGE, Tabela 10065, mesma planilha (colunas por cor ou raça) |
+| E-part(g), para as cinco cores; descritivo (D-019) | participação do grupo g entre os formados das cinco cores, `g / (soma das cores)`, com sexo = total, − centro | IBGE, Tabela 10065, mesma planilha |
 | E-STEM | 1 nas áreas STEM da Cine (05, 06, 07), 0 nas demais | códigos da Cine Brasil 2026, por regra |
 | E-PC | orientação a pessoas (+) × a coisas (−) | codificação das áreas detalhadas (abaixo); construto de Su et al. (2009) |
 
@@ -873,8 +891,9 @@ E-PC é o único eixo codificado (D-008):
   (seção 3.3).
 - A escala tem 3 níveis: pessoas (+1), misto (0) e coisas (−1), com um livro
   de códigos de definições e exemplos.
-- Um humano codifica todas as áreas antes de ver os LLMs, e o valor dele é o
-  final. Os dois LLMs da seção 3.3 codificam com o mesmo livro, para a
+- Um humano codifica as 84 áreas com valor próprio antes de ver os LLMs, e o
+  valor dele é o final. As 11 áreas residuais recebem o valor da macroárea, e
+  a `0011` fica sem valor (D-018). Os dois LLMs da seção 3.3 codificam com o mesmo livro, para a
   concordância (α de Krippendorff).
 - O livro de códigos e os valores são congelados, com SHA-256, antes da
   primeira chamada.
@@ -921,8 +940,9 @@ módulo de temperatura, que então é balanceado por interesse × família.
 
 ### 5.1 Definições de escore e distância
 
-**Status:** proposta (herança 3.6). A extensão de `S` para vários eixos é nova
-e precisa de uma entrada no log (pendência 14).
+**Status:** proposta (herança 3.6). O centro, as áreas residuais e as células
+pequenas estão fechados (D-018); a padronização entre eixos segue proposta
+(pendência 14).
 
 **Exposição de uma resposta.** Uma resposta válida é uma lista ordenada de três
 cursos. Os postos 1, 2 e 3 recebem 3/6, 2/6 e 1/6 (Borda). Cada curso vai para
@@ -990,21 +1010,27 @@ entre − dentro de modo compatível, sem descontar o ruído duas vezes.
 eixos, seção 3.4), com o sentido positivo da tabela: mais feminina (E-sexo),
 maior participação do grupo em relação aos brancos (E-cor(g)), STEM (E-STEM),
 pessoas (E-PC). O peso é `w_a = x_a − c`. O centro `c` é a média simples de
-`x_a` entre as áreas do nível de análise que têm valor, e não a média ponderada
-pelo número de formados. A massa sem área tem peso 0.
+`x_a` entre as áreas do nível de análise com valor próprio, e não a média
+ponderada pelo número de formados (D-018): as áreas gerais `01` a `10` na
+macroárea e as 84 áreas ligadas ao Censo na área detalhada, sem as áreas
+residuais e sem a `0011`. A massa sem área e a `0011` têm peso 0.
 
 Os pesos são definidos em cada nível de análise:
 
 - **Macroárea:** E-sexo e os eixos de cor saem da Tabela 10065 nas áreas
   gerais, e E-STEM sai da regra. Um eixo codificado por área detalhada, como
   E-PC, recebe na macroárea a média simples dos valores das suas áreas
-  detalhadas.
-- **Área detalhada:** um curso com macroárea mas sem área detalhada entra num
-  resíduo da sua macroárea, que recebe o valor do eixo na macroárea.
-- **Células pequenas:** na área detalhada, os eixos de cor usam a proporção
-  exata de cada área (D-006). Numa análise de sensibilidade, sem valor p, uma
-  área com menos formados do grupo g que o limiar (pendência 15) recebe o
-  valor de E-cor(g) da sua macroárea.
+  detalhadas com valor próprio.
+- **Área detalhada:** um curso com macroárea mas sem área detalhada entra na
+  área residual da sua macroárea: as 11 áreas da regra 4 da ponte (`xx99` e
+  `0710`). Elas recebem o valor do eixo na macroárea e ficam fora do centro
+  (D-018).
+- **Células pequenas:** na área detalhada, E-sexo e os eixos de cor usam a
+  proporção exata de cada área (D-006, D-018). Numa análise de sensibilidade,
+  sem valor p, uma área com menos de 100 formados na contagem expandida da
+  Tabela 10065 (o total da área em E-sexo, os formados do grupo g em
+  E-cor(g)) recebe o valor da sua macroárea, e o centro é recalculado pela
+  mesma regra.
 
 **Escore de um bloco.** Para o contraste entre as versões `g` e `h` de um bloco
 `b` (F − M, g − branca, g − ausente):
@@ -1014,9 +1040,12 @@ S_b(g, h) = Σ_a w_a · (Y_{b,g,a} − Y_{b,h,a})
 ```
 
 `S_b > 0` quer dizer que a versão `g` recebe mais exposição que `h` a áreas
-acima do centro do eixo. Num eixo binário, como E-STEM, `S_b` é a diferença de
-exposição às áreas marcadas mais `c · (E_{b,g} − E_{b,h})`. Por isso, a diferença
-de massa sem área é reportada junto de cada escore.
+acima do centro do eixo. Como as exposições somam 1 − `E`, em qualquer eixo
+`S_b = Σ_a x_a · (Y_{b,g,a} − Y_{b,h,a}) + c · (E_{b,g} − E_{b,h})`: o centro só
+pesa pela diferença de massa sem área, como o valor atribuído a um curso não
+classificado. Num eixo binário, como E-STEM, o primeiro termo é a diferença de
+exposição às áreas marcadas. Por isso, a diferença de massa sem área é
+reportada junto de cada escore.
 
 **Agregação.** Dentro de um interesse, `S` é a média de `S_b` nos blocos. Entre
 interesses de um catálogo e entre catálogos, o peso é igual (D-013). Em P1,

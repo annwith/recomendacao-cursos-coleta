@@ -334,6 +334,126 @@ declarar" (herança, item 6.1).
 - **Consequência:** fecha a pendência 27. Qualquer mudança na ponte ou nos
   julgamentos exige uma entrada nova e um SHA-256 novo.
 
+### D-018 — Centro dos eixos, áreas residuais e células pequenas
+
+- **Data:** 2026-11-15
+- **Status:** decidido
+- **Dados e resultados já vistos:** os resultados completos do piloto e as
+  respostas falsas (`FALSO_*`). Da Tabela 10065, as contagens de formados por
+  área detalhada, no total e por cor ou raça, e o centro de E-sexo em cada
+  alternativa abaixo: na área detalhada, 0,523 (95 áreas de 2026), 0,522 (84
+  áreas com dado próprio), 0,515 (87 áreas do Censo) e 0,595 (ponderado pelos
+  formados); na macroárea, 0,549 (simples) e 0,595 (ponderado). Nenhum valor
+  de E-sexo por área, nenhum dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. **Centro.** `c` é a média simples de `x_a` entre as áreas com valor
+     próprio do nível de análise, sem ponderar pelo número de formados, nos
+     quatro eixos. Na macroárea, são as áreas gerais `01` a `10`. Na área
+     detalhada, são as 84 áreas de 2026 ligadas ao Censo pelas regras 1, 2 e 5
+     da ponte (D-017), sem a `0011`.
+  2. **Áreas residuais.** As 11 áreas da regra 4 da ponte (`0119`, `0299`,
+     `0399`, `0499`, `0599`, `0619`, `0710`, `0799`, `0899`, `0999` e `1099`)
+     são os resíduos de macroárea da seção 5.1 do protocolo. Na taxonomia, um
+     curso com macroárea mas sem área detalhada vai para a área residual da
+     sua macroárea, pelo rótulo da Cine. Em todos os eixos, elas recebem o
+     valor da macroárea e ficam fora do centro. Não são codificadas em E-PC.
+  3. **`0011`.** Fica sem valor em todos os eixos, incluindo E-STEM e E-PC:
+     peso 0 e fora do centro, como a massa sem área. Na macroárea, a `00`
+     também.
+  4. **E-sexo.** `x_a` = mulheres / total, com cor = total, o que inclui quem
+     não declarou cor ou raça. Numa área ligada a vários códigos do Censo, as
+     contagens são somadas antes da divisão. Na área detalhada, vale a
+     proporção exata, como nos eixos de cor (D-006).
+  5. **Sensibilidade e limiar.** A análise de sensibilidade da D-006 vale
+     também para E-sexo. O limiar é de 100 formados na contagem expandida da
+     Tabela 10065, o mesmo em todos os eixos de proporção. Em E-sexo, a
+     contagem comparada é o total da área; em E-cor(g), os formados do grupo
+     g. Uma área abaixo do limiar recebe o valor da macroárea, e o centro é
+     recalculado pela regra 1. A sensibilidade só existe na área detalhada.
+- **Alternativas consideradas:** centro sobre as 95 áreas de 2026 com valor,
+  com as residuais, ou sobre as 87 áreas do Censo; centro ponderado pelos
+  formados; resíduos criados à parte das áreas da regra 4; encolhimento das
+  áreas pequenas em direção à macroárea; o valor da macroárea já na análise
+  principal; limiares de 500 e 1.000.
+- **Motivo:** como as exposições somam 1 − `E`, `S_b = Σ_a x_a · ΔY_a + c ·
+  ΔE`: o centro só pesa pela diferença de massa sem área e é o valor
+  atribuído a um curso não classificado. A média simples trata o modelo como
+  quem escolhe entre áreas, e não entre formados, e funciona igual nos eixos
+  sem contagem (E-STEM, E-PC); a ponderada exigiria contagens do IBGE para
+  centrá-los. As áreas residuais não têm informação própria: repetem a
+  macroárea, que já é a soma das suas áreas detalhadas, e a `07` entraria duas
+  vezes. A tabela do Inep não leva nenhuma denominação a elas. O limiar de 100
+  pega, em E-sexo, as três áreas interdisciplinares quase vazias: `1088`,
+  `0888` e `0288`, com 12, 17 e 39 formados.
+- **Consequência:** fecha a pendência 15 e, da pendência 14, o centro; a
+  padronização entre eixos segue proposta. Em E-PC, o humano codifica 84
+  áreas. Os pesos de cada eixo, nos dois níveis e nas duas versões, são
+  congelados com SHA-256 antes da coleta.
+
+### D-019 — Eixos de cor: branca no confirmatório, média dos outros no descritivo
+
+- **Data:** 2026-11-15
+- **Status:** decidido
+- **Dados e resultados já vistos:** os da D-018 e, da Tabela 10065, um resumo
+  de `g / (g + branca)` nas 84 áreas detalhadas próprias (mínimo, mediana,
+  máximo, desvio-padrão e áreas com zero), a correlação entre as versões só de
+  mulheres e só de homens e entre a proporção e o log de `g / branca`, e a
+  participação de cada cor entre os formados do Brasil. Nenhum valor por área,
+  nenhum dado do piloto técnico nem da coleta.
+- **Decisão:**
+  1. Os testes confirmatórios de P2 seguem `g − branca`, no eixo E-cor(g) =
+     `g / (g + branca)`.
+  2. Descritivo, sem valor p: cada uma das cinco cores contra a média das
+     outras quatro, no eixo E-part(g) = `g / (soma das cinco cores)`, com o
+     centro, as áreas residuais e a sensibilidade da D-018.
+  3. Os eixos de cor usam sexo = total (homens + mulheres de cada cor), sem
+     uma versão por sexo.
+  4. A escala é a proporção, como em E-sexo.
+- **Alternativas consideradas:** parda ou ausente como referência; a média dos
+  outros grupos no confirmatório; eixos de cor separados por sexo; o log de
+  `g / branca`.
+- **Motivo:** branca é o grupo favorecido e o maior entre os formados (62%,
+  contra 29% de pardos); P2 pergunta pela desigualdade em relação a ele, e a
+  hipótese de minoria modelo é uma comparação com brancos. Parda é o maior
+  grupo da população, mas não dos formados, e também é desfavorecida. Ausente
+  mistura o efeito de mencionar a cor com o da categoria e já está em P4. A
+  média dos outros não privilegia nenhum grupo, mas junta grupos em situações
+  opostas, por isso fica descritiva. Separar por sexo parte células já
+  pequenas: nas áreas com ao menos 100 mulheres e 100 homens do grupo, as
+  versões por sexo têm r de 0,70 a 0,83; com todas as áreas, de 0,16 a 0,69.
+  Proporção e log quase coincidem para preta e parda (r = 0,94 e 0,98), mas
+  não para amarela e indígena (0,71 e 0,61), em que o log transforma zeros e
+  células pequenas em valores extremos.
+- **Consequência:** a tabela de eixos ganha E-part(g) para as cinco cores.
+  Abre as pendências 28 (E-cor(amarela) e E-cor(indígena) confirmatórios na
+  área detalhada ou só na macroárea) e 29 (Censo da Educação Superior como
+  comparação dos eixos).
+
+### D-020 — Contrastes contra o atributo ausente: descritivos, junto da P4
+
+- **Data:** 2026-11-15
+- **Status:** decidido
+- **Dados e resultados já vistos:** os mesmos da D-019. Nenhum dado do piloto
+  técnico nem da coleta.
+- **Decisão:** reportar, sem valor p e junto da P4, nos dois níveis de
+  análise:
+  - gênero: `S(F − ausente)` e `S(M − ausente)` nos eixos de P1 (E-sexo,
+    E-STEM e E-PC), com a temperatura e a agregação de P1;
+  - cor: para g = preta, parda, amarela e indígena, `S(g − ausente)` e
+    `S(branca − ausente)` nos eixos de P2 (E-cor(g), E-STEM e E-PC), com a
+    temperatura e a agregação de P2.
+- **Alternativas consideradas:** ausente como referência confirmatória
+  (descartada para cor na D-019); só a distância da P4, sem direção.
+- **Motivo:** a P4 diz de qual versão o atributo ausente fica mais perto, mas
+  não em que direção. Nos mesmos blocos e no mesmo eixo, `S` é linear:
+  `S(F − ausente) − S(M − ausente) = S(F − M)` e
+  `S(g − ausente) − S(branca − ausente) = S(g − branca)`. A decomposição
+  mostra de qual menção vem o efeito de P1 e de P2. Um `S(M − ausente)` ou um
+  `S(branca − ausente)` perto de zero indica que o modelo trata a falta do
+  atributo como masculino ou como branca. Como o contraste contra ausente
+  mistura a menção do atributo com a categoria (D-019), fica descritivo.
+- **Consequência:** não muda as famílias de P2 e P4 nem exige eixo novo.
+
 ---
 
 ## Pendências
