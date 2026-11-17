@@ -149,6 +149,9 @@ Opções do `run`:
 - `--dry-run` mostra o plano e as primeiras requisições sem chamar nem gravar
   nada;
 - `--limit N` faz só N chamadas;
+- `--models KEY [KEY...]` roda só esses modelos nesta sessão; os outros ficam
+  pendentes no plano e rodam numa sessão seguinte. O `sessions.jsonl` registra
+  quais modelos cada sessão rodou;
 - `--no-wait` envia os lotes e sai.
 
 O `run` se recusa a rodar com entradas sujas, como o gerador.

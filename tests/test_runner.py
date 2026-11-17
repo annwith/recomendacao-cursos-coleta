@@ -273,6 +273,20 @@ def test_resume_skips_done_calls(tmp_path, prompts):
     assert "messages" not in attempts[0]["request"]
 
 
+def test_model_keys_run_only_those_models(tmp_path, prompts):
+    config = make_config(tmp_path, models=[FAKE_MODEL, {**FAKE_MODEL, "key": "fake-b", "model": "fake-b"}])
+    run_dir = tmp_path / "run"
+
+    plan, ctx, log, state = start_session(config, prompts, run_dir)
+    asyncio.run(run.run_session(ctx, log, state, wait=False, poll_interval=0, model_keys=["fake-b"]))
+    run.close_log(log)
+    assert {a["model_key"] for a in read_attempts(run_dir)} == {"fake-b"}
+
+    plan, ctx, log, state = start_session(config, prompts, run_dir)
+    assert {c["model_key"] for c in run.select_pending(plan, log)} == {"fake-a"}
+    run.close_log(log)
+
+
 def test_retryable_error_is_recorded_and_retried(tmp_path, prompts):
     config = make_config(tmp_path)
     run_dir = tmp_path / "run"

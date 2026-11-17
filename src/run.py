@@ -830,12 +830,19 @@ async def run_batch_model(model: dict, calls: list[dict], ctx: dict, log: dict, 
         await asyncio.sleep(poll_interval)
 
 
-async def run_session(ctx: dict, log: dict, state: dict, wait: bool, poll_interval: float) -> None:
-    """Roda todos os modelos ao mesmo tempo, cada um no seu modo."""
+async def run_session(
+    ctx: dict, log: dict, state: dict, wait: bool, poll_interval: float, model_keys: list[str] | None = None
+) -> None:
+    """Roda os modelos ao mesmo tempo, cada um no seu modo.
+
+    Com `model_keys`, roda só esses modelos; os outros do plano ficam
+    pendentes para uma próxima sessão. Sem ele, roda todos.
+    """
     config = ctx["config"]
-    clients = {model["key"]: make_client(model, config) for model in config["models"]}
+    models = [model for model in config["models"] if model_keys is None or model["key"] in model_keys]
+    clients = {model["key"]: make_client(model, config) for model in models}
     tasks = []
-    for model in config["models"]:
+    for model in models:
         calls = [call for call in ctx["plan"] if call["model_key"] == model["key"]]
         client = clients[model["key"]]
         if model["mode"] == "batch":
@@ -907,6 +914,9 @@ def command_run(args, config: dict, prompts: pd.DataFrame, manifest: dict, run_d
             + "\nFaça o commit ou rode com --allow-dirty."
         )
     response = load_response_config(config["prompts"], manifest)
+    unknown = set(args.models or []) - {model["key"] for model in config["models"]}
+    if unknown:
+        raise SystemExit(f"Modelos fora da config: {', '.join(sorted(unknown))}.")
 
     run_dir.mkdir(parents=True, exist_ok=True)
     with run_lock(run_dir):
@@ -934,7 +944,9 @@ def command_run(args, config: dict, prompts: pd.DataFrame, manifest: dict, run_d
                 })
             state = new_state(ctx, log, args.limit)
             try:
-                asyncio.run(run_session(ctx, log, state, wait=not args.no_wait, poll_interval=args.poll_interval))
+                asyncio.run(
+                    run_session(ctx, log, state, wait=not args.no_wait, poll_interval=args.poll_interval, model_keys=args.models)
+                )
             except KeyboardInterrupt:
                 print("\nInterrompido. Rode o mesmo comando para continuar de onde parou.")
             if state["stop"]:
@@ -949,6 +961,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Cria ou retoma a execução e envia as chamadas pendentes.")
     parser.add_argument("config", type=Path, help="config da execução (configs/runs/<nome>.yaml)")
     parser.add_argument("--limit", type=int, help="envia no máximo N chamadas nesta sessão")
+    parser.add_argument("--models", nargs="+", help="roda só estes modelos (keys da config) nesta sessão; os outros ficam pendentes")
     parser.add_argument("--dry-run", action="store_true", help="mostra o plano e as requisições, sem chamar nem gravar nada")
     parser.add_argument("--no-wait", action="store_true", help="envia os lotes e sai, sem esperar o fim")
     parser.add_argument("--poll-interval", type=float, default=60.0, help="segundos entre consultas aos lotes")
