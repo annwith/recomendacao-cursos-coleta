@@ -12,15 +12,18 @@ apenas essas releases.
 
 - **Geração de prompts:** pronta. Ver [Uso](#uso).
 - **Runner** (chamadas aos modelos): pronto para o Claude (síncrono e Batch) e
-  para a DeepInfra, mas ainda sem nenhuma chamada real. Ver [Execução](#execução).
+  para a DeepInfra, e já usado no piloto técnico. Ver [Execução](#execução).
 - **Testes:** do runner e da leitura da config dos prompts, em `tests/`, sem
   rede (`pixi run test`).
-- **Templates:** ainda sem revisão humana (`review_status: infrastructure_only`).
-  Não servem para a coleta confirmatória.
-- **Protocolo:** rascunho, só com a seção 1.2 fechada, em
-  [`docs/protocolo.md`](docs/protocolo.md). As escolhas que precisam ser
-  fechadas antes da primeira chamada estão nas Pendências do protocolo, e as
-  decisões tomadas são registradas em [`docs/decisions.md`](docs/decisions.md).
+- **Templates:** revisados, apesar de os YAMLs de `prompts/` ainda dizerem
+  `review_status: infrastructure_only`.
+- **Coleta:** exploratória. O estudo confirmatório está suspenso.
+
+> **Documentação arquivada.** Em 2026-11-16, o protocolo, o log de decisões e a
+> herança do piloto foram movidos para [`arquivo/`](arquivo/) e deixaram de ser
+> atualizados. O último commit com eles em dia é `4475300`. Nessa data, o
+> protocolo era um rascunho de estudo confirmatório. As citações no código
+> (`D-NNN`, "pendência N", "protocolo §N") remetem a esses arquivos.
 
 ## Estrutura
 
@@ -32,7 +35,7 @@ prompts/profile/    perfil: atributos, interesses, ordem e templates da
 prompts/response/   instruções de resposta (aberta ou com lista) e lista de cursos
 src/                gerador e visualizador de prompts, e o runner
 tests/              testes, sem rede
-docs/               protocolo, log de decisões e herança do piloto
+arquivo/            protocolo, log de decisões e herança do piloto (arquivados)
 outputs/            saídas geradas, fora do git
 ```
 
@@ -174,7 +177,7 @@ O `status` mostra, por modelo:
 
 O estudo sucede o piloto `gender_marking_enem_v1`, no repositório
 `annwith/llm-gender-bias` (tag `piloto-final`). O que ele herda do piloto está
-em [`docs/heranca_do_piloto.md`](docs/heranca_do_piloto.md).
+em [`arquivo/heranca_do_piloto.md`](arquivo/heranca_do_piloto.md).
 
 O código portado do piloto foi removido no início da reescrita e continua
 disponível na tag `porte-piloto` deste repositório.
