@@ -786,6 +786,54 @@ declarar" (herança, item 6.1).
   mais a família primária conjunta, e `primaria.py` fica sem uso. `p2.py` e
   `comum.py` foram ajustados.
 
+### D-028 — Taxonomia: sem etapa 3; cursos sem acordo dos LLMs vão para a massa sem área
+
+- **Data:** 2026-11-18
+- **Status:** decidido (estudo exploratório desde 2026-11-16)
+- **Dados e resultados já vistos:** todos os dados e resultados das coletas
+  `coleta_baratos_v1` (Haiku, Mistral, DeepSeek) e
+  `coleta_temperatura_baratos_v1` (Mistral, DeepSeek), as respostas dos dois
+  LLMs da etapa 2 e quanto os cursos sem acordo pesam por modelo,
+  temperatura e gênero.
+- **Decisão:** emenda a etapa 3 da D-007. Um curso × grau em que os dois LLMs
+  da etapa 2 deram códigos diferentes, ou em que um deles não respondeu, não
+  é adjudicado por um humano: fica com `origem` = `sem_acordo`, sem área, e
+  vai para a massa sem área, junto com os cursos que os dois LLMs põem fora
+  da Cine. Antes de comparar, cada resposta de LLM é reduzida ao único código
+  que ela traz (`taxonomy.codigo`); duas respostas do Opus com uma frase
+  antes do mesmo código do GLM (Produção de Moda, 0212; Tecnologia em
+  Geomensura e Geotecnologias, 0731) passam a contar como concordância.
+- **Alternativas consideradas:**
+  - Adjudicação humana (D-007, etapa 3): fica para depois, se necessário.
+  - Excluir o curso e redistribuir o peso de Borda dele entre os outros
+    cursos da resposta: chegou a ser implementada e foi descartada no mesmo
+    dia. Imputa ao curso a área dos outros cursos da resposta e exige
+    renormalizar; a vantagem era não misturar "fora da Cine" com "sem
+    acordo" e não contar o crescimento dos cursos sem acordo com a
+    temperatura como deslocamento nas distâncias.
+  - Excluir a resposta inteira: um prompt do Haiku perderia as cinco
+    repetições, e 5 outros ficariam com uma só, o que quebra as distâncias
+    com correção de ruído.
+  - Aceitar o código do Opus quando o GLM não respondeu.
+- **Motivo:** a massa sem área tem peso 0 nos eixos, então o curso sem acordo
+  não puxa `S` para lado nenhum (puxa para o nulo) e nenhuma área é
+  imputada; nada é renormalizado, e a massa continua visível onde já é
+  reportada. E os cursos pesam pouco e não dependem do gênero. Na coleta
+  principal são 13 pares de 359, 300 de 389.610 recomendações (0,08%; 0,21%
+  no Haiku, com 109 no feminino e 105 no masculino). No módulo de
+  temperatura são 32 pares de 500, 152 de 88.920 recomendações (0,17%),
+  quase todos do Mistral (0,13% a T = 0,3 e 0,54% a T = 0,6), com 55 no
+  feminino e 62 no masculino.
+- **Consequência:** `taxonomy.py` grava `sem_acordo.csv` (curso, grau, `n` e
+  a resposta de cada LLM), e a coluna `origem` separa as duas parcelas da
+  massa sem área; ao citar a massa sem área, o texto diz quanto dela é sem
+  acordo. No Mistral, a parcela sem acordo cresce com a temperatura (~0,4 pp
+  da exposição em T = 0,6) e entra como deslocamento nas distâncias; são, em
+  boa parte, cursos técnicos de construção e mecânica (que iriam para
+  Engenharia), então os deslocamentos de E-STEM e Realista do Mistral a
+  T = 0,6 podem estar um pouco subestimados. `adjudicacao.csv` fica sem uso.
+  A amostra de 50 para o κ (D-007) continua pendente.
+
 ---
 
 ## Pendências
